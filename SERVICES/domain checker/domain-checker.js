@@ -34,37 +34,37 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
   <!-- Header -->
   <div class="domain-header">
     <div class="domain-title">
-      <h2>${data.name ?? 'Unknown domain'}</h2>
-      <span>${data.idnName ?? data.name ?? ''}</span>
+      <h2>${hashHtmlSymbols(data.name) ?? 'Unknown domain'}</h2>
+      <p>${hashHtmlSymbols(data.idnName) ?? hashHtmlSymbols(data.name) ?? ''}</p>
     </div>
 
-    <span class="domain-status ${data.registered ? 'status-registered' : 'status-available'}">
+    <p class="domain-status ${data.registered ? 'status-registered' : 'status-available'}">
       ${data.registered ? '● Registered' : '● Available'}
-    </span>
+    </p>
   </div>
 
   <!-- Main information -->
   <div class="domain-overview">
     <div class="domain-stat">
-      <span>Domain age</span>
+      <p>Domain age</p>
       <strong>${data.age?.years ?? 0} years</strong>
       <small>${data.age?.months ?? 0} months</small>
       <small>${data.age?.days ?? 0} days</small>
     </div>
 
     <div class="domain-stat">
-      <span>Expiration</span>
+      <p>Expiration</p>
       <strong>${data.expiration?.daysLeft ?? '—'} days left</strong>
       <small>${data.expires ?? 'Unknown'}</small>
     </div>
 
     <div class="domain-stat">
-      <span>Created</span>
+      <p>Created</p>
       <strong>${data.created ?? 'Unknown'}</strong>
     </div>
 
     <div class="domain-stat">
-      <span>Last updated</span>
+      <p>Last updated</p>
       <strong>${data.lastUpdated ?? 'Unknown'}</strong>
     </div>
   </div>
@@ -82,35 +82,35 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
     <div class="domain-info-grid">
       <div class="domain-info-item">
-        <span>Registrar</span>
-        <strong>${data.registrar?.name ?? 'Unknown'}</strong>
+        <p>Registrar</p>
+        <strong>${hashHtmlSymbols(data.registrar?.name) ?? 'Unknown'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>Registrar ID</span>
+        <p>Registrar ID</p>
         <strong>${data.registrar?.id ?? 'Unknown'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>Email</span>
-        <strong>${data.registrar?.email ?? 'Not available'}</strong>
+        <p>Email</p>
+        <strong>${hashHtmlSymbols(data.registrar?.email) ?? 'Not available'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>Phone</span>
+        <p>Phone</p>
         <strong>${data.registrar?.phone ?? 'Not available'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>DNSSEC</span>
+        <p>DNSSEC</p>
         <strong class="${data.dnssec === 'signed' ? 'text-success' : ''}">
-          ${data.dnssec ?? 'Unknown'}
+          ${hashHtmlSymbols(data.dnssec) ?? 'Unknown'}
         </strong>
       </div>
 
       <div class="domain-info-item">
-        <span>RDAP source</span>
-        <strong>${data.source?.toUpperCase() ?? 'Unknown'}</strong>
+        <p>RDAP source</p>
+        <strong>${hashHtmlSymbols(data.source?.toUpperCase()) ?? 'Unknown'}</strong>
       </div>
     </div>
   </div>
@@ -121,22 +121,22 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
     <div class="domain-info-grid">
       <div class="domain-info-item">
-        <span>IP address</span>
+        <p>IP address</p>
         <strong>${data.ips ?? 'Not available'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>DNS provider</span>
-        <strong>${data.nsAnalysis?.detectedProviders?.join(', ') || 'Unknown'}</strong>
+        <p>DNS provider</p>
+        <strong>${hashHtmlSymbols(data.nsAnalysis?.detectedProviders?.join(', ')) || 'Unknown'}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>Name servers</span>
+        <p>Name servers</p>
         <strong>${data.nsAnalysis?.count ?? data.nameserver?.length ?? 0}</strong>
       </div>
 
       <div class="domain-info-item">
-        <span>Infrastructure</span>
+        <p>Infrastructure</p>
         <strong>${data.nsAnalysis?.singleInfrastructure
           ? 'Single provider'
           : data.nsAnalysis?.mixedInfrastructure
@@ -148,7 +148,7 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
     <div class="nameserver-list">
       ${(data.nameserver ?? []).map(ns => `
         <div class="nameserver-item">
-          <span class="ns-dot"></span>
+          <p class="ns-dot"></p>
           <strong>${ns}</strong>
         </div>
       `).join('')}
@@ -162,10 +162,10 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
     <div class="domain-status-list">
       ${(data.status ?? []).map(status => `
         <div class="domain-status-item">
-          <span class="status-indicator"></span>
+          <p class="status-indicator"></p>
           ${status.replaceAll('_', ' ')}
         </div>
-      `).join('') || '<span>No status information available</span>'}
+      `).join('') || '<p>No status information available</p>'}
     </div>
   </div>
 
@@ -178,28 +178,28 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
           <div class="contact-card">
           <div class="contact-heading">
             <strong>${contact.name ?? 'Unknown registrant'}</strong>
-            <span>${contact.type ?? 'Registrant'}</span>
+            <p>${contact.type ?? 'Registrant'}</p>
           </div>
 
           <div class="domain-info-grid">
             <div class="domain-info-item">
-              <span>Organization</span>
-              <strong>${contact.organization ?? 'Not available'}</strong>
+              <p>Organization</p>
+              <strong>${hashHtmlSymbols(contact.organization) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
-              <span>Country</span>
-              <strong>${contact.country ?? 'Not available'}</strong>
+              <p>Country</p>
+              <strong>${hashHtmlSymbols(contact.country) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
-              <span>City</span>
-              <strong>${contact.city ?? 'Not available'}</strong>
+              <p>City</p>
+              <strong>${hashHtmlSymbols(contact.city) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
-              <span>Email</span>
-              <strong>${contact.email ?? 'Not available'}</strong>
+              <p>Email</p>
+              <strong>${hashHtmlSymbols(contact.email) ?? 'Not available'}</strong>
             </div>
           </div>
         </div>
@@ -209,8 +209,8 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
   <!-- Footer -->
   <div class="domain-footer">
-    <span>RDAP: ${data.server ?? 'Unknown server'}</span>
-    <span>WHOIS: ${data.whoisserver ?? 'Not available'}</span>
+    <p>RDAP: ${hashHtmlSymbols(data.server) ?? 'Unknown server'}</p>
+    <p>WHOIS: ${hashHtmlSymbols(data.whoisserver) ?? 'Not available'}</p>
   </div>
 `;
 
