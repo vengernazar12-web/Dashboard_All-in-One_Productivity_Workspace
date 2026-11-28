@@ -1,6 +1,6 @@
 const substringsSearchWrap = document.querySelector('.substrings-search-wrap');
 // Open
-const openSubstringsSearchBtn = allDashboardItem.querySelector('.open-substrings-search-wrap');
+const openSubstringsSearchBtn = dashboardSidebar.querySelector('.open-substrings-search-wrap');
 openSubstringsSearchBtn.addEventListener('click', () => {
   closeAllWraps();
   substringsSearchWrap.classList.add('show');
@@ -8,6 +8,7 @@ openSubstringsSearchBtn.addEventListener('click', () => {
   showResponseFn('WARNING: This service processes all substrings, so it might be slow with large texts!');
 
   history.pushState(null, {}, '#substringsSearch');
+  document.title = 'Dashboard ∙ Substrings search';
 })
 
 // Textarea

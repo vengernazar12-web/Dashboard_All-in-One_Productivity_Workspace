@@ -128,10 +128,11 @@ const temperatureUnitConverters = {
 
 const unitConverterWrap = document.querySelector('.unit-converter-wrap');
 // Open
-const openUnitConverterBtn = allDashboardItem.querySelector('.open-unit-converter-wrap');
+const openUnitConverterBtn = dashboardSidebar.querySelector('.open-unit-converter-wrap');
 openUnitConverterBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#unitConverter');
+  document.title = 'Dashboard ∙ Unit converter';
   unitConverterWrap.classList.add('show');
 
   if(!unitConverterSelectType.childElementCount) {

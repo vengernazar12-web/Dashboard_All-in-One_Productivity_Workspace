@@ -18,11 +18,12 @@ function initSettingsForOpen() {
 const settingsWrap = document.querySelector('.settings-wrap'),
 animationTimeSelect = settingsWrap.querySelector('.animation-time-select');
 
-const openSettingsWrapBtn = allDashboardItem.querySelector('.open-settings-wrap');
+const openSettingsWrapBtn = dashboardSidebar.querySelector('.open-settings-wrap');
 // Open
 openSettingsWrapBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#settings');
+  document.title = 'Dashboard ∙ Settings';
   settingsWrap.classList.add('show');
 });
 

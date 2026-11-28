@@ -4,10 +4,11 @@ musicWrap.addEventListener('click', e => {
   if(!e.target.classList.contains('toggle-add-music-form') && !e.target.closest('.add-music-form')) addMusicForm.classList.remove('show');
 })
 // Open
-const openMusicWrapBtn = allDashboardItem.querySelector('.open-music-wrap');
+const openMusicWrapBtn = dashboardSidebar.querySelector('.open-music-wrap');
 openMusicWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#music');
+  document.title = 'Dashboard ∙ Music';
 
   if(!allMusicObj) {
     showPreloader();

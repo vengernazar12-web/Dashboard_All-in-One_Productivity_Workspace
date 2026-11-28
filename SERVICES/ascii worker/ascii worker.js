@@ -2,12 +2,13 @@ const asciiWorkerWrap = document.querySelector('.ascii-worker-wrap');
 
 // Open
 let asciiWorkerTextToAsciiStyles = null;
-const openAsciiWorkerBtn = allDashboardItem.querySelector('button.open-ascii-worker-wrap');
+const openAsciiWorkerBtn = dashboardSidebar.querySelector('button.open-ascii-worker-wrap');
 openAsciiWorkerBtn.addEventListener('click', async () => {
   closeAllWraps();
   asciiWorkerWrap.classList.add('show');
 
   history.pushState({}, null, '#asciiWorker');
+  document.title = 'Dashboard ∙ ASCII Worker';
 
   if(!asciiWorkerTextToAsciiStyles) {
     asciiWorkerTextToAsciiStyles = await fetch('https://ascii-worker.dark-backend.workers.dev/fonts').then(r => r.json());

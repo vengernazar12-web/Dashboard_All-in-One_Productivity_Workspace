@@ -2,12 +2,13 @@ const languageLearnLANGUAGES = [ 'English', 'Ukrainian', 'German', 'French', 'Sp
 
 const languageLearnWrap = document.querySelector('.language-learn-ai-wrap');
 // Open
-const openLanguageLearnBtn = allDashboardItem.querySelector('.open-language-learn-ai-wrap');
+const openLanguageLearnBtn = dashboardSidebar.querySelector('.open-language-learn-ai-wrap');
 openLanguageLearnBtn.addEventListener('click', () => {
   closeAllWraps();
   languageLearnWrap.classList.add('show');
 
   history.pushState(null, null, '#languageLearning');
+  document.title = 'Dashboard ∙ Language learning game';
 
   const langsSelectHtml = languageLearnLANGUAGES.map(lng => `<option value='${lng}'>${lng}</option>`);
   languageLearnNativeLngSelect.innerHTML = langsSelectHtml;

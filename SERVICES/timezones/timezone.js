@@ -30,11 +30,12 @@ timezoneWrap.addEventListener('click', e => {
   }
 })
 // Open
-const openTimezoneWrapBtn = allDashboardItem.querySelector('.open-timezone-wrap');
+const openTimezoneWrapBtn = dashboardSidebar.querySelector('.open-timezone-wrap');
 openTimezoneWrapBtn.addEventListener('click', async () => {
   if(timezoneWrap.classList.contains('show')) return;
   closeAllWraps();
   history.pushState({}, null, '#timezones');
+  document.title = 'Dashboard ∙ Timezones';
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
   whatIsLoadingText.textContent = 'Start...';

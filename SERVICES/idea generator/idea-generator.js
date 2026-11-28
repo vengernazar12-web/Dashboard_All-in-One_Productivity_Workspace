@@ -1,11 +1,12 @@
 const ideaGeneratorWrap = document.querySelector('.idea-generator-wrap');
 // Open
-const openIdeaGeneratorBtn = allDashboardItem.querySelector('.open-idea-generator-wrap');
+const openIdeaGeneratorBtn = dashboardSidebar.querySelector('.open-idea-generator-wrap');
 openIdeaGeneratorBtn.addEventListener('click', () => {
   closeAllWraps();
   ideaGeneratorWrap.classList.add('show');
 
   history.pushState({}, null, '#ideaGenerator');
+  document.title = 'Dashboard ∙ Idea generator';
 });
 
 const ideaGeneratorLoader = ideaGeneratorWrap.querySelector('.loader');

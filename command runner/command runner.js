@@ -1,9 +1,10 @@
 const commandRunnerWrap = document.querySelector('.commands-runner-wrap');
 // Open
-const openCommandRunnerWrapBtn = allDashboardItem.querySelector('.open-commands-runner-wrap');
+const openCommandRunnerWrapBtn = dashboardSidebar.querySelector('.open-commands-runner-wrap');
 openCommandRunnerWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#runner');
+  document.title = 'Dashboard ∙ Runner';
 
   if(!codeMirrorLoaded) {
     showPreloader();

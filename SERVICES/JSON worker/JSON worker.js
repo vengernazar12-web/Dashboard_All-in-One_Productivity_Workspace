@@ -2,10 +2,11 @@ const JSON_WORKER_API = 'https://json-worker.dark-backend.workers.dev';
 
 const jsonWorkerWrap = document.querySelector('.json-worker-wrap');
 // Open
-const openJsonWorkerBtn = allDashboardItem.querySelector('.open-json-worker-wrap');
+const openJsonWorkerBtn = dashboardSidebar.querySelector('.open-json-worker-wrap');
 openJsonWorkerBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#jsonWorker');
+  document.title = 'Dashboard ∙ JSON Worker';
 
   if(!isJson5Loaded) {
     preloaderProgress.max = 1;

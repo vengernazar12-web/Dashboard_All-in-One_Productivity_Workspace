@@ -13,10 +13,11 @@ urlsWrap.addEventListener('click', e => {
 
 const allUrlsContainer = urlsWrap.querySelector('.all-urls-container');
 // Open
-const openUrlWrapBtn = allDashboardItem.querySelector('.open-save-urls-wrap');
+const openUrlWrapBtn = dashboardSidebar.querySelector('.open-save-urls-wrap');
 openUrlWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#url');
+  document.title = 'Dashboard ∙ URL';
 
   if(!imgCompressLoaded || !allUrlsObj) {
     preloaderProgress.max = 1;

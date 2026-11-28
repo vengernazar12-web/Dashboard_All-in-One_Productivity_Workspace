@@ -1,9 +1,10 @@
 const csvRenderWrap = document.querySelector('.csv-render-wrap');
 // Open
-const openCsvRenderBtn = allDashboardItem.querySelector('.open-csv-render-wrap');
+const openCsvRenderBtn = dashboardSidebar.querySelector('.open-csv-render-wrap');
 openCsvRenderBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#csvRender');
+  document.title = 'Dashboard ∙ CSV render';
   csvRenderWrap.classList.add('show');
 })
 

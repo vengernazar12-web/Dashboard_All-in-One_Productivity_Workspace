@@ -2,10 +2,11 @@ const TEMP_AI_WORKER_API = 'https://templater-ai.dark-backend.workers.dev';
 
 const tempAiWrap = document.querySelector('.template-ai-wrap');
 // Open
-const openTempAiBtn = allDashboardItem.querySelector('.open-template-ai-wrap');
+const openTempAiBtn = dashboardSidebar.querySelector('.open-template-ai-wrap');
 openTempAiBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#templateAi');
+  document.title = 'Dashboard ∙ Template AI';
   tempAiWrap.classList.add('show');
 })
 

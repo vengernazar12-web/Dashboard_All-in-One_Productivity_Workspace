@@ -14,11 +14,12 @@ weatherWrap.addEventListener('click', e => {
   }
 })
 // Open
-const openWeatherWrapBtn = allDashboardItem.querySelector('.open-weather-wrap');
+const openWeatherWrapBtn = dashboardSidebar.querySelector('.open-weather-wrap');
 openWeatherWrapBtn.addEventListener('click', async () => {
   if(weatherWrap.classList.contains('show')) return;
   closeAllWraps();
   history.pushState({}, null, '#weather');
+  document.title = 'Dashboard ∙ Weather';
 
   const savedCityInfo = JSON.parse(localStorage.getItem('city-info'));
 

@@ -2,10 +2,11 @@ const IP_SEARCH_API = 'https://ip-service.dark-backend.workers.dev/';
 
 const ipSearchWrap = document.querySelector('.ip-search-wrap');
 // Open
-const openIpSearchBtn = allDashboardItem.querySelector('.open-ip-search-wrap');
+const openIpSearchBtn = dashboardSidebar.querySelector('.open-ip-search-wrap');
 openIpSearchBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#ipSearch');
+  document.title = 'Dashboard ∙ IP search';
   ipSearchWrap.classList.add('show');
 
   if(userIpInput.value === 'my_ip') searchIpBtn.click();

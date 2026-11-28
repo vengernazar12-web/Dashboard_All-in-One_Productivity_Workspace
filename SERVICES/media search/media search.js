@@ -43,10 +43,11 @@ async function setSavedMedia() {
 let savedMediaBeenSet = false;
 const mediaSearchWrap = document.querySelector('.media-search-wrap');
 // Open
-const openMediaSearchBtn = allDashboardItem.querySelector('.open-media-search-wrap');
+const openMediaSearchBtn = dashboardSidebar.querySelector('.open-media-search-wrap');
 openMediaSearchBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#mediaSearch');
+  document.title = 'Dashboard ∙ Media search';
   if(!savedMediaBeenSet) setSavedMedia();
   mediaSearchWrap.classList.add('show');
 });

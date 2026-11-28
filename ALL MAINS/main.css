@@ -19,7 +19,7 @@
 
 html .show { display: block !important; }
 
-body, input, button, select { font-family: 'Roboto', 'sans-serif'; font-weight: 500; }
+body, input, button, select { font-family: 'Roboto', 'sans-serif'; font-weight: 500; font-size: 13px; }
 
 input, textarea {
   height: 30px;
@@ -40,9 +40,7 @@ html button {
   padding: 1px;
   transition: filter .2s;
 }
-html button:hover {
-  filter: invert(1);
-}
+html button:hover { filter: invert(1); }
 
 button:disabled {
   background: rgb(79, 70, 70) !important;
@@ -123,9 +121,9 @@ progress { border: 1px solid var(--border-color); }
 
 /* Theme styles */
 :root {
-  --body-bg: linear-gradient( 140deg, #c9eaf5 0%, #a2cfd9 45%, #c0fee1 100% );
+  --body-bg: linear-gradient( 140deg, #dceef3, #c8e1e3, #d9f0e5 );
   --text-color: black;
-  --block-bg: linear-gradient( 140deg, #a7e0ed 0%, #87bbbf 50%, #ccffe2 100% );
+  --block-bg: linear-gradient( 140deg, #c8e6eb, #b9d9d9, #def2e7 );
   --border-color: #168BCE;
 
   --del-animation-time: 1.5s;
@@ -135,9 +133,10 @@ progress { border: 1px solid var(--border-color); }
 }
 
 html.dark-theme {
-  --body-bg: linear-gradient( 140deg, #10191D, #102329, #14221F );
+  --body-bg: linear-gradient( 140deg, #151e22, #17272b, #192923 );
   --text-color: white;
-  --block-bg: linear-gradient( 140deg, #202D32, #1C3439, #243630 );
+  --block-bg: linear-gradient( 140deg, #202c30, #233437, #27362f );
+
   --border-color: #1B5660;
   --sidebar-stroke-color: #168BCE;
 }

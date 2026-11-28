@@ -7,10 +7,11 @@ reasoningAiWrap.addEventListener('click', e => {
   if(!e.target.closest('.history')) reasoningAiHistoryCont.classList.remove('open');
 })
 // Open
-const openReasoningAiBtn = allDashboardItem.querySelector('.open-reasoning-ai-wrap');
+const openReasoningAiBtn = dashboardSidebar.querySelector('.open-reasoning-ai-wrap');
 openReasoningAiBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#reasoningAi');
+  document.title = 'Dashboard ∙ Reasoning AI';
   reasoningAiWrap.classList.add('show');
 })
 

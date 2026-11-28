@@ -1,10 +1,11 @@
 const diffTextWrap = document.querySelector('.diff-text-wrap');
 // Open
 let isDiffTextScriptLoaded = false;
-const openDiffTextBtn = allDashboardItem.querySelector('.open-diff-text-wrap');
+const openDiffTextBtn = dashboardSidebar.querySelector('.open-diff-text-wrap');
 openDiffTextBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#compareDifferentText');
+  document.title = 'Dashboard ∙ Compare different text';
 
   if(!isDiffTextScriptLoaded) {
     showPreloader();

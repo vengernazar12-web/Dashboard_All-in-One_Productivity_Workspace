@@ -57,11 +57,12 @@ async function renderHistoryChat() {
 // Assistant wrap
 const assistantWrap = document.querySelector('.assistant-wrap');
 // Open
-const openAssistantWrapBtn = allDashboardItem.querySelector('.open-assistant-wrap');
+const openAssistantWrapBtn = dashboardSidebar.querySelector('.open-assistant-wrap');
 openAssistantWrapBtn.addEventListener('click', async () => {
   sendPromptBtn.disabled = false;
   closeAllWraps();
   history.pushState({}, null, '#assistant');
+  document.title = "Dashboard ∙ Assistant";
   if(!historyForAiPrompt || historyForAiPrompt.length > 100) await renderHistoryChat();
 
   assistantWrap.classList.add('show');

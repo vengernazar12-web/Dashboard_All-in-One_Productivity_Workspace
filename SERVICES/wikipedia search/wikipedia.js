@@ -10,10 +10,11 @@ wikipediaWrap.addEventListener('click', e => {
   };
 })
 // Open
-const openWikipediaBtn = allDashboardItem.querySelector('.open-wikipedia-wrap');
+const openWikipediaBtn = dashboardSidebar.querySelector('.open-wikipedia-wrap');
 openWikipediaBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#wikipediaSearch');
+  document.title = 'Dashboard ∙ Wikipedia search';
   wikipediaWrap.classList.add('show');
 })
 

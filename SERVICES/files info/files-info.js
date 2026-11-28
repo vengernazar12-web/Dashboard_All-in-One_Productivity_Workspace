@@ -11,12 +11,13 @@ const allowedFilesForFilesInfo = new Set([
 
 const filesInfoWrap = document.querySelector('.files-info-wrap');
 // Open
-const openFilesInfoBtn = allDashboardItem.querySelector('.open-files-info-wrap');
+const openFilesInfoBtn = dashboardSidebar.querySelector('.open-files-info-wrap');
 openFilesInfoBtn.addEventListener('click', () => {
   closeAllWraps();
   filesInfoWrap.classList.add('show');
 
   history.pushState(null, {}, '#filesInfo');
+  document.title = 'Dashboard ∙ Files info';
 });
 
 const filesInfoInput = filesInfoWrap.querySelector('input[type="file"]');

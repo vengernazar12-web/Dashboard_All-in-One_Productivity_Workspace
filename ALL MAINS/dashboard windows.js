@@ -43,12 +43,14 @@ const dashboardWindowsBtnsFromNames = {
   browserSupport: openMiniCaniuseBtn,
   distanceBetweenPlaces: openDistanceServiceBtn,
   asciiWorker: openAsciiWorkerBtn,
+  flightTracker: openFlightTrackerBtn,
 
   // VIEW
   browserWorker: openBrowserWorkerBtn,
   jsonWorker: openJsonWorkerBtn,
   csvRender: openCsvRenderBtn,
   markdownRender: openMarkdownRenderBtn,
+  domainChecker: openDomainCheckerBtn,
 
   // GAMES
   languageLearning: openLanguageLearnBtn,

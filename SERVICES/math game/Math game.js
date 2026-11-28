@@ -13,13 +13,14 @@ mathGameWrap.addEventListener('click', e => {
   }
 })
 // Open
-const openMathGameBtn = allDashboardItem.querySelector('button.open-math-game-wrap');
+const openMathGameBtn = dashboardSidebar.querySelector('button.open-math-game-wrap');
 openMathGameBtn.addEventListener('click', () => {
   closeAllWraps();
   mathGameWrap.classList.add('show');
   mathGameReloadUserInfo();
 
   history.pushState(null, null, '#mathGame');
+  document.title = 'Dashboard ∙ Math game';
 })
 
 const mathGameInfo = {

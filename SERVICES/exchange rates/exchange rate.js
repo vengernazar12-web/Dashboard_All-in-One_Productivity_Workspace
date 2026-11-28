@@ -21,7 +21,7 @@ exchangeRateWrap.addEventListener('click', e => {
 })
 // Open
 let flagsCssLoaded = false;
-const openExchangeRateWrapBtn = allDashboardItem.querySelector('.open-exchange-rate-wrap');
+const openExchangeRateWrapBtn = dashboardSidebar.querySelector('.open-exchange-rate-wrap');
 openExchangeRateWrapBtn.addEventListener('click', async () => {
   if(exchangeRateWrap.classList.contains('show')) return;
 
@@ -35,6 +35,7 @@ openExchangeRateWrapBtn.addEventListener('click', async () => {
 
   closeAllWraps();
   history.pushState({}, null, '#exchangeRates');
+  document.title = 'Dashboard ∙ Exchange rates';
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
   whatIsLoadingText.textContent = 'Loading exchange rate...';

@@ -6,10 +6,11 @@ notesWrap.addEventListener('click', e => {
 
 const notesContentWrap = document.querySelector('.notes-content-wrap');
 // Open note wrap
-const openNoteWrapBtn = allDashboardItem.querySelector('.open-notes-wrap');
+const openNoteWrapBtn = dashboardSidebar.querySelector('.open-notes-wrap');
 openNoteWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#note');
+  document.title = 'Dashboard ∙ Note';
 
   if(!allNotesObj) {
     showPreloader();

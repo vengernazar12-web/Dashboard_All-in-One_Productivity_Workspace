@@ -1,11 +1,12 @@
 const translatorAiWrap = document.querySelector('div.translator-ai-wrap');
 // Open
-const openTranslatorAiBtn = allDashboardItem.querySelector('button.open-translator-ai-wrap');
+const openTranslatorAiBtn = dashboardSidebar.querySelector('button.open-translator-ai-wrap');
 openTranslatorAiBtn.addEventListener('click', () => {
   closeAllWraps();
   translatorAiWrap.classList.add('show');
 
   history.pushState(null, null, '#translatorAi');
+  document.title = 'Dashboard ∙ Translator AI';
 })
 
 const translatorAiLoader = translatorAiWrap.querySelector('span.loader');

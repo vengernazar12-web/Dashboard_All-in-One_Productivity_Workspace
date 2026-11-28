@@ -1,9 +1,10 @@
 const colorWorkerWrap = document.querySelector('.color-worker-wrap');
 // Open
-const openColorWorkerBtn = allDashboardItem.querySelector('.open-color-worker-wrap');
+const openColorWorkerBtn = dashboardSidebar.querySelector('.open-color-worker-wrap');
 openColorWorkerBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#colorWorker');
+  document.title = 'Dashboard ∙ Color worker';
   colorWorkerWrap.classList.add('show');
 })
 

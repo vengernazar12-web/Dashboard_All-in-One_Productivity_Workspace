@@ -52,10 +52,11 @@ let tokenCounterOpenAILib = null,
 const tokenCounterWrap = document.querySelector('.token-counter-wrap');
 // Open
 let isTokenCounterLoaded = false;
-const openTokenCounterBtn = allDashboardItem.querySelector('.open-token-counter-wrap')
+const openTokenCounterBtn = dashboardSidebar.querySelector('.open-token-counter-wrap')
 openTokenCounterBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#aiTokenCounter');
+  document.title = 'Dashboard ∙ AI token counter';
 
   if (!isTokenCounterLoaded) {
     try {

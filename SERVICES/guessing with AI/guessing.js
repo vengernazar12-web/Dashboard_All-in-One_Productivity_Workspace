@@ -2,12 +2,13 @@ let guessingGameId = null;
 
 const guessingWrap = document.querySelector('div.guessing-game-wrap');
 // Open
-const openGuessingBtn = allDashboardItem.querySelector('.open-guessing-game-wrap');
+const openGuessingBtn = dashboardSidebar.querySelector('.open-guessing-game-wrap');
 openGuessingBtn.addEventListener('click', async () => {
   closeAllWraps();
   guessingWrap.classList.add('show');
 
   history.pushState(null, null, '#guessing');
+  document.title = 'Dashboard ∙ Guessing game';
 
   if(!guessingGameId) {
     guessingGameId = crypto.randomUUID();

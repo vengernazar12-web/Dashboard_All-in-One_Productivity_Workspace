@@ -1,11 +1,12 @@
 const markdownRender = document.querySelector('div.markdown-render-wrap');
 // Open
-const openMarkdownRenderBtn = allDashboardItem.querySelector('button.open-markdown-render-wrap');
+const openMarkdownRenderBtn = dashboardSidebar.querySelector('button.open-markdown-render-wrap');
 openMarkdownRenderBtn.addEventListener('click', () => {
   closeAllWraps();
   markdownRender.classList.add('show');
 
   history.pushState(null, null, '#markdownRender');
+  document.title = 'Dashboard ∙ Markdown render';
 })
 
 const markdownRenderResultCont = markdownRender.querySelector('div.result');

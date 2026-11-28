@@ -8,10 +8,11 @@ textWorkerServiceWrap.addEventListener('click', e => {
   if(closestContainer) { closestContainer.classList.add('open'); }
 })
 // Open
-const openTextWorkerServiceBtn = allDashboardItem.querySelector('.open-text-worker-service-wrap');
+const openTextWorkerServiceBtn = dashboardSidebar.querySelector('.open-text-worker-service-wrap');
 openTextWorkerServiceBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#textWorker');
+  document.title = 'Dashboard ∙ Text worker';
   textWorkerServiceWrap.classList.add('show');
 })
 

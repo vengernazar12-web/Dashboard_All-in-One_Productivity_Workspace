@@ -2,10 +2,11 @@ const GENERATE_IMAGE_API = 'https://image-generation.dark-backend.workers.dev?';
 
 const generateImageWrap = document.querySelector('.image-generator-wrap');
 // Open
-const openGenerateImgWrapBtn = allDashboardItem.querySelector('.open-generate-img-wrap');
+const openGenerateImgWrapBtn = dashboardSidebar.querySelector('.open-generate-img-wrap');
 openGenerateImgWrapBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#imageGeneration');
+  document.title = 'Dashboard ∙ Image generation';
   generateImageWrap.classList.add('show');
 });
 

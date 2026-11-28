@@ -1,0 +1,192 @@
+.flight-tracker-wrap > input {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 90px);
+}
+
+.flight-tracker-wrap > button.send {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 60px;
+  height: 30px;
+  border-radius: 7px;
+  background-color: green;
+  color: white;
+  border: 1px solid var(--border-color);
+}
+
+.flight-tracker-wrap > div.result {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  width: calc(100% - 20px);
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px dashed green;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  contain: content;
+}
+
+/* ---------------------- RESULT ---------------------- */
+.flight-tracker-wrap > div.result .result-cont {
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--block-bg);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.flight-tracker-wrap > div.result hr {
+  height: 1.5px;
+  margin: 10px;
+  opacity: 0.5;
+}
+
+.flight-tracker-wrap > div.result .flight-header,
+.flight-tracker-wrap > div.result .airline-info,
+.flight-tracker-wrap > div.result .flight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flight-tracker-wrap > div.result .airline-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.flight-tracker-wrap > div.result .flight-number { font-weight: 700; }
+
+.flight-tracker-wrap > div.result .flight-route {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.flight-tracker-wrap > div.result .route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.flight-tracker-wrap > div.result .arrival-point {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.flight-tracker-wrap > div.result .route-time {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.flight-tracker-wrap > div.result .route-point strong { font-size: 28px; }
+
+.flight-tracker-wrap > div.result .airport-name {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.flight-tracker-wrap > div.result .airport-terminal {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.flight-tracker-wrap > div.result .route-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.flight-tracker-wrap > div.result .route-duration,
+.flight-tracker-wrap > div.result .route-codes {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.flight-tracker-wrap > div.result .route-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+}
+
+.flight-tracker-wrap > div.result .route-line::before {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #168BCE;
+}
+
+.flight-tracker-wrap > div.result .route-line::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #16A36A;
+}
+
+.flight-tracker-wrap > div.result .route-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #168BCE;
+}
+
+.flight-tracker-wrap > div.result .route-dot:last-child { border-color: #16A36A; }
+
+.flight-tracker-wrap > div.result .route-plane { font-size: 18px; }
+
+.flight-tracker-wrap > div.result .flight-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 12px;
+}
+
+.flight-tracker-wrap > div.result .detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.flight-tracker-wrap > div.result .detail-item span {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.flight-tracker-wrap > div.result .detail-item strong {
+  font-size: 13px;
+  text-wrap: wrap;
+}
+
+.flight-tracker-wrap > div.result .flight-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+@media (max-width: 500px) {
+  .flight-tracker-wrap > div.result .flight-route {
+    grid-template-columns: 1fr 0.8fr 1fr;
+    gap: 5px;
+  }
+
+  .flight-tracker-wrap > div.result .route-time { font-size: 13px; }
+  .flight-tracker-wrap > div.result .route-point strong { font-size: 23px; }
+  .flight-tracker-wrap > div.result .airport-name { font-size: 11px; }
+  .flight-tracker-wrap > div.result .flight-details { grid-template-columns: repeat(2, 1fr); }
+  .flight-tracker-wrap > div.result .flight-footer { flex-wrap: wrap; }
+}
+
+.flight-tracker-wrap > span.loader { display: none; }

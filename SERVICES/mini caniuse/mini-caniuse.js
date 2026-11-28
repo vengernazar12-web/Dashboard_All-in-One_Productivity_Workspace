@@ -2,7 +2,7 @@ const miniCaniuseWrap = document.querySelector('.mini-caniuse-wrap');
 // Open
 let caniuseData = null;
 
-const openMiniCaniuseBtn = allDashboardItem.querySelector('.open-mini-caniuse-wrap');
+const openMiniCaniuseBtn = dashboardSidebar.querySelector('.open-mini-caniuse-wrap');
 openMiniCaniuseBtn.addEventListener('click', async () => {
   closeAllWraps();
   miniCaniuseWrap.classList.add('show');
@@ -21,6 +21,7 @@ openMiniCaniuseBtn.addEventListener('click', async () => {
   }
 
   history.pushState({}, null, '#browserSupport');
+  document.title = 'Dashboard ∙ Browser support';
 });
 
 const miniCaniuseResultCont = miniCaniuseWrap.querySelector('div');

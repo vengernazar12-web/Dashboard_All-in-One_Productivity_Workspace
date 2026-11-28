@@ -20,10 +20,11 @@ githubWrap.addEventListener('click', e => {
   else if(btn.classList.contains('btn-commit-code')) initGithubUserCommitCode(url);
 })
 // Open
-const openGithubWrapBtn = allDashboardItem.querySelector('.open-github-wrap');
+const openGithubWrapBtn = dashboardSidebar.querySelector('.open-github-wrap');
 openGithubWrapBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#githubSearch');
+  document.title = 'Dashboard ∙ Github search';
   githubWrap.classList.toggle('show');
 });
 

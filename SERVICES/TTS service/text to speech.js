@@ -2,10 +2,11 @@ const TEXT_TO_SPEECH_API = 'https://text-to-speach.dark-backend.workers.dev';
 
 const textToSpeechWrap = document.querySelector('.text-to-speech-wrap');
 // Open
-const openTextToSpeechBtn = allDashboardItem.querySelector('.open-text-to-speech-wrap');
+const openTextToSpeechBtn = dashboardSidebar.querySelector('.open-text-to-speech-wrap');
 openTextToSpeechBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#textToSpeech');
+  document.title = 'Dashboard ∙ Text to speech';
 
   if(!textToSpeechSelectVoice.childElementCount) {
     showPreloader();

@@ -4,10 +4,11 @@ textsSnippetsWrap.addEventListener('click', e => {
   if(!e.target.closest('.edit-text-snippet-block') && !e.target.closest('.edit')) editTextSnippetBlock.classList.remove('show');
 })
 // Open
-const openTextsSnippetsWrap = allDashboardItem.querySelector('.open-texts-snippets-wrap');
+const openTextsSnippetsWrap = dashboardSidebar.querySelector('.open-texts-snippets-wrap');
 openTextsSnippetsWrap.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#text');
+  document.title = 'Dashboard ∙ Text';
 
   if(!allTextsSnippetsObj) {
     showPreloader();

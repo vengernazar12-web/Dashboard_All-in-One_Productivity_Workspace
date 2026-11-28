@@ -5,10 +5,11 @@ fetchServiceWrap.addEventListener('click', e => {
   if(closestDeleteFieldBtn) closestDeleteFieldBtn.parentElement.remove();
 })
 // Open
-const openFetchServiceBtn = allDashboardItem.querySelector('.open-fetch-service-wrap');
+const openFetchServiceBtn = dashboardSidebar.querySelector('.open-fetch-service-wrap');
 openFetchServiceBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#fetchService');
+  document.title = 'Dashboard ∙ Fetch service';
   fetchServiceWrap.classList.add('show');
 })
 

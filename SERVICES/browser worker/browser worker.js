@@ -20,10 +20,11 @@ function getCorrectUrlForBrowserWorkerIframe(url) {
 
 const browserWorkerWrap = document.querySelector('.browser-worker-wrap');
 // Open
-const openBrowserWorkerBtn = allDashboardItem.querySelector('.open-browser-worker-wrap');
+const openBrowserWorkerBtn = dashboardSidebar.querySelector('.open-browser-worker-wrap');
 openBrowserWorkerBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#browserWorker');
+  document.title = 'Dashboard ∙ Browser worker';
   browserWorkerWrap.classList.add('show');
 })
 

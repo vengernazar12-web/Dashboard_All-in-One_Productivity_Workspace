@@ -48,12 +48,14 @@ Manage and store various data structures:
 - **Media Search**
 - **Browser support**
 - **Distance between places**
+- **Flight tracker**
 
 ### 👁 View
 - **Browser Worker**: Iframe-based viewer with auto-embed for video/audio.
 - **JSON Worker**: JSON tree view, type counting, minification, and CSV/Path export.
 - **CSV Render**: Table rendering, HTML export, metadata (columns/rows/cells), and field sorting.
 - **Markdown render**: markdown to HTML
+- **Domain checker**
 
 ### GAMES
 - **Language learning**: learning with AI

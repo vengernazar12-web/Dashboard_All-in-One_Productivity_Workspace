@@ -2,7 +2,7 @@ const presentationGeneratorWrap = document.querySelector('.presentation-generato
 // Open
 let presentationGenerationLib = false,
   textHeightCalculatorLib = null;
-const openPresentationGeneratorBtn = allDashboardItem.querySelector('button.open-presentation-generator-wrap');
+const openPresentationGeneratorBtn = dashboardSidebar.querySelector('button.open-presentation-generator-wrap');
 openPresentationGeneratorBtn.addEventListener('click', async () => {
   closeAllWraps();
   presentationGeneratorWrap.classList.add('show');
@@ -22,7 +22,8 @@ openPresentationGeneratorBtn.addEventListener('click', async () => {
     setTimeout(() => showPreloader(false), 500);
   }
 
-  history.pushState(null, null, '#presentationGenerator')
+  history.pushState(null, null, '#presentationGenerator');
+  document.title = 'Dashboard ∙ Presentation generator';
 })
 
 const PRESENTATION_GENERATOR_URL = 'https://presentation-generator.dark-backend.workers.dev';

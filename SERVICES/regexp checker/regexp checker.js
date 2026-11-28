@@ -1,9 +1,10 @@
 const regexpCheckerWrap = document.querySelector('.regexp-checker-wrap');
 // Open
-const openRegexpCheckerBtn = allDashboardItem.querySelector('.open-regexp-checker-wrap');
+const openRegexpCheckerBtn = dashboardSidebar.querySelector('.open-regexp-checker-wrap');
 openRegexpCheckerBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#regexpChecker');
+  document.title = 'Dashboard ∙ Regexp checker';
   regexpCheckerWrap.classList.add('show');
 })
 

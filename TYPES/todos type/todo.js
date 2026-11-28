@@ -3,10 +3,11 @@ todoWrap.addEventListener('click', e => {
   if(!e.target.classList.contains('toggle-add-todo-form') && !e.target.closest('.add-todo-form')) addTodoForm.classList.remove('show');
 })
 // Open todo wrap
-const openTodoWrapBtn = allDashboardItem.querySelector('.open-todo-wrap');
+const openTodoWrapBtn = dashboardSidebar.querySelector('.open-todo-wrap');
 openTodoWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#todo');
+  document.title = 'Dashboard ∙ Todo';
 
   if(!allTodosObj) {
     showPreloader();

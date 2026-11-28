@@ -1,9 +1,10 @@
 const imageCompressWrap = document.querySelector('.image-compressor-wrap');
 // Open
-const openImageCompressBtn = allDashboardItem.querySelector('.open-image-compressor-wrap');
+const openImageCompressBtn = dashboardSidebar.querySelector('.open-image-compressor-wrap');
 openImageCompressBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#compressImage');
+  document.title = 'Dashboard ∙ Compress image';
 
   if (!imgCompressLoaded) {
     showPreloader();

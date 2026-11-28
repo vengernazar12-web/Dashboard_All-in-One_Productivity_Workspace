@@ -12,18 +12,18 @@ document.documentElement.style.setProperty('--del-animation-time', `${delAnimTim
 // ============================
 
 // All dashboard items(.--opened-btns)
-const allDashboardItem = document.querySelector('.all-dashboard-items');
-allDashboardItem.addEventListener('click', e => {
+const dashboardSidebar = document.querySelector('.all-dashboard-items');
+dashboardSidebar.addEventListener('click', e => {
   if(e.target.tagName === 'BUTTON') document.body.style.overflow = 'hidden';
 })
 
 // Toggle
-const toggleAllDashboardItemBtn = allDashboardItem.querySelector('.toggle-dashboard-items-btn');
-toggleAllDashboardItemBtn.addEventListener('click', () => {
-  allDashboardItem.classList.toggle('open');
-  tagUseInToggleSidebarBtn.setAttribute('href', `#${allDashboardItem.classList.contains('open') ? 'close-panel' : 'open-panel'}`);
+const toggleDashboardSidebarBtn = dashboardSidebar.querySelector('.toggle-dashboard-items-btn');
+toggleDashboardSidebarBtn.addEventListener('click', () => {
+  dashboardSidebar.classList.toggle('open');
+  tagUseInToggleSidebarBtn.setAttribute('href', `#${dashboardSidebar.classList.contains('open') ? 'close-panel' : 'open-panel'}`);
 
-  if(allDashboardItem.classList.contains('open')) {
+  if(dashboardSidebar.classList.contains('open')) {
     // Toggle unsaved marks
     openTodoWrapBtn.classList.toggle('unsaved', todoSaveBtn.classList.contains('unsaved'));
     openNoteWrapBtn.classList.toggle('unsaved', noteSaveBtn.classList.contains('unsaved'));
@@ -36,7 +36,7 @@ toggleAllDashboardItemBtn.addEventListener('click', () => {
     setOpenBtnsTexts();
 
     // Set active wrap (for buttons)
-    allDashboardItem.querySelector('button.active-btn')?.classList.remove('active-btn'); // Remove active-btn class
+    dashboardSidebar.querySelector('button.active-btn')?.classList.remove('active-btn'); // Remove active-btn class
 
     // Types
     if(todoWrap.classList.contains('show')) openTodoWrapBtn.classList.add('active-btn');
@@ -83,13 +83,15 @@ toggleAllDashboardItemBtn.addEventListener('click', () => {
     else if(guessingWrap.classList.contains('show')) openGuessingBtn.classList.add('active-btn');
     else if(presentationGeneratorWrap.classList.contains('show')) openPresentationGeneratorBtn.classList.add('active-btn');
     else if(translatorAiWrap.classList.contains('show')) openTranslatorAiBtn.classList.add('active-btn');
+    else if(flightTrackerWrap.classList.contains('show')) openFlightTrackerBtn.classList.add('active-btn');
+    else if(domainCheckerWrap.classList.contains('show')) openDomainCheckerBtn.classList.add('active-btn');
 
     else if(settingsWrap.classList.contains('show')) openSettingsWrapBtn.classList.add('active-btn');
     else if(commandRunnerWrap.classList.contains('show')) openCommandRunnerWrapBtn.classList.add('active-btn');
   }
 })
 
-const tagUseInToggleSidebarBtn = toggleAllDashboardItemBtn.querySelector('use');
+const tagUseInToggleSidebarBtn = toggleDashboardSidebarBtn.querySelector('use');
 
 // Close all wraps
 function closeAllWraps() {
@@ -98,7 +100,7 @@ function closeAllWraps() {
   undoLastActionBlock.classList.remove('show');
   lastDataForUndoAction = null;
 
-  if(allDashboardItem.classList.contains('open')) toggleAllDashboardItemBtn.click();
+  if(dashboardSidebar.classList.contains('open')) toggleDashboardSidebarBtn.click();
 }
 
 // Mark and render init wrap
@@ -250,7 +252,7 @@ document.addEventListener('keydown', e => {
   // Open side panel
   else if(e.ctrlKey && e.code === 'KeyP') {
     e.preventDefault();
-    toggleAllDashboardItemBtn.click();
+    toggleDashboardSidebarBtn.click();
   }
 
   // Close focus code wrap
@@ -319,12 +321,14 @@ document.addEventListener('keydown', e => {
     else if(ipSearchWrap.classList.contains('show')) searchIpBtn.click();
     else if(mediaSearchWrap.classList.contains('show')) searchMediaBtn.click();
     else if(guessingWrap.classList.contains('show')) guessingSendBtn.click();
+    else if(flightTrackerWrap.classList.contains('show')) flightTrackerSearchBtn.click();
+    else if(domainCheckerWrap.classList.contains('show')) domainCheckerCheckBtn.click();
   }
 })
 
 // Document click event
 document.addEventListener('click', e => {
-  if(allDashboardItem.classList.contains('open') && !e.target.closest('.all-dashboard-items')) toggleAllDashboardItemBtn.click();
+  if(dashboardSidebar.classList.contains('open') && !e.target.closest('.all-dashboard-items')) toggleDashboardSidebarBtn.click();
 
   if(showFieldsBlock.classList.contains('show') && !e.target.closest('.show-fields-block')) showFieldsBlock.classList.remove('show');
 })

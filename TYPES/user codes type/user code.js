@@ -3,10 +3,11 @@ userCodeWrap.addEventListener('click', e => {
   if(!e.target.classList.contains('toggle-add-new-block-code-form') && !e.target.closest('.add-new-block-code-form')) addCodeBlockForm.classList.remove('show');
 })
 // Open
-const openCodeWrapBtn = allDashboardItem.querySelector('.open-user-code-wrap');
+const openCodeWrapBtn = dashboardSidebar.querySelector('.open-user-code-wrap');
 openCodeWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
   history.pushState({}, null, '#code');
+  document.title = 'Dashboard ∙ Code';
 
   if(!codeMirrorLoaded || !allUserCodesObj) {
     preloaderProgress.max = 1;

@@ -1,11 +1,12 @@
 const codeAiWrap = document.querySelector('.code-ai-wrap');
 // Open
-const openCodeAiBtn = allDashboardItem.querySelector('.open-code-ai-wrap');
+const openCodeAiBtn = dashboardSidebar.querySelector('.open-code-ai-wrap');
 openCodeAiBtn.addEventListener('click', () => {
   closeAllWraps();
   codeAiWrap.classList.add('show');
 
   history.pushState(null, {}, '#codeAi');
+  document.title = 'Dashboard ∙ Code AI';
 })
 
 const codeAiLoader = codeAiWrap.querySelector('span.loader');

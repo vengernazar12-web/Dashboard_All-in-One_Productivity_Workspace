@@ -1,9 +1,10 @@
 const qrCodeGenerationWrap = document.querySelector('.qr-code-generation-wrap');
 // Open
-const openQrCodeGenerationBtn = allDashboardItem.querySelector('.open-qr-code-generation-wrap');
+const openQrCodeGenerationBtn = dashboardSidebar.querySelector('.open-qr-code-generation-wrap');
 openQrCodeGenerationBtn.addEventListener('click', () => {
   closeAllWraps();
   history.pushState({}, null, '#qrCodeGenerator');
+  document.title = 'Dashboard ∙ QR-Code generator';
   qrCodeGenerationWrap.classList.add('show');
 });
 

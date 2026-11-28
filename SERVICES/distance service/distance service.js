@@ -1,11 +1,12 @@
 const distanceServiceWrap = document.querySelector('.distance-service-wrap');
 // Open
-const openDistanceServiceBtn = allDashboardItem.querySelector('.open-distance-service-wrap');
+const openDistanceServiceBtn = dashboardSidebar.querySelector('.open-distance-service-wrap');
 openDistanceServiceBtn.addEventListener('click', () => {
   closeAllWraps();
   distanceServiceWrap.classList.add('show');
 
   history.pushState(null, {}, '#distanceBetweenPlaces');
+  document.title = 'Dashboard ∙ Distance between places';
 });
 
 const distanceServiceLoader = distanceServiceWrap.querySelector('span.loader');
