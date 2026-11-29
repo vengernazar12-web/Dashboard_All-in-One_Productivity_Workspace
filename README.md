@@ -28,6 +28,7 @@ Manage and store various data structures:
 - **ASCII worker**
 - **Substrings search**
 - **Text Worker**
+- **Random generators**: uuid, passwords, numbers, hashes (SHA-1, SHA-256, SHA-384, SHA-512), HEX and RGB and HSL colors, IPv4, emoji, username, random choice (from a string like "1, 2, 3"), time (hh:mm:ss), CSS gradients
 
 ### 🤖 AI
 - **Reasoning AI**: Specialized in complex logic processing.

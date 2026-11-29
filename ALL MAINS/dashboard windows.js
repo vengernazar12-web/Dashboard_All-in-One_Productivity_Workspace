@@ -21,13 +21,14 @@ const dashboardWindowsBtnsFromNames = {
   colorWorker: openColorWorkerBtn,
   filesInfo: openFilesInfoBtn,
   substringsSearch: openSubstringsSearchBtn,
+  textWorker: openTextWorkerServiceBtn,
+  randomGenerators: openRandomGeneratorsBtn,
 
   // AI
   reasoningAi: openReasoningAiBtn,
   templateAi: openTempAiBtn,
   textToSpeech: openTextToSpeechBtn,
   imageGeneration: openGenerateImgWrapBtn,
-  textWorker: openTextWorkerServiceBtn,
   aiTokenCounter: openTokenCounterBtn,
   codeAi: openCodeAiBtn,
   ideaGenerator: openIdeaGeneratorBtn,

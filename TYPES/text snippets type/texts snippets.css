@@ -46,14 +46,6 @@
 }
 .add-text-snippet-content-textarea::placeholder { color: var(--text-color); }
 
-.add-text-snippet-btn {
-  margin: 5px;
-  color: var(--border-color);
-  border: 1px solid var(--border-color);
-  padding: 3px;
-  border-radius: 5px;
-}
-
 .add-text-snippet-form > .content-limit-txt {
   position: absolute;
   bottom: 5px;

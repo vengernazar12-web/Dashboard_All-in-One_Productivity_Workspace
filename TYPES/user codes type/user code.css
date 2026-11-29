@@ -61,10 +61,6 @@
   position: absolute;
   bottom: 5px;
   right: 5px;
-  font-size: 1.3rem;
-  color: var(--text-color);
-  background: var(--block-bg);
-  border-radius: 5px;
 }
 
 /* User code blocks */

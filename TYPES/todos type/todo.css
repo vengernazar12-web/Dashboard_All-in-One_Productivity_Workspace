@@ -150,17 +150,13 @@
   left: 2.5%;
   width: 95%;
 }
-.add-todo {
+.todo-wrap .add-todo {
   position: absolute;
   top: 25px;
   right: 2.5%;
-  border: 1px solid var(--border-color);
   height: 30px;
-  border-radius: 10px;
   width: 12.5%;
-  font-size: 0.8rem;
-  background-color: #fff;
-  color: black;
+  padding: 0;
 }
 
 /* Todo save btn */

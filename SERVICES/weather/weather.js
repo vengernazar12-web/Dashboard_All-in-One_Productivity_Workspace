@@ -109,17 +109,323 @@ function renderFoundCities(txt) {
 
 // render info
 async function renderInfo(city, coordinates) {
-  const resp = await fetch(WORKER_WEATHER_API, {
+  const data = await fetch(WORKER_WEATHER_API, {
     method: 'POST',
-    headers: {'Content-Type': 'application/json',},
+    headers: { 'Content-Type': 'application/json', },
     body: JSON.stringify({
       point: coordinates,
       need: 'info',
     })
-  });
-  const info = await resp.text();
+  }).then(r => r.json());
 
-  weatherInfoBlock.innerHTML = info;
+  const forecastDays = data.forecast?.forecastday ?? [];
+  const alerts = data.alerts?.alert ?? [];
+  const airQuality = data.current?.air_quality;
+
+  weatherInfoBlock.innerHTML = `
+<div class="weather-info-block">
+    <!-- LOCATION -->
+    <div class="weather-location">
+        <div>
+            <h2>${hashHtmlSymbols(data.location?.name)}</h2>
+            <p>${hashHtmlSymbols(data.location?.region)}, ${hashHtmlSymbols(data.location?.country)}</p>
+            <p>Local time: ${hashHtmlSymbols(data.location?.localtime)}</p>
+        </div>
+
+        <div class="weather-coordinates">${data.location?.lat ?? '—'}°, ${data.location?.lon ?? '—'}°</div>
+    </div>
+
+    <!-- CURRENT WEATHER -->
+    <section class="weather-current">
+        <div class="weather-current-main">
+            <div>
+                <p class="weather-label">Current weather</p>
+                <div class="weather-temperature">${data.current?.temp_c ?? '—'}<p>°C</p></div>
+                <p>${hashHtmlSymbols(data.current?.condition?.text)}</p>
+                <p class="weather-muted">Feels like ${data.current?.feelslike_c ?? '—'}°C</p>
+            </div>
+
+            <img src="https:${hashHtmlSymbols(data.current?.condition?.icon)}" alt="${hashHtmlSymbols(data.current?.condition?.text)}" class="weather-main-icon" >
+        </div>
+
+        <div class="weather-metrics">
+            ${[
+      ['Wind', `${data.current?.wind_kph ?? '—'} km/h`],
+      ['Wind gust', `${data.current?.gust_kph ?? '—'} km/h`],
+      ['Direction', data.current?.wind_dir ?? '—'],
+      ['Humidity', `${data.current?.humidity ?? '—'}%`],
+      ['Pressure', `${data.current?.pressure_mb ?? '—'} mb`],
+      ['Precipitation', `${data.current?.precip_mm ?? '—'} mm`],
+      ['Cloud cover', `${data.current?.cloud ?? '—'}%`],
+      ['Visibility', `${data.current?.vis_km ?? '—'} km`],
+      ['UV index', data.current?.uv ?? '—'],
+      ['Dew point', `${data.current?.dewpoint_c ?? '—'}°C`],
+      ['Wind chill', `${data.current?.windchill_c ?? '—'}°C`],
+      ['Heat index', `${data.current?.heatindex_c ?? '—'}°C`],
+      ['Is daytime', data.current?.is_day ? 'Yes' : 'No']
+    ].map(([label, value]) => `
+                <div class="weather-metric">
+                    <p>${label}</p>
+                    <strong>${value}</strong>
+                </div>
+            `).join('')}
+        </div>
+    </section>
+
+    <!-- AIR QUALITY -->
+    ${airQuality ? `
+        <section class="weather-section">
+            <div class="weather-section-title">
+                <h3>Air quality</h3>
+                <p class="weather-section-subtitle">Current conditions</p>
+            </div>
+
+            <div class="weather-metrics">
+                ${[
+        ['CO', airQuality.co, 'μg/m³'],
+        ['NO₂', airQuality.no2, 'μg/m³'],
+        ['O₃', airQuality.o3, 'μg/m³'],
+        ['SO₂', airQuality.so2, 'μg/m³'],
+        ['PM2.5', airQuality.pm2_5, 'μg/m³'],
+        ['PM10', airQuality.pm10, 'μg/m³'],
+        ['EPA index', airQuality['us-epa-index'], ''],
+        ['DEFRA index', airQuality['gb-defra-index'], '']
+      ].map(([label, value, unit]) => `
+                    <div class="weather-metric">
+                        <p>${label}</p>
+                        <strong>${value ?? '—'} ${unit}</strong>
+                    </div>
+                `).join('')}
+            </div>
+        </section>` : ''}
+
+    <!-- 3 DAY FORECAST -->
+    <section class="weather-section">
+        <div class="weather-section-title"><h3>3-day forecast</h3></div>
+
+        <div class="weather-forecast-list">
+            ${forecastDays.map((forecastDay, index) => {
+        const day = forecastDay.day;
+        const astro = forecastDay.astro;
+
+        return `
+                    <div class="weather-day">
+                        <div class="weather-day-header">
+                            <div>
+                                <h4>${index === 0 ? 'Today' : hashHtmlSymbols(forecastDay.date)}</h4>
+                                <p>${hashHtmlSymbols(day?.condition?.text)}</p>
+                            </div>
+
+                            <img src="https:${hashHtmlSymbols(day?.condition?.icon)}" alt="" >
+
+                            <div class="weather-day-temperature">
+                                <strong>${day?.maxtemp_c ?? '—'}°</strong>
+                                <p>${day?.mintemp_c ?? '—'}°</p>
+                            </div>
+                        </div>
+
+                        <div class="weather-metrics">
+                            ${[
+            ['Average temp', `${day?.avgtemp_c ?? '—'}°C`],
+            ['Max wind', `${day?.maxwind_kph ?? '—'} km/h`],
+            ['Precipitation', `${day?.totalprecip_mm ?? '—'} mm`],
+            ['Snowfall', `${day?.totalsnow_cm ?? '—'} cm`],
+            ['Humidity', `${day?.avghumidity ?? '—'}%`],
+            ['Visibility', `${day?.avgvis_km ?? '—'} km`],
+            ['UV index', day?.uv ?? '—'],
+            ['Rain chance', `${day?.daily_chance_of_rain ?? '—'}%`],
+            ['Snow chance', `${day?.daily_chance_of_snow ?? '—'}%`],
+            ['Rain expected', day?.daily_will_it_rain ? 'Yes' : 'No'],
+            ['Snow expected', day?.daily_will_it_snow ? 'Yes' : 'No']
+          ].map(([label, value]) => `
+                                <div class="weather-metric">
+                                    <p>${label}</p>
+                                    <strong>${value}</strong>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="weather-astro">
+                            <div>
+                                <p>Sunrise</p>
+                                <strong>${hashHtmlSymbols(astro?.sunrise)}</strong>
+                            </div>
+                            <div>
+                                <p>Sunset</p>
+                                <strong>${hashHtmlSymbols(astro?.sunset)}</strong>
+                            </div>
+                            <div>
+                                <p>Moonrise</p>
+                                <strong>${hashHtmlSymbols(astro?.moonrise)}</strong>
+                            </div>
+                            <div>
+                                <p>Moonset</p>
+                                <strong>${hashHtmlSymbols(astro?.moonset)}</strong>
+                            </div>
+                            <div>
+                                <p>Moon phase</p>
+                                <strong>${hashHtmlSymbols(astro?.moon_phase)}</strong>
+                            </div>
+                            <div>
+                                <p>Moon illumination</p>
+                                <strong>${astro?.moon_illumination ?? '—'}%</strong>
+                            </div>
+                        </div>
+
+                        ${forecastDay.air_quality ? `
+                            <details class="weather-extra">
+                                <summary>Daily air quality</summary>
+                                <div class="weather-metrics">
+                                    ${[
+              ['CO', forecastDay.air_quality.co],
+              ['NO₂', forecastDay.air_quality.no2],
+              ['O₃', forecastDay.air_quality.o3],
+              ['SO₂', forecastDay.air_quality.so2],
+              ['PM2.5', forecastDay.air_quality.pm2_5],
+              ['PM10', forecastDay.air_quality.pm10],
+              ['EPA index', forecastDay.air_quality['us-epa-index']],
+              ['DEFRA index', forecastDay.air_quality['gb-defra-index']]
+            ].map(([label, value]) => `
+                                        <div class="weather-metric">
+                                            <p>${label}</p>
+                                            <strong>${value ?? '—'}</strong>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </details>` : ''}
+
+                        ${forecastDay.pollen ? `
+                            <details class="weather-extra">
+                                <summary>Pollen information</summary>
+                                <div class="weather-metrics">
+                                    ${Object.entries(forecastDay.pollen).map(([label, value]) => `
+                                        <div class="weather-metric">
+                                            <p>${hashHtmlSymbols(label)}</p>
+                                            <strong>${hashHtmlSymbols(value)}</strong>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </details>` : ''}
+
+                        <!-- HOURLY FORECAST -->
+                        <details class="weather-extra">
+                            <summary>Hourly forecast (${forecastDay.hour?.length ?? 0} hours)</summary>
+
+                            <div class="weather-hourly-wrapper">
+                                <table class="weather-hourly">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Weather</th>
+                                            <th>Temp.</th>
+                                            <th>Feels like</th>
+                                            <th>Rain</th>
+                                            <th>Precip.</th>
+                                            <th>Wind</th>
+                                            <th>Direction</th>
+                                            <th>Humidity</th>
+                                            <th>Pressure</th>
+                                            <th>Cloud</th>
+                                            <th>Visibility</th>
+                                            <th>UV</th>
+                                            <th>Gust</th>
+                                            <th>Snow</th>
+                                            <th>Day</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        ${(forecastDay.hour ?? []).map(hour => `
+                                            <tr>
+                                                <td>${hashHtmlSymbols(hour.time?.split(' ')[1])}</td>
+                                                <td>
+                                                    <div class="weather-hour-condition">
+                                                        <img src="https:${hashHtmlSymbols(hour.condition?.icon)}" alt="">
+                                                        <p>${hashHtmlSymbols(hour.condition?.text)}</p>
+                                                    </div>
+                                                </td>
+                                                <td>${hour.temp_c ?? '—'}°</td>
+                                                <td>${hour.feelslike_c ?? '—'}°</td>
+                                                <td>${hour.chance_of_rain ?? '—'}%</td>
+                                                <td>${hour.precip_mm ?? '—'} mm</td>
+                                                <td>${hour.wind_kph ?? '—'} km/h</td>
+                                                <td>${hashHtmlSymbols(hour.wind_dir)}</td>
+                                                <td>${hour.humidity ?? '—'}%</td>
+                                                <td>${hour.pressure_mb ?? '—'} mb</td>
+                                                <td>${hour.cloud ?? '—'}%</td>
+                                                <td>${hour.vis_km ?? '—'} km</td>
+                                                <td>${hour.uv ?? '—'}</td>
+                                                <td>${hour.gust_kph ?? '—'} km/h</td>
+                                                <td>${hour.chance_of_snow ?? '—'}%</td>
+                                                <td>${hour.is_day ? 'Yes' : 'No'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                `;
+      }).join('')}
+        </div>
+    </section>
+
+    <!-- WEATHER ALERTS -->
+    <section class="weather-section">
+        <div class="weather-section-title">
+            <h3>Weather alerts</h3>
+            <p class="weather-section-subtitle">${alerts.length} alerts</p>
+        </div>
+
+        ${alerts.length ? alerts.map(alert => `
+            <div class="weather-alert">
+                <div class="weather-alert-header">
+                    <h4>${hashHtmlSymbols(alert.headline || alert.event)}</h4>
+                    <p>${hashHtmlSymbols(alert.severity)}</p>
+                </div>
+
+                <div class="weather-metrics">
+                    ${[
+          ['Event', alert.event],
+          ['Type', alert.msgType],
+          ['Urgency', alert.urgency],
+          ['Category', alert.category],
+          ['Certainty', alert.certainty],
+          ['Areas', alert.areas],
+          ['Effective', alert.effective],
+          ['Expires', alert.expires],
+          ['Note', alert.note]
+        ].map(([label, value]) => `
+                        ${value ? `
+                            <div class="weather-metric">
+                                <p>${label}</p>
+                                <strong>${hashHtmlSymbols(value)}</strong>
+                            </div>
+                        ` : ''}
+                    `).join('')}
+                </div>
+
+                <div class="weather-alert-description">
+                    <strong>Description</strong>
+                    <p>${hashHtmlSymbols(alert.desc)}</p>
+                </div>
+
+                ${alert.instruction ? `
+                    <div class="weather-alert-description">
+                        <strong>Instructions</strong>
+                        <p>${hashHtmlSymbols(alert.instruction)}</p>
+                    </div>
+                ` : ''}
+            </div>
+        `).join('') : `
+            <div class="weather-empty">
+                No active weather alerts
+            </div>
+        `}
+    </section>
+
+</div>
+`;
   weatherInfoBlock.dataset.coord = coordinates;
 }
 

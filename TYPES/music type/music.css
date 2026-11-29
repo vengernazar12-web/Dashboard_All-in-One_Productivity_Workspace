@@ -16,14 +16,8 @@
 }
 .add-music-form > input { width: 100%; }
 .add-music-form > .name { margin-bottom: 10px; }
-.add-music-btn {
-  color: var(--text-color);
-  padding: 3px;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  margin-top: 5px;
-  background: var(--block-bg);
-}
+
+.add-music-btn { margin-top: 10px; }
 
 .search-music-input {
   position: absolute;

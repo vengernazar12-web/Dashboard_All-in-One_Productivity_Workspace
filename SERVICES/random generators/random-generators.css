@@ -1,0 +1,149 @@
+.random-generators-wrap > div.main {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: transparent;
+  border: none;
+  width: calc(100% - 20px);
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 15px;
+}
+
+.random-generators-wrap > div.main > div {
+  width: 100%;
+  height: max-content;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 7px;
+  background: var(--block-bg);
+  border: none;
+  border-radius: 10px;
+  padding: 7px;
+}
+
+.random-generators-wrap > div.main h3 {
+  font-size: 18px;
+  width: 100%;
+  text-align: center;
+}
+
+.random-generators-wrap > div.main h4 {
+  font-size: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+.random-generators-wrap > div.main input,
+.random-generators-wrap > div.main textarea,
+.random-generators-wrap > div.main p,
+.random-generators-wrap > div.main select {
+  flex: 1;
+  min-width: 75px;
+  height: 30px;
+}
+
+.random-generators-wrap > div.main textarea { height: 100px; }
+
+.random-generators-wrap > div.main p {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  align-items: center;
+  gap: 7px;
+  text-wrap: wrap;
+  word-break: break-all;
+  font-size: 13px;
+  height: max-content;
+}
+
+.random-generators-wrap > div.main select {
+  background: var(--block-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  color: var(--text-color);
+}
+
+.random-generators-wrap > div.main button {
+  border-radius: 7px;
+  background: var(--block-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  width: 55px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.random-generators-wrap > div.main input[type="checkbox"] {
+  flex: none;
+  min-height: auto;
+  min-width: auto;
+  width: 20px;
+  height: 20px;
+}
+
+/* --- PASSWORDS --- */
+.random-generators-wrap div.password > .arguments {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--block-bg);
+  border-radius: 7px;
+  border: 1px dashed var(--border-color);
+  padding: 7px;
+  width: 100%;
+}
+
+.random-generators-wrap div.password .arg {
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+  gap: 15px;
+  align-items: center;
+}
+
+/* --- HASHES --- */
+.random-generators-wrap div.hashes > div.result {
+  width: 100%;
+  height: max-content;
+  background: var(--block-bg);
+  border-radius: 7px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.random-generators-wrap div.hashes > div.result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--block-bg);
+  border: 1px dashed var(--border-color);
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.random-generators-wrap div.hashes > button { height: 100px; }
+
+/* --- COLORS (HEX, RGB, HSL) --- */
+.random-generators-wrap div.HEX > div.alpha,
+.random-generators-wrap div.rgb > div.alpha,
+.random-generators-wrap div.HSL > div.alpha {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: left;
+}
+
+/* Loader */
+.random-generators-wrap > span.loader {
+  position: fixed;
+  display: none;
+}

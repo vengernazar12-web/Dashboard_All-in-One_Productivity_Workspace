@@ -106,10 +106,6 @@
   position: absolute;
   bottom: 5px;
   right: 5px;
-  font-size: 1.3rem;
-  background: var(--block-bg);
-  color: var(--text-color);
-  border-radius: 7px;
 }
 
 /* Limits texts */

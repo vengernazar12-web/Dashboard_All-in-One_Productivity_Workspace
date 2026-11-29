@@ -85,6 +85,7 @@ toggleDashboardSidebarBtn.addEventListener('click', () => {
     else if(translatorAiWrap.classList.contains('show')) openTranslatorAiBtn.classList.add('active-btn');
     else if(flightTrackerWrap.classList.contains('show')) openFlightTrackerBtn.classList.add('active-btn');
     else if(domainCheckerWrap.classList.contains('show')) openDomainCheckerBtn.classList.add('active-btn');
+    else if(randomGeneratorsWrap.classList.contains('show')) openRandomGeneratorsBtn.classList.add('active-btn');
 
     else if(settingsWrap.classList.contains('show')) openSettingsWrapBtn.classList.add('active-btn');
     else if(commandRunnerWrap.classList.contains('show')) openCommandRunnerWrapBtn.classList.add('active-btn');
@@ -128,21 +129,25 @@ function addUnsavedMarkAndRenderInitWrap() {
 
 // Replace: htmlSymbols - symbol code; hash html symbols
 function hashHtmlSymbols(content) {
+  if(typeof content !== 'string') return content;
+
   return content
-  ?.replaceAll('&', '&amp;')
-  ?.replaceAll('<', '&lt;')
-  ?.replaceAll('>', '&gt;')
-  ?.replaceAll('"', '&quot;')
-  ?.replaceAll("'", '&#39;');
+    ?.replaceAll('&', '&amp;')
+    ?.replaceAll('<', '&lt;')
+    ?.replaceAll('>', '&gt;')
+    ?.replaceAll('"', '&quot;')
+    ?.replaceAll("'", '&#39;');
 }
 // Replace symbol code to symbol
 function unhashHtmlSymbols(content) {
+  if(typeof content !== 'string') return content;
+
   return content
-  ?.replaceAll('&lt;', '<')
-  ?.replaceAll('&gt;', '>')
-  ?.replaceAll('&quot;', '"')
-  ?.replaceAll("&#39;", "'")
-  ?.replaceAll('&amp;', '&');
+    ?.replaceAll('&lt;', '<')
+    ?.replaceAll('&gt;', '>')
+    ?.replaceAll('&quot;', '"')
+    ?.replaceAll("&#39;", "'")
+    ?.replaceAll('&amp;', '&');
 }
 
 // Load script
