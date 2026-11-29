@@ -4,6 +4,7 @@
   left: 10px;
   width: calc(100% - 180px);
 }
+
 .ip-search-wrap > button {
   position: absolute;
   top: 10px;
@@ -15,32 +16,152 @@
   border-radius: 10px;
   border: 1px solid var(--border-color);
 }
+
 .ip-search-wrap > div {
   position: absolute;
   top: 50px;
   left: 10px;
-  width: calc(100% - 20px);
-  height: max-content;
-  max-height: calc(100% - 50px);
-  background: var(--block-bg);
-  color: var(--text-color);
-  border: 1px dashed green;
-  border-radius: 10px;
-  padding: 0 5px 5px 5px;
-  overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 16px;
+  width: calc(100% - 20px);
 }
-.ip-search-wrap > div > h4 {
-  border-bottom: 1px solid var(--border-color);
-}
-.ip-search-wrap > div *:not(h3):not(img) { user-select: text; }
 
-.ip-search-wrap > div > .title-and-img {
+/* RESULT */
+.ip-search-wrap .ip-search-header,
+.ip-search-wrap .ip-search-section {
+  background: var(--block-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.ip-search-wrap .ip-search-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
 
-.ip-search-wrap > .loader { display: none; }
+.ip-search-wrap .ip-search-header h2 {
+  font-size: 25px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.ip-search-wrap .ip-search-label {
+  color: var(--accent-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ip-search-wrap .ip-search-muted {
+  color: var(--text-color);
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+.ip-search-wrap .ip-search-flag {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ip-search-wrap .ip-search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ip-search-wrap .ip-search-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ip-search-wrap .ip-search-section-title h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.ip-search-wrap .ip-search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.ip-search-wrap .ip-search-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: rgba(15, 35, 40, 0.35);
+  border: 1px solid rgba(27, 86, 96, 0.5);
+  border-radius: 9px;
+}
+
+.ip-search-wrap .ip-search-item p {
+  color: var(--text-color);
+  font-size: 12px;
+}
+
+.ip-search-wrap .ip-search-item strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ip-search-wrap .ip-search-security-item strong {
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.ip-search-wrap .ip-search-danger {
+  color: red;
+  background: rgba(220, 60, 60, 0.12);
+}
+
+.ip-search-wrap .ip-search-safe {
+  color: green;
+  background: rgba(50, 180, 110, 0.12);
+}
+
+.ip-search-wrap .ip-search-map-link {
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  transition: opacity 0.2s;
+}
+
+.ip-search-wrap .ip-search-map-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+  .ip-search-wrap .ip-search-header,
+  .ip-search-wrap .ip-search-section {
+    padding: 13px;
+  }
+
+  .ip-search-wrap .ip-search-header h2 {
+    font-size: 21px;
+  }
+
+  .ip-search-wrap .ip-search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Loader */
+.ip-search-wrap > .loader {
+  display: none;
+}
