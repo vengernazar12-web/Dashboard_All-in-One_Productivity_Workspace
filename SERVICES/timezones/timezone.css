@@ -26,21 +26,20 @@
   contain: content;
 }
 
-.all-timezones-container>pre {
+.all-timezones-container > pre {
   border: 1px solid var(--border-color);
   background: transparent;
-  margin-bottom: 1px;
-  border-radius: 3px;
-  padding: 1px;
-  padding-left: 4px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  padding: 5px 10px;
   text-wrap: wrap;
   cursor: pointer;
-  transition: border-left-width .2s;
+  transition: transform .2s;
 }
 
-.all-timezones-container>pre:hover {
-  border-left: 7px double var(--border-color);
-  background: var(--block-bg)
+.all-timezones-container > pre:hover {
+  background: var(--block-bg);
+  transform: translateY(-2px);
 }
 
 /* INFO BLOCK */
