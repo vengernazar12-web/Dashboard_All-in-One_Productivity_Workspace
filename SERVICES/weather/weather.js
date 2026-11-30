@@ -123,7 +123,6 @@ async function renderInfo(city, coordinates) {
   const airQuality = data.current?.air_quality;
 
   weatherInfoBlock.innerHTML = `
-<div class="weather-info-block">
     <!-- LOCATION -->
     <div class="weather-location">
         <div>
@@ -423,8 +422,6 @@ async function renderInfo(city, coordinates) {
             </div>
         `}
     </section>
-
-</div>
 `;
   weatherInfoBlock.dataset.coord = coordinates;
 }

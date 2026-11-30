@@ -46,14 +46,12 @@ openTimezoneWrapBtn.addEventListener('click', async () => {
   if(!timezonesArr.length) await initAllTimezones();
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Yes!';
 
   setTimeout(() => showPreloader(false), 500);
-  showResponseFn('Time zones rendered')
   timezoneWrap.classList.add('show');
 })
 
-const timezonesLoader = timezoneWrap.querySelector('span.loader');
+const timezonesLoader = timezoneWrap.querySelector('.loader');
 
 // Timezones arr
 let timezonesArr = [];
@@ -61,8 +59,6 @@ let initUsedTimezonesArr = [];
 
 // Time zone info
 const showZoneTimeBlock = timezoneWrap.querySelector('.time-zone-info-block');
-const timeZoneTitleTxt = showZoneTimeBlock.firstElementChild;
-const timeZoneTimeTxt = showZoneTimeBlock.lastElementChild;
 
 // Show time zone info fn
 let timeZoneInfoTimer = null;
@@ -84,12 +80,89 @@ function showTimeZoneInfo(timeZone) {
       });
       const data = await resp.json();
 
-      timeZoneTitleTxt.textContent = `${data.countryCode} | ${data.countryName}\nTime zone: ${data.zoneName}`;
-      timeZoneTimeTxt.textContent = `
-${data.formatted.replace(' ', '\n')}\n${data.abbreviation}
----
-DST: ${!!(+data.dst)}
-`.trim();
+      showZoneTimeBlock.innerHTML = `
+    <div class="time-zone-header">
+        <div>
+            <p class="time-zone-label">LOCAL TIME</p>
+            <h2>${hashHtmlSymbols(data.formatted)}</h2>
+            <p>${hashHtmlSymbols(data.zoneName)}</p>
+        </div>
+
+        <div class="time-zone-clock-icon">◷</div>
+    </div>
+
+    <div class="time-zone-country">
+        <img src="https://flagsapi.com/${hashHtmlSymbols(data.countryCode)}/flat/64.png" alt="${hashHtmlSymbols(data.countryName)} flag">
+        <div>
+            <strong>${hashHtmlSymbols(data.countryName)}</strong>
+            <p>${hashHtmlSymbols(data.cityName || data.regionName || data.zoneName)}</p>
+        </div>
+    </div>
+
+    <div class="time-zone-metrics">
+        <div class="time-zone-item">
+            <p>GMT offset</p>
+            <strong>${data.gmtOffset >= 0 ? '+' : ''}${data.gmtOffset / 3600}h</strong>
+        </div>
+
+        <div class="time-zone-item">
+            <p>Abbreviation</p>
+            <strong>${hashHtmlSymbols(data.abbreviation)}</strong>
+        </div>
+
+        <div class="time-zone-item">
+            <p>DST</p>
+            <strong>${data.dst === '1' ? 'Active' : data.dst === '0' ? 'Inactive' : 'Unknown'}</strong>
+        </div>
+
+        <div class="time-zone-item">
+            <p>Timestamp</p>
+            <strong>${data.timestamp ?? '—'}</strong>
+        </div>
+    </div>
+
+    <div class="time-zone-extra">
+        <h3>Timezone details</h3>
+
+        <div class="time-zone-details">
+            <div>
+                <p>Country code</p>
+                <strong>${hashHtmlSymbols(data.countryCode)}</strong>
+            </div>
+
+            <div>
+                <p>City</p>
+                <strong>${hashHtmlSymbols(data.cityName || '—')}</strong>
+            </div>
+
+            <div>
+                <p>Region</p>
+                <strong>${hashHtmlSymbols(data.regionName || '—')}</strong>
+            </div>
+
+            <div>
+                <p>Next abbreviation</p>
+                <strong>${hashHtmlSymbols(data.nextAbbreviation || '—')}</strong>
+            </div>
+
+            <div>
+                <p>Zone start</p>
+                <strong>${data.zoneStart ?? '—'}</strong>
+            </div>
+
+            <div>
+                <p>Zone end</p>
+                <strong>${data.zoneEnd ?? '—'}</strong>
+            </div>
+        </div>
+    </div>
+
+    ${data.message ? `
+        <div class="time-zone-message">
+            ${hashHtmlSymbols(data.message)}
+        </div>
+    ` : ''}
+`;
 
       showZoneTimeBlock.classList.add('open');
     } catch(e) {
