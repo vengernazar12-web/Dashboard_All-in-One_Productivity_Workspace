@@ -14,7 +14,6 @@ async function initAllTimezones() {
     timezonesArr = data.zones;
   } catch {
     showPreloader(false);
-    showBodyScroll();
     return showResponseFn('Something went wrong...');
   }
 
