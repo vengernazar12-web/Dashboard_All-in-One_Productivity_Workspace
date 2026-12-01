@@ -44,7 +44,7 @@ const guessingHistoryCont = guessingWrap.querySelector('div.history');
 const guessingUserAskInput = guessingWrap.querySelector('input');
 
 const guessingRestartBtn = guessingWrap.querySelector('button.restart');
-guessingRestartBtn.addEventListener('click', () => restartGuessingGame());
+guessingRestartBtn.addEventListener('click', restartGuessingGame);
 
 const guessingSendBtn = guessingWrap.querySelector('button.send');
 guessingSendBtn.addEventListener('click', async () => {

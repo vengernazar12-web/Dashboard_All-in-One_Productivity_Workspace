@@ -104,29 +104,6 @@ function closeAllWraps() {
   if(dashboardSidebar.classList.contains('open')) toggleDashboardSidebarBtn.click();
 }
 
-// Mark and render init wrap
-function addUnsavedMarkAndRenderInitWrap() {
-  if(todoWrap.classList.contains('show')) {
-    todoSaveBtn.classList.add('unsaved');
-    renderTodos();
-  } else if(notesWrap.classList.contains('show')) {
-    renderNotesBlocks();
-    noteSaveBtn.classList.add('unsaved');
-  } else if(urlsWrap.classList.contains('show')) {
-    renderAllUrls();
-    urlSaveBtn.classList.add('unsaved');
-  } else if(userCodeWrap.classList.contains('show')) {
-    renderUserCodesBlocks();
-    codeSaveBtn.classList.add('unsaved');
-  } else if(textsSnippetsWrap.classList.contains('show')) {
-    renderTextsSnippets();
-    textSaveBtn.classList.add('unsaved');
-  } else if(musicWrap.classList.contains('show')) {
-    renderMusic();
-    musicSaveBtn.classList.add('unsaved');
-  }
-}
-
 // Replace: htmlSymbols - symbol code; hash html symbols
 function hashHtmlSymbols(content) {
   if(typeof content !== 'string') return content;
@@ -340,7 +317,7 @@ document.addEventListener('click', e => {
 
 // Theme switcher
 const DashboardSwitchTheme = document.querySelector('[data-theme-switcher]');
-DashboardSwitchTheme.addEventListener('click', () => setDashboardTheme())
+DashboardSwitchTheme.addEventListener('click', setDashboardTheme);
 function setDashboardTheme() {
   const theme = localStorage.getItem('todo-theme');
   if(theme === 'dark') {
@@ -472,8 +449,9 @@ const compressImgOptions = {
 function setInitWindowState() {
   const hash = location.hash?.slice(1);
   if(dashboardWindowsBtnsFromNames[hash]) dashboardWindowsBtnsFromNames[hash].click();
+  else closeAllWraps();
 }
-window.addEventListener('popstate', () => setInitWindowState());
+window.addEventListener('popstate', setInitWindowState);
 
 // ------------------------- Render AI markdown
 let renderMarkdownToHTML = null;
