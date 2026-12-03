@@ -283,7 +283,7 @@ document.addEventListener('keydown', e => {
 
   // Global enter
   else if(e.key === 'Enter') {
-    if(assistantWrap.classList.contains('show') && !e.shiftKey) {
+    if(assistantWrap.classList.contains('show') && !e.shiftKey && document.activeElement.closest('.assistant-wrap')) {
       e.preventDefault();
       sendPromptBtn.click();
     }
@@ -450,6 +450,10 @@ function setInitWindowState() {
   const hash = location.hash?.slice(1);
   if(dashboardWindowsBtnsFromNames[hash]) dashboardWindowsBtnsFromNames[hash].click();
   else closeAllWraps();
+
+  const params = new URLSearchParams(window.location.search);
+  const assistantOpen = params.get('assistantOpen') === 'true';
+  if(assistantOpen && !assistantWrap.classList.contains('show')) openAssistantWrapBtn.click();
 }
 window.addEventListener('popstate', setInitWindowState);
 

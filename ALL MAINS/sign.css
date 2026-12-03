@@ -1,15 +1,15 @@
 .sign-window {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   z-index: 1000;
 }
 .sign-forms-container {
   width: 90vw;
-  min-height: 90vh;
+  min-height: 90dvh;
   height: max-content;
   background: var(--block-bg);
   border: 1px solid var(--border-color);
-  margin: 5vh auto;
+  margin: 5dvh auto;
   border-radius: 15px;
   padding: 10px;
   display: flex;

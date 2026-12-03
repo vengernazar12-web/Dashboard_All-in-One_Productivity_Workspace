@@ -12,12 +12,16 @@ async function getAiResponse() {
     assistantLoader.style.display = 'block';
     sendPromptBtn.disabled = true;
 
+    let openedWindow = location.hash?.slice(1) || 'No windows are open.';
+    if(openedWindow && !dashboardWindowsBtnsFromNames[openedWindow]) openedWindow = 'No windows are open.';
+
     const resp = await fetch('https://throbbing-night-c338.dark-backend.workers.dev', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', "Authorization": userId},
       body: JSON.stringify({
         history: historyForAiPrompt,
-        limits: { blocks: allBlockLimitsObj, values: allValuesLimit }
+        limits: { blocks: allBlockLimitsObj, values: allValuesLimit },
+        openedWindow
       })
     })
 

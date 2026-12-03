@@ -76,7 +76,7 @@ function initColorWorkerResult() {
   const hsl = `hsla(${h}, ${s}%, ${l}%, ${alfa})`;
 
   colorWorkerResultCont.innerHTML = `
-<p>${hex}${hexAlfa} ${colorWorkerCreateCopyBtn(hex + hexAlfa)}</p>
+<p>${hex.toUpperCase()}${hexAlfa.toUpperCase()} ${colorWorkerCreateCopyBtn(hex + hexAlfa)}</p>
 <p>${rgb} ${colorWorkerCreateCopyBtn(rgb)}</p>
 <p>${hsl} ${colorWorkerCreateCopyBtn(hsl)}</p>
 `.trim();

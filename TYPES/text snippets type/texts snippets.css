@@ -24,7 +24,7 @@
 
 .add-text-snippet-form {
   position: fixed;
-  top: 12vh;
+  top: 12dvh;
   left: 10%;
   width: calc(80% + 32px);
   height: max-content;
@@ -42,7 +42,7 @@
 .add-text-snippet-content-textarea {
   width: 100%;
   min-height: 45px;
-  max-height: calc(75vh - 50px);
+  max-height: calc(75dvh - 50px);
 }
 .add-text-snippet-content-textarea::placeholder { color: var(--text-color); }
 
@@ -93,7 +93,7 @@
 }
 .text-block svg { color: var(--text-color); }
 .text-block > pre {
-  max-height: 40vh;
+  max-height: 40dvh;
   overflow-y: auto;
   border-top: 1px solid var(--border-color);
   width: 100%;
@@ -111,7 +111,7 @@
 .edit-text-snippet-block {
   display: none;
   position: fixed;
-  top: 12vh;
+  top: 12dvh;
   left: calc(10% + 32px);
   width: calc(80% - 32px);
   background: var(--block-bg);
@@ -127,7 +127,7 @@
 .edit-text-snippet-block > textarea {
   width: 100%;
   min-height: 45px;
-  max-height: 50vh;
+  max-height: 50dvh;
 }
 .edit-text-snippet-block > textarea::placeholder { color: var(--text-color); }
 

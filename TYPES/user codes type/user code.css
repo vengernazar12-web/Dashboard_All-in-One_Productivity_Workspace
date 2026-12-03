@@ -111,7 +111,7 @@ html .is-wrap .CodeMirror {
   background-color: rgb(175, 175, 175);
   color: black;
   text-align: left;
-  max-height: 90vh;
+  max-height: 90dvh;
   font-size: 0.75rem;
 }
 html .is-wrap .CodeMirror-gutters {
@@ -162,10 +162,10 @@ html .is-wrap .CodeMirror .CodeMirror-selected { background-color: rgba(0, 120, 
 }
 .focus-code-wrap .CodeMirror {
   position: absolute;
-  top: 5vh;
+  top: 5dvh;
   left: 3px;
   width: calc(100% - 35px);
-  height: 94vh;
+  height: 94dvh;
   border: 1px solid white;
   text-align: left;
   border-radius: 3px;

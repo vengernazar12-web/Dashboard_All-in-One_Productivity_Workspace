@@ -72,7 +72,7 @@
   width: calc(100% - 20px);
   background: var(--block-bg);
   box-shadow: 0 -1px 5px color-mix(var(--border-color) 30%, transparent);
-  max-height: 80vh;
+  max-height: 80dvh;
 }
 
 .code-ai-wrap > .user-area > textarea {
@@ -80,7 +80,7 @@
   background-color: transparent;
   padding: 10px;
   height: 65px;
-  max-height: calc(80vh - 65px);
+  max-height: calc(80dvh - 65px);
 }
 
 /* FILES & UPLOADS */

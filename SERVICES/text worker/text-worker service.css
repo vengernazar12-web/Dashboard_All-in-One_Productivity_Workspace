@@ -69,10 +69,10 @@
   contain: content;
 }
 
-.text-worker-service-wrap > .cont div { height: max-content; max-height: 100vh; }
+.text-worker-service-wrap > .cont div { height: max-content; max-height: 100dvh; }
 .text-worker-service-wrap > .cont textarea,
 .text-worker-service-wrap > .cont iframe {
-  height: 55vh;
+  height: 55dvh;
   width: 100%;
   overflow: auto;
 }

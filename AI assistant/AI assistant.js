@@ -56,17 +56,19 @@ async function renderHistoryChat() {
 
 // Assistant wrap
 const assistantWrap = document.querySelector('.assistant-wrap');
-// Open
-const openAssistantWrapBtn = dashboardSidebar.querySelector('.open-assistant-wrap');
+// Toggle
+const openAssistantWrapBtn = dashboardSidebar.querySelector('.toggle-assistant-wrap');
 openAssistantWrapBtn.addEventListener('click', async () => {
-  sendPromptBtn.disabled = false;
-  closeAllWraps();
-  history.pushState({}, null, '#assistant');
-  document.title = "Dashboard ∙ Assistant";
-  if(!historyForAiPrompt || historyForAiPrompt.length > 100) await renderHistoryChat();
+  assistantWrap.classList.toggle('show');
+  if(assistantWrap.classList.contains('show')) {
+    if(!historyForAiPrompt || historyForAiPrompt.length > 100) await renderHistoryChat();
 
-  assistantWrap.classList.add('show');
-  userPromptTextarea.focus();
+    userPromptTextarea.focus();
+  }
+
+  const url = new URL(window.location.href);
+  url.searchParams.set('assistantOpen', assistantWrap.classList.contains('show'));
+  history.replaceState(null, null, url);
 });
 
 // Assistant loader
@@ -150,7 +152,7 @@ assistantResponseContainer.addEventListener('click', async e => {
 const userPromptTextarea = assistantWrap.querySelector('.user-prompt-textarea');
 userPromptTextarea.addEventListener('input', () => {
   userPromptTextarea.style.height = '30px';
-  userPromptTextarea.style.height = `${userPromptTextarea.scrollHeight + 3}px`;
+  userPromptTextarea.style.height = `${userPromptTextarea.scrollHeight + 2}px`;
 
   const val = userPromptTextarea.value.trim();
   sendPromptBtn.textContent = val ? '=>' : '🗣';

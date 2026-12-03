@@ -5,7 +5,7 @@
 }
 .add-music-form {
   position: fixed;
-  top: 12vh;
+  top: 12dvh;
   left: 10%;
   width: calc(80% + 32px);
   background: var(--block-bg);
@@ -115,7 +115,7 @@
 /* Edit */
 .edit-music-block {
   position: fixed;
-  top: 12vh;
+  top: 12dvh;
   left: 10%;
   width: calc(80% + 32px);
   background: var(--block-bg);

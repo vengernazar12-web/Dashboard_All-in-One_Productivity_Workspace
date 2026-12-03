@@ -1,6 +1,4 @@
 const dashboardWindowsBtnsFromNames = {
-  assistant: openAssistantWrapBtn,
-
   // TYPES
   todo: openTodoWrapBtn,
   note: openNoteWrapBtn,
@@ -23,13 +21,14 @@ const dashboardWindowsBtnsFromNames = {
   substringsSearch: openSubstringsSearchBtn,
   textWorker: openTextWorkerServiceBtn,
   randomGenerators: openRandomGeneratorsBtn,
+  asciiWorker: openAsciiWorkerBtn,
+  aiTokenCounter: openTokenCounterBtn,
 
   // AI
   reasoningAi: openReasoningAiBtn,
   templateAi: openTempAiBtn,
   textToSpeech: openTextToSpeechBtn,
   imageGeneration: openGenerateImgWrapBtn,
-  aiTokenCounter: openTokenCounterBtn,
   codeAi: openCodeAiBtn,
   ideaGenerator: openIdeaGeneratorBtn,
   presentationGenerator: openPresentationGeneratorBtn,
@@ -43,7 +42,6 @@ const dashboardWindowsBtnsFromNames = {
   mediaSearch: openMediaSearchBtn,
   browserSupport: openMiniCaniuseBtn,
   distanceBetweenPlaces: openDistanceServiceBtn,
-  asciiWorker: openAsciiWorkerBtn,
   flightTracker: openFlightTrackerBtn,
 
   // VIEW
