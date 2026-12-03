@@ -34,10 +34,8 @@
   position: fixed;
   top: 30px;
   right: 20px;
-
   width: min(460px, calc(100vw - 20px));
   height: min(720px, calc(100dvh - 60px));
-
   background: var(--block-bg);
   color: var(--text-color);
 
@@ -99,13 +97,11 @@
   gap: 10px;
 
   contain: content;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-color) transparent;
 }
 
 .assistant-answer-container pre {
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  text-wrap: wrap;
   font-size: 12px;
   padding-bottom: 3px;
 }
