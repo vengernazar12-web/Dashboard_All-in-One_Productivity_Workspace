@@ -116,8 +116,6 @@
 .add-url-form > .add-url-name-input { top: calc(12% + 35px); }
 .add-url-form > .add-url-img-input {
   top: calc(12% + 70px);
-  padding-left: 0;
-  border: 1px dashed black;
   height: 35px;
 }
 

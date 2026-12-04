@@ -8,7 +8,7 @@ openImageCompressBtn.addEventListener('click', async () => {
 
   if (!imgCompressLoaded) {
     showPreloader();
-    whatIsLoadingText.textContent = 'Loading module...';
+    loadingTextEl.textContent = 'Loading module...';
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
 
@@ -25,6 +25,8 @@ openImageCompressBtn.addEventListener('click', async () => {
 const imageCompressLoader = imageCompressWrap.querySelector('.loader');
 
 const imageCompressUserFiles = imageCompressWrap.querySelector('input.imgs');
+imageCompressUserFiles.addEventListener('change', () => imageCompressUserFiles.dataset.fileCount = `Files: ${imageCompressUserFiles.files.length}`);
+
 const imageCompressSelectedType = imageCompressWrap.querySelector('select');
 const imageCompressImgsResultCont = imageCompressWrap.querySelector('div.result');
 const imageCompressInfoPre = imageCompressWrap.querySelector('pre.info');

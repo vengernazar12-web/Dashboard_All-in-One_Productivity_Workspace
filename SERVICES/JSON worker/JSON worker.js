@@ -11,7 +11,7 @@ openJsonWorkerBtn.addEventListener('click', async () => {
   if(!isJson5Loaded) {
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Loading JSON5';
+    loadingTextEl.textContent = 'Loading JSON5';
     showPreloader();
 
     await loadScript("https://unpkg.com/json5/dist/index.min.js");

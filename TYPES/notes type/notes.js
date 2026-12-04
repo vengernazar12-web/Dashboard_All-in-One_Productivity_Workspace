@@ -16,13 +16,13 @@ openNoteWrapBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Take content...';
+    loadingTextEl.textContent = 'Take content...';
 
     allNotesObj = await getContent('notes');
     if(!allNotesObj) return;
 
     preloaderProgress.value = 1;
-    whatIsLoadingText.textContent = 'Content taken';
+    loadingTextEl.textContent = 'Content taken';
     setTimeout(() => showPreloader(false), 500);
   }
 

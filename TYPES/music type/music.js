@@ -14,13 +14,13 @@ openMusicWrapBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Take content...';
+    loadingTextEl.textContent = 'Take content...';
 
     allMusicObj = await getContent('music');
     if(!allMusicObj) return;
 
     preloaderProgress.value = 1;
-    whatIsLoadingText.textContent = 'Content taken';
+    loadingTextEl.textContent = 'Content taken';
     setTimeout(() => showPreloader(false), 500);
   }
 

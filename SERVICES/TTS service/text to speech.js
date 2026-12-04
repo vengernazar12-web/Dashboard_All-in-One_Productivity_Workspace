@@ -12,7 +12,7 @@ openTextToSpeechBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Loading voice types...';
+    loadingTextEl.textContent = 'Loading voice types...';
 
     try { await renderTextToSpeechSelect(); } catch(e) {
       showPreloader(false);

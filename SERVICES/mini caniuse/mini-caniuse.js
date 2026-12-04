@@ -11,7 +11,7 @@ openMiniCaniuseBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Loading data...';
+    loadingTextEl.textContent = 'Loading data...';
 
     caniuseData = await fetch('https://get-caniuse-data.dark-backend.workers.dev/')
       .then(r => r.json());

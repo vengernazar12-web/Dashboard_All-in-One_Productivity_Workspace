@@ -16,9 +16,7 @@ openAsciiWorkerBtn.addEventListener('click', async () => {
   }
 })
 
-function asciiWorkerCloseAllWindows() {
-  for(const window of asciiWorkerWrap.querySelectorAll('div.window')) window.classList.remove('open');
-}
+function asciiWorkerCloseAllWindows() { for(const window of asciiWorkerWrap.querySelectorAll('div.window')) window.classList.remove('open'); }
 
 // Text to ASCII art
 const asciiWorkerTextToAsciiWindow = asciiWorkerWrap.querySelector('div.text-to-art-window');
@@ -63,7 +61,10 @@ asciiWorkerTextToAsciiSendBtn.addEventListener('click', async () => {
 
 // Image to ASCII art
 const asciiWorkerImageToAsciiWindow = asciiWorkerWrap.querySelector('div.image-to-art-window');
+
 const asciiWorkerImageToAsciiInputFiles = asciiWorkerImageToAsciiWindow.querySelector('input[type="file"]');
+asciiWorkerImageToAsciiInputFiles.addEventListener('change', () => asciiWorkerImageToAsciiInputFiles.dataset.fileCount = `File: ${asciiWorkerImageToAsciiInputFiles.files[0].name}`);
+
 const asciiWorkerImageToAsciiResultCont = asciiWorkerImageToAsciiWindow.querySelector('div.result');
 
 const asciiWorkerImageToAsciiCopyBtn = asciiWorkerImageToAsciiWindow.querySelector('button.copy');

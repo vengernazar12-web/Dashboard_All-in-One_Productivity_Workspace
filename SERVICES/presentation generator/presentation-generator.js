@@ -9,7 +9,7 @@ openPresentationGeneratorBtn.addEventListener('click', async () => {
 
   if(!presentationGenerationLib || !textHeightCalculatorLib) {
     showPreloader();
-    whatIsLoadingText.textContent = 'Loading presentation generator...';
+    loadingTextEl.textContent = 'Loading presentation generator...';
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
 

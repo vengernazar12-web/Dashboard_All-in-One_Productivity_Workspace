@@ -1,5 +1,5 @@
 // Set progress text
-whatIsLoadingText.textContent = 'Loading services...';
+loadingTextEl.textContent = 'Loading services...';
 
 const exchangeRateWrap = document.querySelector('.exchange-rate-wrap');
 exchangeRateWrap.addEventListener('click', e => {
@@ -38,7 +38,7 @@ openExchangeRateWrapBtn.addEventListener('click', async () => {
   document.title = 'Dashboard ∙ Exchange rates';
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Loading exchange rate...';
+  loadingTextEl.textContent = 'Loading exchange rate...';
   showPreloader();
   showResponseFn('Please wait...');
 
@@ -148,7 +148,7 @@ function renderExchangeRateResults() {
     div.classList.add('curr-block');
     div.classList.add('is-fav'); // Add fov class
 
-    pre.textContent = `${curr} - ${(rates[curr] * count).toFixed(3)}\n${currencyMetadata[curr] || ''}`.trim();
+    pre.innerHTML = `${hashHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
     imgDiv.className = `currency-flag currency-flag-${curr.toLowerCase()}`;
     fragResult.appendChild(div);
   }
@@ -165,7 +165,7 @@ function renderExchangeRateResults() {
     div.append(pre, imgDiv);
     div.classList.add('curr-block');
 
-    pre.textContent = `${curr} - ${(rates[curr] * count).toFixed(3)}\n${currencyMetadata[curr] || ''}`.trim();
+    pre.innerHTML = `${hashHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
     imgDiv.className = `currency-flag currency-flag-${curr.toLowerCase()}`;
     fragResult.appendChild(div);
   }

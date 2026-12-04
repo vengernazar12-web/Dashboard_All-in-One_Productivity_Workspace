@@ -462,7 +462,7 @@
   <input type="number" placeholder="How..." value="1" class="count">
   <p>Last update...</p>
   <input type="text" class="search" placeholder="Search">
-  <div></div>
+  <div class="result">Result...</div>
   <span class="loader"></span>
 </div>
 
@@ -820,15 +820,27 @@
 
 <!-- Unit converter wrap -->
 <div class="unit-converter-wrap is-wrap">
-  <input value="1" type="number" placeholder="Number...">
-  <div class="selects">
+  <div class="title-cont">
+    <svg><use href="#convert-units"></use></svg>
+    <h2>Unit converter</h2>
+  </div>
+
+  <div class="count-cont">
+    <h3>Count</h3>
+    <input value="1" type="number" placeholder="Number...">
+  </div>
+
+  <div class="category-cont">
+    <h3>Category</h3>
     <select class="from-type"></select>
+  </div>
+
+  <div class="from-to-cont">
     <select class="from-item"></select>
     <select class="to"></select>
   </div>
-  <p class="result">Result...</p>
 
-  <svg><use href="#convert-units"></use></svg>
+  <p class="result">Result...</p>
 </div>
 
 <!-- Text to speech wrap -->
@@ -890,8 +902,8 @@
 
 <!-- Image compressor wrap -->
 <div class="image-compressor-wrap is-wrap">
-  <h3>Your images</h3>
-  <input class="imgs" type="file" multiple accept="image/jpeg, image/png, image/webp">
+  <h2>Your images</h2>
+  <input class="imgs" type='file' data-file-count="No files selected" multiple accept="image/jpeg, image/png, image/webp">
   <select>
     <option value="image/webp">WEBP</option>
     <option value="image/jpeg">JPEG</option>
@@ -924,8 +936,8 @@
 
 <!-- Files info wrap -->
 <div class="files-info-wrap is-wrap">
-  <input type="file" multiple accept=".html,.css,.scss,.sass,.js,.jsx,.ts,.tsx" />
-  <table>Result...</table>
+  <input type='file' data-file-count="No files selected" multiple accept=".html,.css,.scss,.sass,.js,.jsx,.ts,.tsx" />
+  <table></table>
 </div>
 
 <!-- Substrings search wrap -->
@@ -951,7 +963,7 @@
       <div class="files-window">
         <h3>Select files</h3>
         <button class="upload-files-btn">Add files</button>
-        <input type="file" hidden multiple aria-label="Select files" accept=".html,.css,.scss,.sass,.js,.jsx,.ts,.tsx,.json,.json5,.xml,.yaml,.yml,.toml,.md,.sql,.sh,.bash,.zsh,.ps1,.py,.java,.c,.h,.cpp,.cc,.cxx,.hpp,.cs,.go,.rs,.rb,.php,.swift,.kt,.kts,.dart,.lua,.r,.scala,.ex,.exs,.erl,.fs,.fsx,.hs,.clj">
+        <input type='file' data-file-count="No files selected" hidden multiple aria-label="Select files" accept=".html,.css,.scss,.sass,.js,.jsx,.ts,.tsx,.json,.json5,.xml,.yaml,.yml,.toml,.md,.sql,.sh,.bash,.zsh,.ps1,.py,.java,.c,.h,.cpp,.cc,.cxx,.hpp,.cs,.go,.rs,.rb,.php,.swift,.kt,.kts,.dart,.lua,.r,.scala,.ex,.exs,.erl,.fs,.fsx,.hs,.clj">
 
         <ul></ul>
       </div>
@@ -1062,7 +1074,7 @@
   | || |  | |/ ___ \ |_| | |___    | || |_| |  / ___ \ ___) | |___ | | | |   / ___ \|  _ < | |  
  |___|_|  |_/_/   \_\____|_____|   |_| \___/  /_/   \_\____/ \____|___|___| /_/   \_\_| \_\|_|  </h3>
 
-    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+    <input type='file' data-file-count="No files selected" accept="image/png,image/jpeg,image/webp,image/gif">
     <button class="send">OK</button>
     <button class="copy">Copy</button>
     <div class="result"><span style="font-size: 15px">Result...</span></div>
@@ -1527,7 +1539,7 @@
   <img src="./all-imgs/icon.svg" alt="Smile img" >
   <!-- Progress max = all scripts -->
   <progress class="preloader-progress" max="4"></progress>
-  <p class="what-is-loading-text"></p>
+  <p class="loading-text"></p>
 
   <span class="loader"></span>
 </div>
@@ -1546,7 +1558,7 @@
   }
   showPreloader();
   const preloaderProgress = preloaderWrap.querySelector('.preloader-progress');
-  const whatIsLoadingText = preloaderWrap.querySelector('.what-is-loading-text');
+  const loadingTextEl = preloaderWrap.querySelector('.loading-text');
 </script>
 
 <!-- Svg icons -->

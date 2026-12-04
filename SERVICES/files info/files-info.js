@@ -59,6 +59,7 @@ filesInfoInput.addEventListener('change', async () => {
       </tr>
     </thead>
   `;
+
   const frag = document.createDocumentFragment();
   let allLines = 0;
 
@@ -103,6 +104,8 @@ filesInfoInput.addEventListener('change', async () => {
   `;
 
   filesInfoTable.append(tbody, tfoot);
+
+  filesInfoInput.dataset.fileCount = `Files: ${files.length}`;
 })
 
 const filesInfoTable = filesInfoWrap.querySelector('table');

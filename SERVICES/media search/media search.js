@@ -30,7 +30,7 @@ async function setSavedMedia() {
       showPreloader();
       preloaderProgress.max = 1;
       preloaderProgress.value = 0;
-      whatIsLoadingText.textContent = 'Loading countries...';
+      loadingTextEl.textContent = 'Loading countries...';
 
       allCountriesForShowMedia = await mediaSearchLoadCountries();
 
@@ -91,7 +91,7 @@ mediaSearchSelectMedia.addEventListener('change', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Loading countries...';
+    loadingTextEl.textContent = 'Loading countries...';
 
     allCountriesForShowMedia = await mediaSearchLoadCountries();
 

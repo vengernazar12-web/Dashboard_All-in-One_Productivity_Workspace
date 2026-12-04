@@ -1,12 +1,14 @@
 .image-compressor-wrap { text-align: center; padding: 25px; }
 .image-compressor-wrap > *:not(:last-child) { margin-bottom: 12px; }
 
+.image-compressor-wrap > h2 { font-size: 20px; }
+
 .image-compressor-wrap > input.imgs {
   width: 100%;
   padding: 0;
-  height: 80px;
-  border: 1px dashed var(--border-color);
-  background-color: color-mix(in srgb, var(--block-bg) 75%, transparent);
+  height: 100px;
+  border: 3px dashed var(--border-color);
+  background: var(--block-bg);
 }
 
 .image-compressor-wrap > select {
@@ -40,33 +42,41 @@
   overflow: auto;
   background: var(--block-bg);
   border-radius: 10px;
-  border: 1px solid var(--border-color);
-  padding: 5px;
+  border: 1px dashed green;
+  padding: 10px;
 }
+
 .image-compressor-wrap > div.result > div {
-  width: 200px;
-  height: 250px;
+  width: max-content;
   height: max-content;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
 .image-compressor-wrap > div.result img {
-  max-width: 100%;
-  max-height: 100%;
+  height: auto;
+  max-height: 200px;
+  min-width: 70px;
+  width: auto;
   object-fit: contain;
   border-radius: 7px;
-  border: 1px solid var(--border-color);
 }
+
 .image-compressor-wrap > div.result a {
   background-color: blue;
   color: white;
   text-decoration: none;
   width: 100%;
-  border-radius: 8px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   padding: 2px;
+  font-size: 13px;
 }
 .image-compressor-wrap > div.result a:hover { opacity: 0.7; }
 

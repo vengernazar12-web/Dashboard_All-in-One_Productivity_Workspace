@@ -22,7 +22,7 @@ openUrlWrapBtn.addEventListener('click', async () => {
   if(!imgCompressLoaded || !allUrlsObj) {
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Start...';
+    loadingTextEl.textContent = 'Start...';
     showPreloader();
   }
 
@@ -36,7 +36,7 @@ openUrlWrapBtn.addEventListener('click', async () => {
 
   if(preloaderWrap.classList.contains('show')) {
     preloaderProgress.value = 1;
-    whatIsLoadingText.textContent = 'Loaded';
+    loadingTextEl.textContent = 'Loaded';
     setTimeout(() => showPreloader(false), 500);
   }
 
@@ -127,7 +127,9 @@ nameUrlInput.addEventListener('input', () => renderShowFieldsBlock(Object.keys(a
 nameUrlInput.addEventListener("focus", () => lastFocusedInput = nameUrlInput);
 
 const openedUrlInput = addUrlForm.querySelector('.add-opened-url-input');
+
 const imageUrlInput = addUrlForm.querySelector('.add-url-img-input');
+imageUrlInput.addEventListener('change', () => imageUrlInput.dataset.fileCount = `File: ${imageUrlInput.files[0].name}`);
 
 // Toggle add url form btn
 const toggleUrlFormBtn = urlsWrap.querySelector('.toggle-add-url-form');

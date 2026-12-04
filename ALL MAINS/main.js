@@ -1,5 +1,5 @@
 // Set preloader text
-whatIsLoadingText.textContent = 'Loading core functionality...';
+loadingTextEl.textContent = 'Loading core functionality...';
 
 // All blocks limits
 let allBlockLimitsObj = {}

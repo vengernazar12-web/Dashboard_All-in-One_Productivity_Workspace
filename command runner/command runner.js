@@ -10,7 +10,7 @@ openCommandRunnerWrapBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 2;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Start loading code editor...';
+    loadingTextEl.textContent = 'Start loading code editor...';
 
     await loadCodemirror();
 
@@ -24,7 +24,7 @@ openCommandRunnerWrapBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 2;
     preloaderProgress.value = 1;
-    whatIsLoadingText.textContent = 'Start loading syntax highlight...';
+    loadingTextEl.textContent = 'Start loading syntax highlight...';
 
     await loadScript("https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/mode/simple.js");
 
@@ -44,13 +44,13 @@ openCommandRunnerWrapBtn.addEventListener('click', async () => {
     runCommandCodemirrorEditor.refresh();
 
     preloaderProgress.value = 2;
-    whatIsLoadingText.textContent = 'Loaded';
+    loadingTextEl.textContent = 'Loaded';
     setTimeout(() => showPreloader(false), 500);
   }
 
   if(!isJson5Loaded) {
     showPreloader();
-    whatIsLoadingText.textContent = 'Loading JSON5';
+    loadingTextEl.textContent = 'Loading JSON5';
 
     await loadScript("https://unpkg.com/json5/dist/index.min.js");
     isJson5Loaded = true;

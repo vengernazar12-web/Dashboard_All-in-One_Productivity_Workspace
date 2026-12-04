@@ -37,7 +37,7 @@ openTimezoneWrapBtn.addEventListener('click', async () => {
   document.title = 'Dashboard ∙ Timezones';
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   showPreloader();
 
   searchTimezonesInput.value = '';

@@ -13,7 +13,7 @@ openCodeWrapBtn.addEventListener('click', async () => {
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
     showPreloader();
-    whatIsLoadingText.textContent = 'Start...';
+    loadingTextEl.textContent = 'Start...';
   }
 
   if(!codeMirrorLoaded) {
@@ -47,7 +47,7 @@ openCodeWrapBtn.addEventListener('click', async () => {
 
   if(preloaderWrap.classList.contains('show')) {
     preloaderProgress.value = 1;
-    whatIsLoadingText.textContent = 'Loaded';
+    loadingTextEl.textContent = 'Loaded';
     setTimeout(() => showPreloader(false), 500);
   }
 })

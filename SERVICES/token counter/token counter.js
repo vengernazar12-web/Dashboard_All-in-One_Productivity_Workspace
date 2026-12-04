@@ -61,7 +61,7 @@ openTokenCounterBtn.addEventListener('click', async () => {
   if (!isTokenCounterLoaded) {
     try {
       showPreloader();
-      whatIsLoadingText.textContent = 'Loading token counter...';
+      loadingTextEl.textContent = 'Loading token counter...';
       preloaderProgress.max = 1;
       preloaderProgress.value = 0;
 

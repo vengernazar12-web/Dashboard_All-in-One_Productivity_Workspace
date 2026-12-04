@@ -1,5 +1,5 @@
 // Set preloader text
-whatIsLoadingText.textContent = 'Loading authentication...';
+loadingTextEl.textContent = 'Loading authentication...';
 
 const client = supabase.createClient(
   'https://ivzrhxvrwafrofotkmrv.supabase.co',
@@ -48,7 +48,7 @@ todoSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderTodos();
 
   todoSaveBtn.disabled = true;
@@ -68,7 +68,7 @@ todoSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   todoSaveBtn.classList.remove('unsaved');
 
@@ -85,7 +85,7 @@ noteSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderNotesBlocks();
 
   noteSaveBtn.disabled = true;
@@ -112,7 +112,7 @@ noteSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   noteSaveBtn.classList.remove('unsaved');
 
@@ -129,7 +129,7 @@ urlSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 3;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderAllUrls();
 
   urlSaveBtn.disabled = true;
@@ -149,7 +149,7 @@ urlSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   // Upload and remove imgs
   // Upload
@@ -163,7 +163,7 @@ urlSaveBtn.addEventListener('click', async () => {
   };
 
   preloaderProgress.value = 2;
-  whatIsLoadingText.textContent = 'All images uploaded';
+  loadingTextEl.textContent = 'All images uploaded';
 
   // Remove
   for(let path of filesToRemove) client.storage.from('images').remove([path]);
@@ -176,7 +176,7 @@ urlSaveBtn.addEventListener('click', async () => {
   filesToRemove = [];
 
   preloaderProgress.value = 3;
-  whatIsLoadingText.textContent = 'File cleanup';
+  loadingTextEl.textContent = 'File cleanup';
 
   // Path
   filesToRemove = [];
@@ -197,7 +197,7 @@ codeSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderUserCodesBlocks();
 
   codeSaveBtn.disabled = true;
@@ -235,7 +235,7 @@ codeSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   codeSaveBtn.classList.remove('unsaved');
 
@@ -252,7 +252,7 @@ textSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderTextsSnippets();
 
   textSaveBtn.disabled = true;
@@ -280,7 +280,7 @@ textSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   textSaveBtn.classList.remove('unsaved');
 
@@ -297,7 +297,7 @@ musicSaveBtn.addEventListener('click', async () => {
   // Set max function action
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Start...';
+  loadingTextEl.textContent = 'Start...';
   renderMusic();
 
   musicSaveBtn.disabled = true;
@@ -325,7 +325,7 @@ musicSaveBtn.addEventListener('click', async () => {
   }
 
   preloaderProgress.value = 1;
-  whatIsLoadingText.textContent = 'Content saved';
+  loadingTextEl.textContent = 'Content saved';
 
   musicSaveBtn.classList.remove('unsaved');
 

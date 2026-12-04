@@ -27,7 +27,7 @@ openWeatherWrapBtn.addEventListener('click', async () => {
     showPreloader();
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
-    whatIsLoadingText.textContent = 'Loading saved point weather...';
+    loadingTextEl.textContent = 'Loading saved point weather...';
 
     await renderInfo(savedCityInfo.city, savedCityInfo.coord);
 

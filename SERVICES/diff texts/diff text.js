@@ -9,7 +9,7 @@ openDiffTextBtn.addEventListener('click', async () => {
 
   if(!isDiffTextScriptLoaded) {
     showPreloader();
-    whatIsLoadingText.textContent = 'Loading service...';
+    loadingTextEl.textContent = 'Loading service...';
     preloaderProgress.max = 1;
     preloaderProgress.value = 0;
 

@@ -1,5 +1,5 @@
 // Set preloader text
-whatIsLoadingText.textContent = 'Loading assistant logic...';
+loadingTextEl.textContent = 'Loading assistant...';
 
 const HISTORY_WORKER_API = 'https://assistant-history.dark-backend.workers.dev';
 
@@ -10,7 +10,7 @@ async function renderHistoryChat() {
   showPreloader();
   preloaderProgress.max = 1;
   preloaderProgress.value = 0;
-  whatIsLoadingText.textContent = 'Loading...';
+  loadingTextEl.textContent = 'Loading...';
 
   try {
     const resp = await fetch(HISTORY_WORKER_API, {
@@ -37,8 +37,7 @@ async function renderHistoryChat() {
       } else if (role === 'assistant') {
         if (content) pre.innerHTML = renderMarkdownToHTML(content);
         if (tool_calls) pre.innerHTML += tool_calls.map(tool => `<div class="runner-command-block"><div class="command">${hashHtmlSymbols(JSON.stringify(JSON.parse(tool.function.arguments).command))}</div></div>`)
-      }
-      else continue;
+      } else continue;
 
       frag.appendChild(div);
     }

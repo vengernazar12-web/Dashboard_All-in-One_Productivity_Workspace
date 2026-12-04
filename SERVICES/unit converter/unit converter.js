@@ -31,8 +31,8 @@ const unitConverterUnits = {
     h: 3600,
     day: 86400,
     week: 604800,
-    month: 2629800, // ~30.44 days
-    year: 31557600  // ~365.25 days
+    month: 2629800,
+    year: 31557600
   },
 
   area: {
@@ -136,13 +136,11 @@ openUnitConverterBtn.addEventListener('click', () => {
   unitConverterWrap.classList.add('show');
 
   if(!unitConverterSelectType.childElementCount) {
-    unitConverterSelectType.innerHTML = Object.keys(unitConverterUnits).map(v => `<option value=${v}>${v}</option>`).join('') + '<option value="temperature">temperature</option>';
+    unitConverterSelectType.innerHTML = Object.keys(unitConverterUnits)
+      .map(v => `<option value=${v}>${v}</option>`)
+      .join('') + '<option value="temperature">temperature</option>';
 
-    const allItems = Object.keys(unitConverterUnits[unitConverterSelectType.value]);
-    const allTemps = Object.keys(temperatureUnitConverters);
-    unitConverterSelectFromItem.innerHTML = allItems.map(v => `<option value='${v}'>${v}</option>`).join('') + allTemps.map(t => `<option value='${t}'>${t}</option>`);
-    unitConverterSelectTo.innerHTML = allItems.map(v => `<option value='${v}'>${v}</option>`).join('') + allTemps.map(t => `<option value='${t}'>${t}</option>`);
-
+    unitConverterRenderFromToSelects();
     setUnitConvertResult();
   }
 })
@@ -166,11 +164,7 @@ const unitConverterResultP = unitConverterWrap.querySelector('p.result');
 
 const unitConverterSelectType = unitConverterWrap.querySelector('select.from-type');
 unitConverterSelectType.addEventListener('change', () => {
-  const allItems = Object.keys(unitConverterUnits[unitConverterSelectType.value] || {});
-  const allTemps = Object.keys(temperatureUnitConverters || {});
-  unitConverterSelectFromItem.innerHTML = allItems.map(v => `<option value='${v}'>${v}</option>`).join('') + allTemps.map(t => `<option value='${t}'>${t}</option>`);
-  unitConverterSelectTo.innerHTML = allItems.map(v => `<option value='${v}'>${v}</option>`).join('') + allTemps.map(t => `<option value='${t}'>${t}</option>`);
-
+  unitConverterRenderFromToSelects();
   setUnitConvertResult();
 });
 
@@ -179,3 +173,13 @@ unitConverterSelectFromItem.addEventListener('change', () => setUnitConvertResul
 
 const unitConverterSelectTo = unitConverterWrap.querySelector('select.to');
 unitConverterSelectTo.addEventListener('change', () => setUnitConvertResult());
+
+function unitConverterRenderFromToSelects() {
+  const selectedCat = unitConverterSelectType.value;
+  const allItems = selectedCat === 'temperature' ? Object.keys(temperatureUnitConverters) : Object.keys(unitConverterUnits[selectedCat]);
+
+  const from_to_HTML = allItems.map(v => `<option value='${v}'>${v}</option>`).join('');
+
+  unitConverterSelectFromItem.innerHTML = from_to_HTML;
+  unitConverterSelectTo.innerHTML = from_to_HTML;
+}
