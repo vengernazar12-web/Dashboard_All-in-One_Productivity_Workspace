@@ -3,9 +3,7 @@
   padding: 10px;
 }
 
-.ascii-worker-wrap > h3 {
-  padding-bottom: 10px;
-}
+.ascii-worker-wrap > h3 { padding-bottom: 10px; }
 
 .ascii-worker-wrap > button {
   width: 100%;
@@ -45,10 +43,13 @@
 }
 
 .ascii-worker-wrap > div > button.close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
   margin-bottom: 7px;
-  background-color: black;
-  color: white;
-  border-radius: 5px;
+  background: var(--block-bg);
+  color: var(--text-color);
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   font-size: 18px;
   font-weight: 900;
@@ -72,6 +73,8 @@
   color: var(--text-color);
   border: 1px solid var(--border-color);
 }
+
+.ascii-worker-wrap > div > input[type='file'] { border: 2px dashed var(--border-color); }
 
 .ascii-worker-wrap > div > select {
   border-radius: 7px;
@@ -100,6 +103,4 @@
   font-weight: bold;
 }
 
-.ascii-worker-wrap > div > input#replace-space {
-  width: 40px;
-}
+.ascii-worker-wrap > div > input#replace-space { width: 40px; }
