@@ -222,10 +222,11 @@ html.dark-theme {
 /* Theme styles */
 
 body {
-  min-height: 100dvh;
+  height: 100dvh;
   background: var(--body-bg);
   color: var(--text-color);
   padding: 10px;
+  overflow: hidden;
 }
 
 header {

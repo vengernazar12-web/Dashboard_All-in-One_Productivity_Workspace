@@ -69,7 +69,7 @@
   border-bottom: 1px solid var(--border-color);
   margin-bottom: 12px;
 }
-.exchange-rate-wrap div.is-fav { border-bottom: 2px solid yellow; }
+.exchange-rate-wrap div.is-fav { border-bottom: 2px solid yellow !important; }
 
 .exchange-rate-wrap div > pre {
   width: max-content;
