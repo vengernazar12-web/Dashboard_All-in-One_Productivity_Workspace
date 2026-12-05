@@ -7,10 +7,9 @@ const HISTORY_WORKER_API = 'https://assistant-history.dark-backend.workers.dev';
 const userActionsForAi = [];
 
 async function renderHistoryChat() {
-  showPreloader();
-  preloaderProgress.max = 1;
-  preloaderProgress.value = 0;
-  loadingTextEl.textContent = 'Loading...';
+  assistantResponseContainer.textContent = '';
+  assistantLoader.style.display = 'block';
+  sendPromptBtn.disabled = true;
 
   try {
     const resp = await fetch(HISTORY_WORKER_API, {
@@ -42,15 +41,14 @@ async function renderHistoryChat() {
       frag.appendChild(div);
     }
 
-    assistantResponseContainer.textContent = '';
     assistantResponseContainer.appendChild(frag);
 
-    preloaderProgress.value = 1;
-    setTimeout(() => {
-      assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
-      showPreloader(false);
-    }, 500);
+    assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
   } catch (e) { showResponseFn(`Error: ${e.message}`); console.error(e); }
+  finally {
+    assistantLoader.style.display = 'none';
+    sendPromptBtn.disabled = false;
+  }
 }
 
 // Assistant wrap

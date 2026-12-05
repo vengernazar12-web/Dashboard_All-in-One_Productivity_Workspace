@@ -101,7 +101,7 @@ function closeAllWraps() {
   if(dashboardSidebar.classList.contains('open')) toggleDashboardSidebarBtn.click();
 }
 
-// Replace: htmlSymbols - symbol code; hash html symbols
+// escapeHtmlSymbols & decodeHtmlSymbols functions
 function escapeHtmlSymbols(content) {
   if(typeof content !== 'string') return content;
 
@@ -112,7 +112,7 @@ function escapeHtmlSymbols(content) {
     ?.replaceAll('"', '&quot;')
     ?.replaceAll("'", '&#39;');
 }
-// Replace symbol code to symbol
+
 function decodeHtmlSymbols(content) {
   if(typeof content !== 'string') return content;
 
@@ -133,9 +133,8 @@ async function loadScript(src) {
     header.appendChild(script);
     script.onload = () => res();
     script.onerror = () => rej(new Error('Script failed to load'));
-  })
-  return 'Done';
-}
+  });
+};
 
 // Load codemirror
 const allCodemirrorUrls = {

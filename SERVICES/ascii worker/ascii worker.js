@@ -91,7 +91,7 @@ asciiWorkerImageToAsciiSendBtn.addEventListener('click', async () => {
     }).then(r => r.text()).then(html => html
       .replace(/<style>[\s\S]+?<\/style>|<title>.+?<\/title>|<meta charset="utf-8">|<\/?body>|<\/?head>|<!DOCTYPE html>|<\/?html>/g, '')
       .replace(/^(?:\r?\n)*(?:<span\b[^>]*>(?:&nbsp;)+<\/span>\r?\n)+/, '')
-    )
+    );
   } catch (e) { showResponseFn(e.message); }
   finally { asciiWorkerImageToAsciiSendBtn.disabled = false; }
 })
