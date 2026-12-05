@@ -53,8 +53,7 @@
   width: 100%;
   height: max-content;
   white-space: pre-wrap;
-  text-wrap: wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
   font-size: 13px;
   user-select: text;
 }

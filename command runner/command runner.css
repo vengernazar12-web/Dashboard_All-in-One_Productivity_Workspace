@@ -25,8 +25,7 @@
   border: 1px solid silver;
   font-size: 12px;
   padding: 3px;
-  word-break: break-all;
-  text-wrap: wrap;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 .run-command-result-block > span {

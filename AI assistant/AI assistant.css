@@ -101,7 +101,7 @@
 
 .assistant-answer-container pre {
   white-space: pre-wrap;
-  text-wrap: wrap;
+  overflow-wrap: anywhere;
   font-size: 12px;
   padding-bottom: 3px;
 }

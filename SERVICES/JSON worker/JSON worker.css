@@ -114,4 +114,4 @@
 }
 
 .json-worker-wrap table td:first-child,
-.json-worker-wrap table td:last-child { white-space: break-all; text-wrap: wrap; word-break: break-all; }
+.json-worker-wrap table td:last-child { white-space: break-all; text-wrap: wrap; overflow-wrap: anywhere; }

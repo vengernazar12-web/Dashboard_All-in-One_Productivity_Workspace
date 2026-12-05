@@ -315,8 +315,7 @@ header > img {
   border-radius: 5px;
   padding: 1px 2px;
   color: white;
-  text-wrap: wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .is-ai-text pre > code {

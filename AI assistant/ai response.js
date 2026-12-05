@@ -42,7 +42,7 @@ async function getAiResponse() {
         const args = JSON.parse(func.arguments);
         const id = tool.id;
 
-        if (name === 'go_runner_command') {
+        if (name === 'go_runner') {
           let command = typeof args.command === 'string' ? args.command : JSON.stringify(args.command);
 
           let count = 0;

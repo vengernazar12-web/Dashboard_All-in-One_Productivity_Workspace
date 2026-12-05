@@ -54,8 +54,7 @@
   justify-content: end;
   align-items: center;
   gap: 7px;
-  text-wrap: wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   font-size: 13px;
   height: max-content;
 }

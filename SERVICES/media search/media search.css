@@ -136,7 +136,7 @@
   font-size: 12px;
 }
 
-.media-search-wrap > .result .result-info h3 { max-width: calc(100% - 100px); text-wrap: wrap; word-break: break-all; }
+.media-search-wrap > .result .result-info h3 { max-width: calc(100% - 100px); overflow-wrap: anywhere; }
 
 .media-search-wrap > .result .result-info h3 svg {
   color: var(--text-color);
