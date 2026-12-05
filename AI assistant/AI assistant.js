@@ -36,7 +36,7 @@ async function renderHistoryChat() {
         pre.textContent = content;
       } else if (role === 'assistant') {
         if (content) pre.innerHTML = renderMarkdownToHTML(content);
-        if (tool_calls) pre.innerHTML += tool_calls.map(tool => `<div class="runner-command-block"><div class="command">${hashHtmlSymbols(JSON.stringify(JSON.parse(tool.function.arguments).command))}</div></div>`)
+        if (tool_calls) pre.innerHTML += tool_calls.map(tool => `<div class="runner-command-block"><div class="command">${escapeHtmlSymbols(JSON.stringify(JSON.parse(tool.function.arguments).command))}</div></div>`)
       } else continue;
 
       frag.appendChild(div);
@@ -101,7 +101,7 @@ assistantResponseContainer.addEventListener('click', async e => {
     historyForAiPrompt.push({
       role: "tool",
       tool_call_id: tool_id,
-      content: unhashHtmlSymbols(JSON.stringify(commandResult).replace(/<\/?span>/g, ''))
+      content: decodeHtmlSymbols(JSON.stringify(commandResult).replace(/<\/?span>/g, ''))
     });
     target.remove();
     cancelBtn.remove();
@@ -226,7 +226,7 @@ function createAssistantResponse(txt, isThinking = false) {
   txt = new DOMParser().parseFromString(txt, "text/html").body.textContent;
 
   if(isThinking) {
-    initTypingElement.innerHTML = unhashHtmlSymbols(initTypingHTML);
+    initTypingElement.innerHTML = decodeHtmlSymbols(initTypingHTML);
     assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
     return;
   }

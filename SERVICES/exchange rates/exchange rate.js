@@ -148,7 +148,7 @@ function renderExchangeRateResults() {
     div.classList.add('curr-block');
     div.classList.add('is-fav'); // Add fov class
 
-    pre.innerHTML = `${hashHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
+    pre.innerHTML = `${escapeHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
     imgDiv.className = `currency-flag currency-flag-${curr.toLowerCase()}`;
     fragResult.appendChild(div);
   }
@@ -165,7 +165,7 @@ function renderExchangeRateResults() {
     div.append(pre, imgDiv);
     div.classList.add('curr-block');
 
-    pre.innerHTML = `${hashHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
+    pre.innerHTML = `${escapeHtmlSymbols(curr)} - <strong>${(rates[curr] * count).toFixed(3)}</strong>\n${currencyMetadata[curr] || ''}`.trim();
     imgDiv.className = `currency-flag currency-flag-${curr.toLowerCase()}`;
     fragResult.appendChild(div);
   }

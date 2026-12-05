@@ -116,7 +116,7 @@ Time: ${time}s
 
     let text = await resp.text();
 
-    fetchServiceResultCont.innerHTML = `${responseMetaTxt}${hashHtmlSymbols(text)}`;
+    fetchServiceResultCont.innerHTML = `${responseMetaTxt}${escapeHtmlSymbols(text)}`;
   } catch (e) { fetchServiceResultCont.textContent = `Error: ${e.name}: ${e.message}` }
   finally {
     fetchServiceLoader.style.display = 'none';

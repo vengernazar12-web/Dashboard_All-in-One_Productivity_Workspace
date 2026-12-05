@@ -102,7 +102,7 @@ function closeAllWraps() {
 }
 
 // Replace: htmlSymbols - symbol code; hash html symbols
-function hashHtmlSymbols(content) {
+function escapeHtmlSymbols(content) {
   if(typeof content !== 'string') return content;
 
   return content
@@ -113,7 +113,7 @@ function hashHtmlSymbols(content) {
     ?.replaceAll("'", '&#39;');
 }
 // Replace symbol code to symbol
-function unhashHtmlSymbols(content) {
+function decodeHtmlSymbols(content) {
   if(typeof content !== 'string') return content;
 
   return content

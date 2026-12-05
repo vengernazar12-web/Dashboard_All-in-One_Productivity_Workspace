@@ -62,7 +62,7 @@ function createTodoTagBlock(name) {
 }
 
 function createTodoElement(name, searchVal, isFavorite) {
-  let markRegexp = !searchVal ? null : new RegExp(hashHtmlSymbols(searchVal), 'ig');
+  let markRegexp = !searchVal ? null : new RegExp(escapeHtmlSymbols(searchVal), 'ig');
 
   const div = document.createElement('div'),
     h2 = document.createElement('h2'),
@@ -107,7 +107,7 @@ function createTodoElement(name, searchVal, isFavorite) {
   btnEditTodo.innerHTML = '<svg><use href="#edit"></use></svg>';
 
   if(!searchVal) h2.textContent = name;
-  else h2.innerHTML = hashHtmlSymbols(name).replace(markRegexp, '<mark>$&</mark>');
+  else h2.innerHTML = escapeHtmlSymbols(name).replace(markRegexp, '<mark>$&</mark>');
 
   if(!searchVal) p.textContent = allTodosObj[name].date;
   else p.innerHTML = allTodosObj[name].date.replace(markRegexp, '<mark>$&</mark>');
@@ -122,7 +122,7 @@ function createTodoElement(name, searchVal, isFavorite) {
   // Set mark text and append mark
   if(allTodosObj[name].mark) {
     if(!searchVal) mark.textContent = allTodosObj[name].mark;
-    else mark.innerHTML = hashHtmlSymbols(allTodosObj[name].mark).replace(markRegexp, '<mark>$&</mark>');
+    else mark.innerHTML = escapeHtmlSymbols(allTodosObj[name].mark).replace(markRegexp, '<mark>$&</mark>');
 
     mark.classList.add('todo-mark');
     div.appendChild(mark);

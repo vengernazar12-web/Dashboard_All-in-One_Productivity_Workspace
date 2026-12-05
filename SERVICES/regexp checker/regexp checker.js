@@ -42,7 +42,7 @@ function renderRegexpTextMarks() {
   let value = userRegexpForCheckText.value;
   const text = blockForRegexpCheckText.innerText;
 
-  if (!value) return blockForRegexpCheckText.innerHTML = hashHtmlSymbols(text);
+  if (!value) return blockForRegexpCheckText.innerHTML = escapeHtmlSymbols(text);
 
   const flagsValue = userRegexpFlagsForCheckText.value.trim().replaceAll(' ', '');
   const flags = flagsValue.includes('g') ? flagsValue : `${flagsValue}g`;
@@ -62,8 +62,8 @@ function renderRegexpTextMarks() {
 
       let matched = match[0];
 
-      result += hashHtmlSymbols(before);
-      result += '<mark>' + hashHtmlSymbols(matched) + '</mark>';
+      result += escapeHtmlSymbols(before);
+      result += '<mark>' + escapeHtmlSymbols(matched) + '</mark>';
       let oldLastIndex = lastIndex;
       lastIndex = match.index + matched.length;
       if(oldLastIndex === lastIndex || !matched.length) break;
@@ -71,7 +71,7 @@ function renderRegexpTextMarks() {
       if(!flagsValue.includes('g')) break;
     }
 
-    blockForRegexpCheckText.innerHTML = result + hashHtmlSymbols(text.slice(lastIndex));
+    blockForRegexpCheckText.innerHTML = result + escapeHtmlSymbols(text.slice(lastIndex));
     showResponseFn(`Found: ${blockForRegexpCheckText.querySelectorAll('mark')?.length || 0}`);
   } catch(e) { showResponseFn(e.message); };
 }

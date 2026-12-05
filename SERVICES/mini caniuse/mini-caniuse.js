@@ -76,12 +76,12 @@ miniCaniuseSearchInput.addEventListener('input', () => {
         frag.appendChild(card);
 
         title.textContent = initObj.title;
-        desc.innerHTML = hashHtmlSymbols(initObj.description || '')
+        desc.innerHTML = escapeHtmlSymbols(initObj.description || '')
           .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
           .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, '<a href="https://caniuse.com$2" target="_blank">$1</a>')
           .replace(/(?<!`)`(?!`)(.+?)(?<!`)`(?!`)/g, '<code class="inline-code">$1</code>');
 
-        if(initObj.notes?.trim()) notes.innerHTML = hashHtmlSymbols(initObj.notes || '')
+        if(initObj.notes?.trim()) notes.innerHTML = escapeHtmlSymbols(initObj.notes || '')
           .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
           .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, '<a href="https://caniuse.com$2" target="_blank">$1</a>')
           .replace(/(?<!`)`(?!`)(.+?)(?<!`)`(?!`)/g, '<code class="inline-code">$1</code>');

@@ -198,7 +198,7 @@ userNotesText.addEventListener('blur', () => {
 
 /* Render functions */
 function createNoteBlock( name, desc, isFavorite, searchVal ) {
-  let regexp = !searchVal ? null : new RegExp(hashHtmlSymbols(searchVal), 'gi');
+  let regexp = !searchVal ? null : new RegExp(escapeHtmlSymbols(searchVal), 'gi');
 
   const div = document.createElement('div'),
     h2 = document.createElement('h2'),
@@ -217,8 +217,8 @@ function createNoteBlock( name, desc, isFavorite, searchVal ) {
     h2.textContent = name;
     p.textContent = desc;
   } else {
-    h2.innerHTML = hashHtmlSymbols(name).replace(regexp, '<mark>$&</mark>');
-    p.innerHTML = hashHtmlSymbols(desc).replace(regexp, '<mark>$&</mark>');
+    h2.innerHTML = escapeHtmlSymbols(name).replace(regexp, '<mark>$&</mark>');
+    p.innerHTML = escapeHtmlSymbols(desc).replace(regexp, '<mark>$&</mark>');
   };
 
   btnsCont.classList.add('note-block-btns-cont');
@@ -314,12 +314,12 @@ searchNoteBlocksInput.addEventListener('input', () => {
 // Search note text
 const searchNoteTextInput = notesContentWrap.querySelector('.search-note-text-input');
 searchNoteTextInput.addEventListener('input', () => {
-  const searchText = hashHtmlSymbols(searchNoteTextInput.value.trim())
+  const searchText = escapeHtmlSymbols(searchNoteTextInput.value.trim())
   .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if(!searchText) return userNotesText.innerText = allNotesObj[notesContentTitle.textContent].txt;
 
   const regex = new RegExp(`(?<!<)${searchText}(?!>)`, "gi");
-  userNotesText.innerHTML = hashHtmlSymbols(allNotesObj[notesContentTitle.textContent].txt)
+  userNotesText.innerHTML = escapeHtmlSymbols(allNotesObj[notesContentTitle.textContent].txt)
   .replaceAll('\n', '<br>')
   .replaceAll(regex, match => `<mark>${match}</mark>`);
 

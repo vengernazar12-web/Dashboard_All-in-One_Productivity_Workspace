@@ -83,18 +83,18 @@ function showTimeZoneInfo(timeZone) {
     <div class="time-zone-header">
         <div>
             <p class="time-zone-label">LOCAL TIME</p>
-            <h2>${hashHtmlSymbols(data.formatted)}</h2>
-            <p>${hashHtmlSymbols(data.zoneName)}</p>
+            <h2>${escapeHtmlSymbols(data.formatted)}</h2>
+            <p>${escapeHtmlSymbols(data.zoneName)}</p>
         </div>
 
         <div class="time-zone-clock-icon">◷</div>
     </div>
 
     <div class="time-zone-country">
-        <img src="https://flagsapi.com/${hashHtmlSymbols(data.countryCode)}/flat/64.png" alt="${hashHtmlSymbols(data.countryName)} flag">
+        <img src="https://flagsapi.com/${escapeHtmlSymbols(data.countryCode)}/flat/64.png" alt="${escapeHtmlSymbols(data.countryName)} flag">
         <div>
-            <strong>${hashHtmlSymbols(data.countryName)}</strong>
-            <p>${hashHtmlSymbols(data.cityName || data.regionName || data.zoneName)}</p>
+            <strong>${escapeHtmlSymbols(data.countryName)}</strong>
+            <p>${escapeHtmlSymbols(data.cityName || data.regionName || data.zoneName)}</p>
         </div>
     </div>
 
@@ -106,7 +106,7 @@ function showTimeZoneInfo(timeZone) {
 
         <div class="time-zone-item">
             <p>Abbreviation</p>
-            <strong>${hashHtmlSymbols(data.abbreviation)}</strong>
+            <strong>${escapeHtmlSymbols(data.abbreviation)}</strong>
         </div>
 
         <div class="time-zone-item">
@@ -126,22 +126,22 @@ function showTimeZoneInfo(timeZone) {
         <div class="time-zone-details">
             <div>
                 <p>Country code</p>
-                <strong>${hashHtmlSymbols(data.countryCode)}</strong>
+                <strong>${escapeHtmlSymbols(data.countryCode)}</strong>
             </div>
 
             <div>
                 <p>City</p>
-                <strong>${hashHtmlSymbols(data.cityName || '—')}</strong>
+                <strong>${escapeHtmlSymbols(data.cityName || '—')}</strong>
             </div>
 
             <div>
                 <p>Region</p>
-                <strong>${hashHtmlSymbols(data.regionName || '—')}</strong>
+                <strong>${escapeHtmlSymbols(data.regionName || '—')}</strong>
             </div>
 
             <div>
                 <p>Next abbreviation</p>
-                <strong>${hashHtmlSymbols(data.nextAbbreviation || '—')}</strong>
+                <strong>${escapeHtmlSymbols(data.nextAbbreviation || '—')}</strong>
             </div>
 
             <div>
@@ -158,7 +158,7 @@ function showTimeZoneInfo(timeZone) {
 
     ${data.message ? `
         <div class="time-zone-message">
-            ${hashHtmlSymbols(data.message)}
+            ${escapeHtmlSymbols(data.message)}
         </div>
     ` : ''}
 `;

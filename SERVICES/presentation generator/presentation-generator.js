@@ -178,11 +178,11 @@ function createHTMLForSlide(slideData) {
     : ''
   }">
 
-    <h3>${hashHtmlSymbols(slideData.title)}</h3>
+    <h3>${escapeHtmlSymbols(slideData.title)}</h3>
 
     ${style === 'gradient-divider' ? '<div class="split"></div>' : ''}
 
-    <p class='description'>${renderPresentationDescription(hashHtmlSymbols(slideData.description), 'preview')}</p>
+    <p class='description'>${renderPresentationDescription(escapeHtmlSymbols(slideData.description), 'preview')}</p>
 
     ${slideData.notes?.length ? `<div class="notes">${slideData.notes.map(obj => `<div class='note'><h4>${obj.key}</h4><p>${obj.value}</p></div>`).join('')}</div>` : ''}
 
@@ -199,7 +199,7 @@ function createHTMLForSlide(slideData) {
   </table>
 ` : ''}
 
-    ${style === 'ghost-titles' ? `<h3 class='ghost'>${hashHtmlSymbols(slideData.title)}</h3>` : ''}
+    ${style === 'ghost-titles' ? `<h3 class='ghost'>${escapeHtmlSymbols(slideData.title)}</h3>` : ''}
   </div>
 
   <div class="style-option">

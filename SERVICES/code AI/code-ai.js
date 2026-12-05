@@ -333,7 +333,7 @@ ${editsArr
         .map(newCodeObj => `
         <code class='proposed-code code-block'>
           <h3>${newCodeObj.name}</h3>
-          <pre>${hashHtmlSymbols(newCodeObj.newContent)}</pre>
+          <pre>${escapeHtmlSymbols(newCodeObj.newContent)}</pre>
           ${newCodeObj.isSaved ? `
             <button class='ok' data-name='${newCodeObj.name}' data-id="${newCodeObj.id}" type='button'>Accept</button>
             <button class='no' data-name='${newCodeObj.name}' data-id="${newCodeObj.id}" type='button'>Cancel</button>

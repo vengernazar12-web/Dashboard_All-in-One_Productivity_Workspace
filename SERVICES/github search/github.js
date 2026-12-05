@@ -73,14 +73,14 @@ searchGithubUserBtn.addEventListener('click', async () => {
 
 // Render github user events
 function renderGithubUserEvents(e) {
-  const user = hashHtmlSymbols(e?.actor?.login ?? "Unknown user");
-  const repo = hashHtmlSymbols(e?.repo?.name ?? "Unknown repository");
-  const action = hashHtmlSymbols(e?.payload?.action ?? "performed");
-  const refType = hashHtmlSymbols(e?.payload?.ref_type ?? "item");
-  const ref = hashHtmlSymbols(e?.payload?.ref ?? "");
-  const prTitle = hashHtmlSymbols(e?.payload?.pull_request?.title ?? "Untitled pull request");
-  const issueTitle = hashHtmlSymbols(e?.payload?.issue?.title ?? "Untitled issue");
-  const releaseTag = hashHtmlSymbols(e?.payload?.release?.tag_name ?? "unknown version");
+  const user = escapeHtmlSymbols(e?.actor?.login ?? "Unknown user");
+  const repo = escapeHtmlSymbols(e?.repo?.name ?? "Unknown repository");
+  const action = escapeHtmlSymbols(e?.payload?.action ?? "performed");
+  const refType = escapeHtmlSymbols(e?.payload?.ref_type ?? "item");
+  const ref = escapeHtmlSymbols(e?.payload?.ref ?? "");
+  const prTitle = escapeHtmlSymbols(e?.payload?.pull_request?.title ?? "Untitled pull request");
+  const issueTitle = escapeHtmlSymbols(e?.payload?.issue?.title ?? "Untitled issue");
+  const releaseTag = escapeHtmlSymbols(e?.payload?.release?.tag_name ?? "unknown version");
   const commitCount = e?.payload?.commits?.length ?? 0;
 
   switch (e?.type) {
@@ -118,7 +118,7 @@ async function initAllRepos(url) {
 <div class="repo" data-commits='${r.commits_url.replace('{/sha}', '')}'>
   <h3>
     <a href="${r?.html_url ?? '#'}" target="_blank">
-      <strong>${hashHtmlSymbols(r?.full_name) ?? 'Unknown repository'}</strong>
+      <strong>${escapeHtmlSymbols(r?.full_name) ?? 'Unknown repository'}</strong>
     </a>
   </h3>
 
@@ -128,7 +128,7 @@ async function initAllRepos(url) {
 Language: ${r?.language ?? 'Unknown'}
 Stars: ${r?.stargazers_count ?? 0}
 Forks: ${r?.forks_count ?? 0}
-License: ${hashHtmlSymbols(r?.license?.name) ?? 'No license'}
+License: ${escapeHtmlSymbols(r?.license?.name) ?? 'No license'}
 Created: ${r?.created_at ? new Date(r.created_at).toLocaleDateString() : 'Unknown'}
 Updated: ${r?.updated_at ? new Date(r.updated_at).toLocaleDateString() : 'Unknown'}
 Default branch: ${r?.default_branch ?? 'main'}
@@ -177,7 +177,7 @@ async function initGithubUserFollows(url) {
   const followers_html = data.map(u => `
 <div>
   <img src='${u.avatar_url}' loading='lazy'>
-  <p>${hashHtmlSymbols(u.login)}</p>
+  <p>${escapeHtmlSymbols(u.login)}</p>
   <a href='${u.html_url}' target="_blank">User page</a>
   <div class='user-actions'>
     <button class="btn-repos" data-url="${u.repos_url}">Repos</button>
@@ -209,21 +209,21 @@ async function initGithubUserStarred(url) {
 <div>
   <h3>
     <a href="${u?.html_url ?? '#'}" target="_blank">
-      <strong>${hashHtmlSymbols(u?.full_name) ?? 'Unknown repository'}</strong>
+      <strong>${escapeHtmlSymbols(u?.full_name) ?? 'Unknown repository'}</strong>
     </a>
   </h3>
-  <p>${hashHtmlSymbols(u?.description) ?? 'No description provided'}</p>
+  <p>${escapeHtmlSymbols(u?.description) ?? 'No description provided'}</p>
   <pre>
-Language: ${hashHtmlSymbols(u?.language) ?? 'Unknown'}
+Language: ${escapeHtmlSymbols(u?.language) ?? 'Unknown'}
 Stars: ${u?.stargazers_count ?? 0}
 Forks: ${u?.forks_count ?? 0}
-License: ${hashHtmlSymbols(u?.license?.name) ?? 'No license'}
+License: ${escapeHtmlSymbols(u?.license?.name) ?? 'No license'}
 Updated: ${u?.updated_at ? new Date(u.updated_at).toLocaleDateString() : 'Unknown'}
   </pre>
 
   ${
     Array.isArray(u?.topics) && u.topics.length > 0
-      ? `<div>${u.topics.map(t => `<span>${hashHtmlSymbols(t)}</span>`).join(' ')}</div>`
+      ? `<div>${u.topics.map(t => `<span>${escapeHtmlSymbols(t)}</span>`).join(' ')}</div>`
       : ''
   }
 </div>
@@ -248,8 +248,8 @@ async function initGithubUserOrgs(url) {
 <div>
   <img src="${u.avatar_url}" loading='lazy'>
   <pre>
-<strong>Login:</strong> ${hashHtmlSymbols(u.login) ?? 'No login'}
-<strong>Description</strong>: ${hashHtmlSymbols(u.description) || '...'}
+<strong>Login:</strong> ${escapeHtmlSymbols(u.login) ?? 'No login'}
+<strong>Description</strong>: ${escapeHtmlSymbols(u.description) || '...'}
   </pre>
 
   <div class='user-actions'>
@@ -275,14 +275,14 @@ async function initGithubUserCommits(url) {
   if(!data.length) return showResponseFn('No commits...');
 
   const commits_html = data.map(c => {
-    const login = hashHtmlSymbols(c?.author?.login) ?? "Unknown user";
+    const login = escapeHtmlSymbols(c?.author?.login) ?? "Unknown user";
     const avatar = c?.author?.avatar_url ?? "";
-    const name = hashHtmlSymbols(c?.commit?.committer?.name) ?? "No name";
+    const name = escapeHtmlSymbols(c?.commit?.committer?.name) ?? "No name";
     const email = c?.commit?.committer?.email ?? "No email";
     const date = c?.commit?.committer?.date
       ? new Date(c.commit.committer.date).toLocaleString()
       : "No date";
-    const message = hashHtmlSymbols(c?.commit?.message) ?? "No message";
+    const message = escapeHtmlSymbols(c?.commit?.message) ?? "No message";
     const sha = c?.sha?.slice(0, 7) ?? "unknown";
     const html = c?.html_url ?? "#";
     const parents = c?.parents?.length ?? 0;

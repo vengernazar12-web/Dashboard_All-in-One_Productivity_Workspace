@@ -44,11 +44,11 @@ searchIpBtn.addEventListener('click', async () => {
     <div class="ip-search-header">
         <div>
           <p class="ip-search-label">IP ADDRESS</p>
-          <h2>${hashHtmlSymbols(data.ip)}</h2>
-          <p class="ip-search-muted">${hashHtmlSymbols(network?.isp ?? 'Unknown ISP')}</p>
+          <h2>${escapeHtmlSymbols(data.ip)}</h2>
+          <p class="ip-search-muted">${escapeHtmlSymbols(network?.isp ?? 'Unknown ISP')}</p>
         </div>
 
-        <img src="https://flagsapi.com/${hashHtmlSymbols(country?.code ?? '')}/flat/64.png" alt="${hashHtmlSymbols(country?.name ?? 'Country')} flag" class="ip-search-flag">
+        <img src="https://flagsapi.com/${escapeHtmlSymbols(country?.code ?? '')}/flat/64.png" alt="${escapeHtmlSymbols(country?.name ?? 'Country')} flag" class="ip-search-flag">
     </div>
 
     <!-- LOCATION -->
@@ -71,7 +71,7 @@ searchIpBtn.addEventListener('click', async () => {
       ].map(([label, value]) => `
                 <div class="ip-search-item">
                     <p>${label}</p>
-                    <strong>${hashHtmlSymbols(value ?? '—')}</strong>
+                    <strong>${escapeHtmlSymbols(value ?? '—')}</strong>
                 </div>
             `).join('')}
         </div>
@@ -98,7 +98,7 @@ searchIpBtn.addEventListener('click', async () => {
       ].map(([label, value]) => `
                 <div class="ip-search-item">
                     <p>${label}</p>
-                    <strong>${hashHtmlSymbols(value ?? '—')}</strong>
+                    <strong>${escapeHtmlSymbols(value ?? '—')}</strong>
                 </div>
             `).join('')}
         </div>
@@ -132,7 +132,7 @@ searchIpBtn.addEventListener('click', async () => {
         <div class="ip-search-grid">
             <div class="ip-search-item">
                 <p>Data source</p>
-                <strong>${hashHtmlSymbols(meta?.data_source ?? '—')}</strong>
+                <strong>${escapeHtmlSymbols(meta?.data_source ?? '—')}</strong>
             </div>
         </div>
     </section>

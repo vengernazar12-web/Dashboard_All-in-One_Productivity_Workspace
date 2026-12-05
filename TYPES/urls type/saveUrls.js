@@ -54,7 +54,7 @@ const urlBlocksLimitText = urlsWrap.querySelector('.url-blocks-limit');
 function createUrlElement(name, searchVal = null) {
   const origUrl = allUrlsObj[name].url;
   const url = origUrl.startsWith('http') ? origUrl : `https://${origUrl}`;
-  let markRegexp = !searchVal ? null : new RegExp(hashHtmlSymbols(searchVal), 'gi');
+  let markRegexp = !searchVal ? null : new RegExp(escapeHtmlSymbols(searchVal), 'gi');
 
   const div = document.createElement('div');
   div.dataset.name = name;
@@ -62,7 +62,7 @@ function createUrlElement(name, searchVal = null) {
 
   const p = document.createElement('p');
   if(!searchVal) p.textContent = allUrlsObj[name].url;
-  else p.innerHTML = hashHtmlSymbols(allUrlsObj[name].url).replace(markRegexp, '<mark>$&</mark>');
+  else p.innerHTML = escapeHtmlSymbols(allUrlsObj[name].url).replace(markRegexp, '<mark>$&</mark>');
 
   const delBtn = document.createElement('button');
   delBtn.classList.add('del-url-btn');
@@ -74,7 +74,7 @@ function createUrlElement(name, searchVal = null) {
 
   const a = document.createElement('a');
   if(!searchVal) a.textContent = name;
-  else a.innerHTML = hashHtmlSymbols(name).replace(markRegexp, '<mark>$&</mark>');
+  else a.innerHTML = escapeHtmlSymbols(name).replace(markRegexp, '<mark>$&</mark>');
   a.href = url;
   a.setAttribute('target', '_blank');
 

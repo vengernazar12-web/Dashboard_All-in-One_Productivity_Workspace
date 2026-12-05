@@ -126,9 +126,9 @@ async function renderInfo(city, coordinates) {
     <!-- LOCATION -->
     <div class="weather-location">
         <div>
-            <h2>${hashHtmlSymbols(data.location?.name)}</h2>
-            <p>${hashHtmlSymbols(data.location?.region)}, ${hashHtmlSymbols(data.location?.country)}</p>
-            <p>Local time: ${hashHtmlSymbols(data.location?.localtime)}</p>
+            <h2>${escapeHtmlSymbols(data.location?.name)}</h2>
+            <p>${escapeHtmlSymbols(data.location?.region)}, ${escapeHtmlSymbols(data.location?.country)}</p>
+            <p>Local time: ${escapeHtmlSymbols(data.location?.localtime)}</p>
         </div>
 
         <div class="weather-coordinates">${data.location?.lat ?? '—'}°, ${data.location?.lon ?? '—'}°</div>
@@ -140,11 +140,11 @@ async function renderInfo(city, coordinates) {
             <div>
                 <p class="weather-label">Current weather</p>
                 <div class="weather-temperature">${data.current?.temp_c ?? '—'}<p>°C</p></div>
-                <p>${hashHtmlSymbols(data.current?.condition?.text)}</p>
+                <p>${escapeHtmlSymbols(data.current?.condition?.text)}</p>
                 <p class="weather-muted">Feels like ${data.current?.feelslike_c ?? '—'}°C</p>
             </div>
 
-            <img src="https:${hashHtmlSymbols(data.current?.condition?.icon)}" alt="${hashHtmlSymbols(data.current?.condition?.text)}" class="weather-main-icon" >
+            <img src="https:${escapeHtmlSymbols(data.current?.condition?.icon)}" alt="${escapeHtmlSymbols(data.current?.condition?.text)}" class="weather-main-icon" >
         </div>
 
         <div class="weather-metrics">
@@ -211,11 +211,11 @@ async function renderInfo(city, coordinates) {
                     <div class="weather-day">
                         <div class="weather-day-header">
                             <div>
-                                <h4>${index === 0 ? 'Today' : hashHtmlSymbols(forecastDay.date)}</h4>
-                                <p>${hashHtmlSymbols(day?.condition?.text)}</p>
+                                <h4>${index === 0 ? 'Today' : escapeHtmlSymbols(forecastDay.date)}</h4>
+                                <p>${escapeHtmlSymbols(day?.condition?.text)}</p>
                             </div>
 
-                            <img src="https:${hashHtmlSymbols(day?.condition?.icon)}" alt="" >
+                            <img src="https:${escapeHtmlSymbols(day?.condition?.icon)}" alt="" >
 
                             <div class="weather-day-temperature">
                                 <strong>${day?.maxtemp_c ?? '—'}°</strong>
@@ -247,23 +247,23 @@ async function renderInfo(city, coordinates) {
                         <div class="weather-astro">
                             <div>
                                 <p>Sunrise</p>
-                                <strong>${hashHtmlSymbols(astro?.sunrise)}</strong>
+                                <strong>${escapeHtmlSymbols(astro?.sunrise)}</strong>
                             </div>
                             <div>
                                 <p>Sunset</p>
-                                <strong>${hashHtmlSymbols(astro?.sunset)}</strong>
+                                <strong>${escapeHtmlSymbols(astro?.sunset)}</strong>
                             </div>
                             <div>
                                 <p>Moonrise</p>
-                                <strong>${hashHtmlSymbols(astro?.moonrise)}</strong>
+                                <strong>${escapeHtmlSymbols(astro?.moonrise)}</strong>
                             </div>
                             <div>
                                 <p>Moonset</p>
-                                <strong>${hashHtmlSymbols(astro?.moonset)}</strong>
+                                <strong>${escapeHtmlSymbols(astro?.moonset)}</strong>
                             </div>
                             <div>
                                 <p>Moon phase</p>
-                                <strong>${hashHtmlSymbols(astro?.moon_phase)}</strong>
+                                <strong>${escapeHtmlSymbols(astro?.moon_phase)}</strong>
                             </div>
                             <div>
                                 <p>Moon illumination</p>
@@ -299,8 +299,8 @@ async function renderInfo(city, coordinates) {
                                 <div class="weather-metrics">
                                     ${Object.entries(forecastDay.pollen).map(([label, value]) => `
                                         <div class="weather-metric">
-                                            <p>${hashHtmlSymbols(label)}</p>
-                                            <strong>${hashHtmlSymbols(value)}</strong>
+                                            <p>${escapeHtmlSymbols(label)}</p>
+                                            <strong>${escapeHtmlSymbols(value)}</strong>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -336,11 +336,11 @@ async function renderInfo(city, coordinates) {
                                     <tbody>
                                         ${(forecastDay.hour ?? []).map(hour => `
                                             <tr>
-                                                <td>${hashHtmlSymbols(hour.time?.split(' ')[1])}</td>
+                                                <td>${escapeHtmlSymbols(hour.time?.split(' ')[1])}</td>
                                                 <td>
                                                     <div class="weather-hour-condition">
-                                                        <img src="https:${hashHtmlSymbols(hour.condition?.icon)}" alt="">
-                                                        <p>${hashHtmlSymbols(hour.condition?.text)}</p>
+                                                        <img src="https:${escapeHtmlSymbols(hour.condition?.icon)}" alt="">
+                                                        <p>${escapeHtmlSymbols(hour.condition?.text)}</p>
                                                     </div>
                                                 </td>
                                                 <td>${hour.temp_c ?? '—'}°</td>
@@ -348,7 +348,7 @@ async function renderInfo(city, coordinates) {
                                                 <td>${hour.chance_of_rain ?? '—'}%</td>
                                                 <td>${hour.precip_mm ?? '—'} mm</td>
                                                 <td>${hour.wind_kph ?? '—'} km/h</td>
-                                                <td>${hashHtmlSymbols(hour.wind_dir)}</td>
+                                                <td>${escapeHtmlSymbols(hour.wind_dir)}</td>
                                                 <td>${hour.humidity ?? '—'}%</td>
                                                 <td>${hour.pressure_mb ?? '—'} mb</td>
                                                 <td>${hour.cloud ?? '—'}%</td>
@@ -379,8 +379,8 @@ async function renderInfo(city, coordinates) {
         ${alerts.length ? alerts.map(alert => `
             <div class="weather-alert">
                 <div class="weather-alert-header">
-                    <h4>${hashHtmlSymbols(alert.headline || alert.event)}</h4>
-                    <p>${hashHtmlSymbols(alert.severity)}</p>
+                    <h4>${escapeHtmlSymbols(alert.headline || alert.event)}</h4>
+                    <p>${escapeHtmlSymbols(alert.severity)}</p>
                 </div>
 
                 <div class="weather-metrics">
@@ -398,7 +398,7 @@ async function renderInfo(city, coordinates) {
                         ${value ? `
                             <div class="weather-metric">
                                 <p>${label}</p>
-                                <strong>${hashHtmlSymbols(value)}</strong>
+                                <strong>${escapeHtmlSymbols(value)}</strong>
                             </div>
                         ` : ''}
                     `).join('')}
@@ -406,13 +406,13 @@ async function renderInfo(city, coordinates) {
 
                 <div class="weather-alert-description">
                     <strong>Description</strong>
-                    <p>${hashHtmlSymbols(alert.desc)}</p>
+                    <p>${escapeHtmlSymbols(alert.desc)}</p>
                 </div>
 
                 ${alert.instruction ? `
                     <div class="weather-alert-description">
                         <strong>Instructions</strong>
-                        <p>${hashHtmlSymbols(alert.instruction)}</p>
+                        <p>${escapeHtmlSymbols(alert.instruction)}</p>
                     </div>
                 ` : ''}
             </div>

@@ -34,7 +34,7 @@ const textProgress = textsSnippetsWrap.querySelector('.texts-progress');
 const textProgressTxt = textsSnippetsWrap.querySelector('.text-progress-txt');
 
 function createTextSnippetBlock(name, searchVal = null) {
-  const regexp = searchVal ? new RegExp(hashHtmlSymbols(searchVal), 'gi') : null;
+  const regexp = searchVal ? new RegExp(escapeHtmlSymbols(searchVal), 'gi') : null;
 
   const div = document.createElement('div'),
   h4 = document.createElement('h4'),
@@ -46,7 +46,7 @@ function createTextSnippetBlock(name, searchVal = null) {
   pre = document.createElement('pre');
 
   searchVal ?
-  h4.innerHTML = hashHtmlSymbols(name).replace(regexp, '<mark>$&</mark>')
+  h4.innerHTML = escapeHtmlSymbols(name).replace(regexp, '<mark>$&</mark>')
   : h4.textContent = name;
 
   div.classList.add('text-block');
@@ -62,7 +62,7 @@ function createTextSnippetBlock(name, searchVal = null) {
   copyBtn.classList.add('copy');
   copyBtn.innerHTML = '<svg><use href="#copy-code"></use></svg>';
 
-  pre.innerHTML = renderTextTags(hashHtmlSymbols(allTextsSnippetsObj[name].txt));
+  pre.innerHTML = renderTextTags(escapeHtmlSymbols(allTextsSnippetsObj[name].txt));
 
   divForBtns.append(delBtn, editBtn, favBtn, copyBtn);
   div.append(h4, divForBtns, pre);

@@ -54,7 +54,7 @@ async function getAiResponse() {
           generatedCommands.push({
             for_show: `${textAnswerWithTools ? `${textAnswerWithTools}\n` : ""}
 <div class="runner-command-block">
-  <div class="command">${hashHtmlSymbols(command)}</div>
+  <div class="command">${escapeHtmlSymbols(command)}</div>
   <button class="cancel-command-btn" data-tool-id="${id}">NO</button>
   <button class="runner-command-btn" data-tool-id="${id}">RUN</button>
 </div>`.trim(),

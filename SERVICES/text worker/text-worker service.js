@@ -552,7 +552,7 @@ function textWorkerEncodeDecodeText() {
   const text = textWorkerEncodeDecodeTextTextarea.value;
   const type = textWorkerEncodeDecodeTextSelectType.value;
 
-  const result = hashHtmlSymbols(
+  const result = escapeHtmlSymbols(
     type === 'encode'
       ? encodeURIComponent(text)
       : decodeURIComponent(text)

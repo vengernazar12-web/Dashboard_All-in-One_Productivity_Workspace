@@ -218,7 +218,7 @@ addCodeBlockBtn.addEventListener('click', () => {
 // Search user code
 const searchUserCodeInput = userCodeWrap.querySelector('.search-code-input');
 searchUserCodeInput.addEventListener('input', () => {
-  const txt = hashHtmlSymbols(searchUserCodeInput.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').trim());
+  const txt = escapeHtmlSymbols(searchUserCodeInput.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').trim());
   const markRegexp = new RegExp(txt, 'gi');
 
   const allChildren = allUserCodesContainer.children;
@@ -237,7 +237,7 @@ searchUserCodeInput.addEventListener('input', () => {
 
   for(let block of allChildren) {
     block.style.display = 'none';
-    const name = hashHtmlSymbols(block.firstElementChild.textContent);
+    const name = escapeHtmlSymbols(block.firstElementChild.textContent);
     if(
       name.match(markRegexp)
       || String(allUserCodesObj[name].code.replace(/\s/g,'').length).includes(txt)

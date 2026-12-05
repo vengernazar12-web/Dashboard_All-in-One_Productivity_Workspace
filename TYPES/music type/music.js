@@ -82,7 +82,7 @@ allMusicContainer.addEventListener('click', e => {
 })
 
 function createMusicBlock(name, searchVal = null) {
-  const regexp = !searchVal ? null : new RegExp(hashHtmlSymbols(searchVal, 'ig'));
+  const regexp = !searchVal ? null : new RegExp(escapeHtmlSymbols(searchVal, 'ig'));
 
   const div = document.createElement('div'),
   h4 = document.createElement('h4'),
@@ -95,8 +95,8 @@ function createMusicBlock(name, searchVal = null) {
   div.classList.add('music-block');
   div.dataset.name = name;
 
-  !searchVal ? h4.textContent = name : h4.innerHTML = hashHtmlSymbols(name).replace(regexp, '<mark>$&</mark>');
-  !searchVal ? p.textContent = allMusicObj[name].musicUrl : p.innerHTML = hashHtmlSymbols(name).replace(regexp, '<mark>$&</mark>')
+  !searchVal ? h4.textContent = name : h4.innerHTML = escapeHtmlSymbols(name).replace(regexp, '<mark>$&</mark>');
+  !searchVal ? p.textContent = allMusicObj[name].musicUrl : p.innerHTML = escapeHtmlSymbols(name).replace(regexp, '<mark>$&</mark>')
 
   delBtn.innerHTML = '<svg><use href="#delete-code"></use></svg>';
   delBtn.classList.add('delete');

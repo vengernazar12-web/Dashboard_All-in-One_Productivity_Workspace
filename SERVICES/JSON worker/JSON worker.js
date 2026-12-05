@@ -32,7 +32,7 @@ jsonWorkerResultCont.addEventListener('click', e => {
   const closestElDataPath = target.closest('[data-path]');
 
   if(closestElDataPath) {
-    const path = unhashHtmlSymbols(closestElDataPath.dataset.path);
+    const path = decodeHtmlSymbols(closestElDataPath.dataset.path);
     navigator.clipboard.writeText(path);
     showResponseFn(`${path} copied`);
   }
@@ -86,13 +86,13 @@ sendJsonWorkerBtn.addEventListener('click', () => {
     </tr>
   </thead>
 
-  <tbody>${jsonWorkerPaths.map(obj => `<tr><td>${obj.path}</td><td>${hashHtmlSymbols(obj.value)}</td></tr>`).join('')}</tbody>
+  <tbody>${jsonWorkerPaths.map(obj => `<tr><td>${obj.path}</td><td>${escapeHtmlSymbols(obj.value)}</td></tr>`).join('')}</tbody>
 
   <tfoot><tr><td>Total jsonWorkerPaths</td><td>${jsonWorkerPaths.length}</td></tr></tfoot>
 </table>`;
 
     const CSV_INFO = `Path|Value<br>
-${jsonWorkerPaths.map(obj => `${obj.path}|${hashHtmlSymbols(obj.value)}<br>`).join('')}
+${jsonWorkerPaths.map(obj => `${obj.path}|${escapeHtmlSymbols(obj.value)}<br>`).join('')}
 Total paths|${jsonWorkerPaths.length}`;
 
     const result = `
@@ -130,7 +130,7 @@ function jsonWorkerRenderArray(arr, isStart = true, path = '') {
   let result = '';
 
   for(let [index, el] of arr.entries()) {
-    const currentPath = hashHtmlSymbols(path ? `${path}[${index}]` : `$[${index}]`);
+    const currentPath = escapeHtmlSymbols(path ? `${path}[${index}]` : `$[${index}]`);
 
     const type = typeof el;
 
@@ -141,7 +141,7 @@ function jsonWorkerRenderArray(arr, isStart = true, path = '') {
         && !Array.isArray(el)
       ) || !el
     ) {
-      result += `<p data-path='${currentPath}' style="text-shadow: 0 0 1px yellow">${hashHtmlSymbols(el)}</p>`;
+      result += `<p data-path='${currentPath}' style="text-shadow: 0 0 1px yellow">${escapeHtmlSymbols(el)}</p>`;
       jsonWorkerPaths.push({ path: currentPath, value: el });
     }
 
@@ -169,7 +169,7 @@ function jsonWorkerRenderObject(obj, isStart = true, path = '') {
   let result = '';
 
   for(let el in obj) {
-    const currentPath = hashHtmlSymbols(path ? `${path}.${el}` : `$.${el}`);
+    const currentPath = escapeHtmlSymbols(path ? `${path}.${el}` : `$.${el}`);
 
     const type = typeof obj[el];
     // (!object && !array) || !obj[el]
@@ -179,7 +179,7 @@ function jsonWorkerRenderObject(obj, isStart = true, path = '') {
         && !Array.isArray(obj[el])
       ) || !obj[el]
     ) {
-      result += `<p data-path='${currentPath}'><span style="text-shadow: 0 0 1px yellow">${hashHtmlSymbols(el)} =</span> <span style="text-shadow: 0 0 1px yellowgreen; ${!obj[el] && type === 'string' ? 'opacity: 0.5' : ''}">${type === 'string' ? hashHtmlSymbols(obj[el]) || 'Empty' : hashHtmlSymbols(obj[el])}</span></p>`;
+      result += `<p data-path='${currentPath}'><span style="text-shadow: 0 0 1px yellow">${escapeHtmlSymbols(el)} =</span> <span style="text-shadow: 0 0 1px yellowgreen; ${!obj[el] && type === 'string' ? 'opacity: 0.5' : ''}">${type === 'string' ? escapeHtmlSymbols(obj[el]) || 'Empty' : escapeHtmlSymbols(obj[el])}</span></p>`;
       jsonWorkerPaths.push({ path: currentPath, value: obj[el] });
     }
 

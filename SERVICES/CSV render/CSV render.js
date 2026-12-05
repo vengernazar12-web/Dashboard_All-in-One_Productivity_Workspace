@@ -56,7 +56,7 @@ csvRenderBtn.addEventListener('click', () => {
   let html = `
 <thead>
   <tr>
-    ${lines[0].map((v, i) => `<th colspan='${i !== lines[0].length - 1 ? 1 : maxCols - lines[0].length + 1}'>${hashHtmlSymbols(v.trim())}</th>`).join('')}
+    ${lines[0].map((v, i) => `<th colspan='${i !== lines[0].length - 1 ? 1 : maxCols - lines[0].length + 1}'>${escapeHtmlSymbols(v.trim())}</th>`).join('')}
   </tr>
 </thead>
 
@@ -67,7 +67,7 @@ csvRenderBtn.addEventListener('click', () => {
   for(const line of linesForRender) {
     html += `
 <tr>
-  ${line.map((v, i) => `<td colspan='${i !== line.length - 1 ? 1 : maxCols - line.length + 1}'>${hashHtmlSymbols(v.trim())}</td>`).join('')}
+  ${line.map((v, i) => `<td colspan='${i !== line.length - 1 ? 1 : maxCols - line.length + 1}'>${escapeHtmlSymbols(v.trim())}</td>`).join('')}
 </tr>
 `.trim();
   }

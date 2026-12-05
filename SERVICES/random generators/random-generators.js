@@ -293,7 +293,7 @@ randomGeneratorUSERNAMEBtn.addEventListener('click', async () => {
   const style = randomGeneratorUSERNAMESelectStyle.value;
   const templates = styles[style] || styles.default;
 
-  const username = hashHtmlSymbols(templates[Math.floor(Math.random() * templates.length)](baseUsername));
+  const username = escapeHtmlSymbols(templates[Math.floor(Math.random() * templates.length)](baseUsername));
   randomGeneratorUSERNAMEResult.innerHTML = `${username}<button class='copy-btn' onclick='navigator.clipboard.writeText("${username}"); showResponseFn("Copied!")'><svg><use href='#copy-code'></use></svg></button>`;
 });
 
@@ -312,7 +312,7 @@ randomGeneratorCHOICE.querySelector('button')
       .map(item => item.trim())
       .filter(Boolean);
 
-    const randomChoice = hashHtmlSymbols(valueArr[Math.floor(Math.random() * valueArr.length)]);
+    const randomChoice = escapeHtmlSymbols(valueArr[Math.floor(Math.random() * valueArr.length)]);
 
     randomGeneratorCHOICEResult.innerHTML = `${randomChoice}<button class='copy-btn' onclick='navigator.clipboard.writeText("${randomChoice}"); showResponseFn("Copied!")'><svg><use href='#copy-code'></use></svg></button>`;
   });

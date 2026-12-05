@@ -30,12 +30,12 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
   try {
     const data = await fetch(`${DOMAIN_CHECKER_API}${encodeURIComponent(value)}`).then(r => r.json());
 
-    domainCheckerResultCont.innerHTML = data.status === 'fail' ? hashHtmlSymbols(data.message) : `
+    domainCheckerResultCont.innerHTML = data.status === 'fail' ? escapeHtmlSymbols(data.message) : `
   <!-- Header -->
   <div class="domain-header">
     <div class="domain-title">
-      <h2>${hashHtmlSymbols(data.name) ?? 'Unknown domain'}</h2>
-      <p>${hashHtmlSymbols(data.idnName) ?? hashHtmlSymbols(data.name) ?? ''}</p>
+      <h2>${escapeHtmlSymbols(data.name) ?? 'Unknown domain'}</h2>
+      <p>${escapeHtmlSymbols(data.idnName) ?? escapeHtmlSymbols(data.name) ?? ''}</p>
     </div>
 
     <p class="domain-status ${data.registered ? 'status-registered' : 'status-available'}">
@@ -83,7 +83,7 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
     <div class="domain-info-grid">
       <div class="domain-info-item">
         <p>Registrar</p>
-        <strong>${hashHtmlSymbols(data.registrar?.name) ?? 'Unknown'}</strong>
+        <strong>${escapeHtmlSymbols(data.registrar?.name) ?? 'Unknown'}</strong>
       </div>
 
       <div class="domain-info-item">
@@ -93,7 +93,7 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
       <div class="domain-info-item">
         <p>Email</p>
-        <strong>${hashHtmlSymbols(data.registrar?.email) ?? 'Not available'}</strong>
+        <strong>${escapeHtmlSymbols(data.registrar?.email) ?? 'Not available'}</strong>
       </div>
 
       <div class="domain-info-item">
@@ -104,13 +104,13 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
       <div class="domain-info-item">
         <p>DNSSEC</p>
         <strong class="${data.dnssec === 'signed' ? 'text-success' : ''}">
-          ${hashHtmlSymbols(data.dnssec) ?? 'Unknown'}
+          ${escapeHtmlSymbols(data.dnssec) ?? 'Unknown'}
         </strong>
       </div>
 
       <div class="domain-info-item">
         <p>RDAP source</p>
-        <strong>${hashHtmlSymbols(data.source?.toUpperCase()) ?? 'Unknown'}</strong>
+        <strong>${escapeHtmlSymbols(data.source?.toUpperCase()) ?? 'Unknown'}</strong>
       </div>
     </div>
   </div>
@@ -127,7 +127,7 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
       <div class="domain-info-item">
         <p>DNS provider</p>
-        <strong>${hashHtmlSymbols(data.nsAnalysis?.detectedProviders?.join(', ')) || 'Unknown'}</strong>
+        <strong>${escapeHtmlSymbols(data.nsAnalysis?.detectedProviders?.join(', ')) || 'Unknown'}</strong>
       </div>
 
       <div class="domain-info-item">
@@ -184,22 +184,22 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
           <div class="domain-info-grid">
             <div class="domain-info-item">
               <p>Organization</p>
-              <strong>${hashHtmlSymbols(contact.organization) ?? 'Not available'}</strong>
+              <strong>${escapeHtmlSymbols(contact.organization) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
               <p>Country</p>
-              <strong>${hashHtmlSymbols(contact.country) ?? 'Not available'}</strong>
+              <strong>${escapeHtmlSymbols(contact.country) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
               <p>City</p>
-              <strong>${hashHtmlSymbols(contact.city) ?? 'Not available'}</strong>
+              <strong>${escapeHtmlSymbols(contact.city) ?? 'Not available'}</strong>
             </div>
 
             <div class="domain-info-item">
               <p>Email</p>
-              <strong>${hashHtmlSymbols(contact.email) ?? 'Not available'}</strong>
+              <strong>${escapeHtmlSymbols(contact.email) ?? 'Not available'}</strong>
             </div>
           </div>
         </div>
@@ -209,8 +209,8 @@ domainCheckerCheckBtn.addEventListener('click', async () => {
 
   <!-- Footer -->
   <div class="domain-footer">
-    <p>RDAP: ${hashHtmlSymbols(data.server) ?? 'Unknown server'}</p>
-    <p>WHOIS: ${hashHtmlSymbols(data.whoisserver) ?? 'Not available'}</p>
+    <p>RDAP: ${escapeHtmlSymbols(data.server) ?? 'Unknown server'}</p>
+    <p>WHOIS: ${escapeHtmlSymbols(data.whoisserver) ?? 'Not available'}</p>
   </div>
 `;
 
