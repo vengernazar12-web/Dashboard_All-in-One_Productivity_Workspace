@@ -75,7 +75,6 @@ html .fetch-service-wrap {
 /* Fetch button */
 .fetch-service-wrap > .fetch_abort-buttons > button {
   padding: 10px;
-  border: 1px solid var(--border-color);
   background-color: green;
   color: white;
   border-radius: 10px;

@@ -22,7 +22,6 @@
   background-color: blue;
   color: white;
   border-radius: 10px;
-  border: 1px solid var(--border-color);
 }
 
 .distance-service-wrap > div {

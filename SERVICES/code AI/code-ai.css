@@ -81,6 +81,7 @@
   padding: 10px;
   height: 65px;
   max-height: calc(80dvh - 65px);
+  border: none;
 }
 
 /* FILES & UPLOADS */

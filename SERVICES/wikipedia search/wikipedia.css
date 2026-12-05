@@ -22,7 +22,6 @@
   width: 100px;
   height: 30px;
   border-radius: 5px;
-  border: 1px solid var(--border-color);
   color: white;
 }
 

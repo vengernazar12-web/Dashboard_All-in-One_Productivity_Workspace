@@ -14,7 +14,6 @@
   border-radius: 7px;
   background-color: green;
   color: white;
-  border: 1px solid var(--border-color);
 }
 
 .flight-tracker-wrap > div.result {

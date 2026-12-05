@@ -14,7 +14,6 @@
   background: brown;
   color: white;
   border-radius: 10px;
-  border: 1px solid var(--border-color);
 }
 
 .ip-search-wrap > div {
