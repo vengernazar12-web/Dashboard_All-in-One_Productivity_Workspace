@@ -220,6 +220,7 @@ html.dark-theme {
   --accent-color: #168BCE;
 }
 /* Theme styles */
+
 body {
   min-height: 100dvh;
   background: var(--body-bg);
@@ -227,7 +228,7 @@ body {
   padding: 10px;
 }
 
-header.dashboard-header {
+header {
   text-align: center;
   position: fixed;
   top: 10px;
@@ -235,13 +236,13 @@ header.dashboard-header {
   padding: 15px;
   width: calc(100% - 41px);
 }
-header.dashboard-header > img {
+header > img {
   width: 100%;
   max-width: 250px;
   height: auto;
 }
 
-/* All AI answer styles */
+/* All AI answers styles */
 .is-ai-text { font-size: 13px; }
 .is-ai-text *,
 .is-ai-text { user-select: text; text-wrap: wrap; }
@@ -361,7 +362,7 @@ header.dashboard-header > img {
 }
 .toggle-dashboard-items-btn > svg { width: 100%; height: 100%; }
 
-.all-dashboard-items {
+.dashboard-sidebar {
   position: fixed;
   top: 0;
   left: 0;
@@ -378,10 +379,11 @@ header.dashboard-header > img {
   transform: translateX(calc(-100% + 40px));
   transition: transform .3s;
   contain: content;
+  z-index: 1000;
 }
-.all-dashboard-items.open { transform: translateX(0); }
+.dashboard-sidebar.open { transform: translateX(0); }
 
-.all-dashboard-items > div.title {
+.dashboard-sidebar > div.title {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -397,7 +399,7 @@ header.dashboard-header > img {
   background: var(--block-bg);
 }
 
-.all-dashboard-items > section {
+.dashboard-sidebar > section {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -405,22 +407,22 @@ header.dashboard-header > img {
   border-radius: 10px 0 0 10px;
 }
 
-.all-dashboard-items > section[data-group='tools'] { border-left: 3px dashed red; }
-.all-dashboard-items > section[data-group='tools'] > h4.group-title { border-bottom: 2px solid red; }
+.dashboard-sidebar > section[data-group='tools'] { border-left: 3px dashed red; }
+.dashboard-sidebar > section[data-group='tools'] > h4.group-title { border-bottom: 2px solid red; }
 
-.all-dashboard-items > section[data-group='ai'] { border-left: 3px dashed blue; }
-.all-dashboard-items > section[data-group='ai'] > h4.group-title { border-bottom: 2px solid blue; }
+.dashboard-sidebar > section[data-group='ai'] { border-left: 3px dashed blue; }
+.dashboard-sidebar > section[data-group='ai'] > h4.group-title { border-bottom: 2px solid blue; }
 
-.all-dashboard-items > section[data-group='search'] { border-left: 3px dashed green; }
-.all-dashboard-items > section[data-group='search'] > h4.group-title { border-bottom: 2px solid green; }
+.dashboard-sidebar > section[data-group='search'] { border-left: 3px dashed green; }
+.dashboard-sidebar > section[data-group='search'] > h4.group-title { border-bottom: 2px solid green; }
 
-.all-dashboard-items > section[data-group='view'] { border-left: 3px dashed orange; }
-.all-dashboard-items > section[data-group='view'] > h4.group-title { border-bottom: 2px solid orange; }
+.dashboard-sidebar > section[data-group='view'] { border-left: 3px dashed orange; }
+.dashboard-sidebar > section[data-group='view'] > h4.group-title { border-bottom: 2px solid orange; }
 
-.all-dashboard-items > section[data-group='games'] { border-left: 3px dashed blueviolet; }
-.all-dashboard-items > section[data-group='games'] > h4.group-title { border-bottom: 2px solid blueviolet; }
+.dashboard-sidebar > section[data-group='games'] { border-left: 3px dashed blueviolet; }
+.dashboard-sidebar > section[data-group='games'] > h4.group-title { border-bottom: 2px solid blueviolet; }
 
-.all-dashboard-items h4.group-title {
+.dashboard-sidebar h4.group-title {
   position: sticky;
   top: 0;
   display: flex;
@@ -438,25 +440,25 @@ header.dashboard-header > img {
   color: var(--text-color);
 }
 
-.all-dashboard-items h4.group-title > svg {
+.dashboard-sidebar h4.group-title > svg {
   opacity: 0.5;
   transform: rotate(-25deg);
   color: var(--text-color);
   fill: var(--text-color);
   transition: transform .2s, opacity .2s;
 }
-.all-dashboard-items h4.group-title:hover > svg {
+.dashboard-sidebar h4.group-title:hover > svg {
   transform: rotate(0);
   opacity: 1;
 }
 
-.all-dashboard-items > h3 {
+.dashboard-sidebar > h3 {
   letter-spacing: 4px;
   opacity: 0.75;
   margin-top: 10px;
   font-size: 20px;
 }
-.all-dashboard-items > h4 {
+.dashboard-sidebar > h4 {
   text-align: center;
   border-bottom: 3px solid var(--border-color);
   padding: 5px;
@@ -483,7 +485,7 @@ header.dashboard-header > img {
 
 .--opened-btn > p { font-size: 9px; }
 
-.all-dashboard-items .active-btn:not(.toggle-assistant-wrap) { border-bottom: 3px solid rgb(0, 255, 0); }
+.dashboard-sidebar .active-btn:not(.toggle-assistant-wrap) { border-bottom: 3px solid rgb(0, 255, 0); }
 
 /* Show fields block */
 .show-fields-block {
@@ -664,28 +666,21 @@ html .del-anim { animation: del-anim var(--del-animation-time) forwards; }
   height: 10px;
   appearance: none;
   -webkit-appearance: none;
-  border: none;
-  border-radius: 15px;
+  border-radius: 5px;
   background-color: rgba(255, 255, 255, 0.25);
   overflow: hidden;
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+  box-shadow: 0 0 0 1px var(--border-color);
 }
 .preloader-wrap > .preloader-progress::-webkit-progress-bar {
   background-color: transparent;
-  border-radius: 15px;
+  border-radius: 5px;
 }
-.preloader-wrap > .preloader-progress::-webkit-progress-value {
-  background: linear-gradient(90deg, #3b82f6, #60a5fa);
-  border-radius: 15px;
-  transition: width 0.35s ease;
-  box-shadow: 0 0 10px rgba(59,130,246,0.6), 0 0 25px rgba(59,130,246,0.3);
-}
+.preloader-wrap > .preloader-progress::-webkit-progress-value,
 .preloader-wrap > .preloader-progress::-moz-progress-bar {
-  background: linear-gradient(90deg, #3b82f6, #60a5fa);
-  border-radius: 15px;
+  background: var(--block-bg);
+  border-radius: 5px;
   transition: width 0.35s ease;
-  box-shadow: 0 0 10px rgba(59,130,246,0.6), 0 0 25px rgba(59,130,246,0.3);
 }
 
 /* Loading text */
@@ -693,5 +688,5 @@ html .del-anim { animation: del-anim var(--del-animation-time) forwards; }
   position: absolute;
   right: 15px;
   bottom: calc(10% + 105px);
-  font-size: 0.75rem;
+  font-size: 12px;
 }

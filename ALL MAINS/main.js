@@ -11,13 +11,10 @@ let delAnimTime = mls !== null ? +mls : 1500;
 document.documentElement.style.setProperty('--del-animation-time', `${delAnimTime / 1000}s`);
 // ============================
 
-// All dashboard items(.--opened-btns)
-const dashboardSidebar = document.querySelector('.all-dashboard-items');
-dashboardSidebar.addEventListener('click', e => {
-  if(e.target.tagName === 'BUTTON') document.body.style.overflow = 'hidden';
-})
+// Dashboard sidebar
+const dashboardSidebar = document.querySelector('.dashboard-sidebar');
 
-// Toggle
+// Toggle sidebar
 const toggleDashboardSidebarBtn = dashboardSidebar.querySelector('.toggle-dashboard-items-btn');
 toggleDashboardSidebarBtn.addEventListener('click', () => {
   dashboardSidebar.classList.toggle('open');
@@ -310,7 +307,7 @@ document.addEventListener('keydown', e => {
 
 // Document click event
 document.addEventListener('click', e => {
-  if(dashboardSidebar.classList.contains('open') && !e.target.closest('.all-dashboard-items')) toggleDashboardSidebarBtn.click();
+  if(dashboardSidebar.classList.contains('open') && !e.target.closest('.dashboard-sidebar')) toggleDashboardSidebarBtn.click();
 
   if(showFieldsBlock.classList.contains('show') && !e.target.closest('.show-fields-block')) showFieldsBlock.classList.remove('show');
 })
