@@ -27,7 +27,7 @@ async function renderHistoryChat() {
       div.appendChild(pre);
 
       const role = obj.role;
-      const content = obj.content;
+      const content = obj.content?.trim();
       const tool_calls = obj.tool_calls;
 
       if (role === 'user') {
@@ -200,6 +200,7 @@ function createAssistantResponse(txt, isThinking = false) {
   };
 
   if(isLastBeenThinking) {
+    assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
     initTypingElement.textContent = '';
 
     if(!isThinking) {
@@ -214,14 +215,15 @@ function createAssistantResponse(txt, isThinking = false) {
     div.appendChild(pre);
     assistantResponseContainer.appendChild(div);
     initTypingElement = pre;
+
     if(isThinking) {
       pre.classList.add('thinking-ai-text');
       isLastBeenThinking = true;
     }
   }
 
-  initTypingHTML = txt;
-  txt = new DOMParser().parseFromString(txt, "text/html").body.textContent;
+  initTypingHTML = txt.trim();
+  txt = new DOMParser().parseFromString(txt, "text/html").body.textContent.trim();
 
   if(isThinking) {
     initTypingElement.innerHTML = decodeHtmlSymbols(initTypingHTML);
@@ -235,6 +237,9 @@ function createAssistantResponse(txt, isThinking = false) {
   typingInterval = setInterval(() => {
     c += Math.floor(Math.random() * 15 + 1);
     initTypingElement.textContent = txt.slice(0, c);
+
+    if(c < 100) assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
+
     if(c > txtLng) {
       clearInterval(typingInterval);
       typingInterval = null;

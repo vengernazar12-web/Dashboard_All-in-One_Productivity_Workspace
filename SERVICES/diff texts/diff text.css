@@ -49,21 +49,27 @@
 }
 
 .diff-text-wrap > div.result > div {
-  width: max-content;
+  width: 100%;
   height: max-content;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding-inline: 2px;
 }
 
-.diff-text-wrap > div.result div.added { border: 1px solid green; }
-
+.diff-text-wrap > div.result div.added {
+  background-color: rgb(0, 100, 0);
+  color: white;
+}
 .diff-text-wrap > div.result div.added:before {
   content: '+';
   font-size: 14px;
   margin-inline: 2px;
 }
 
-.diff-text-wrap > div.result div.removed { border: 1px solid red; }
+.diff-text-wrap > div.result div.removed {
+  background-color: rgb(100, 0, 0);
+  color: white;
+}
 .diff-text-wrap > div.result div.removed:before {
   content: '−';
   font-size: 14px;
