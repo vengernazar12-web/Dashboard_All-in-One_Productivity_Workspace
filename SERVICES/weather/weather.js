@@ -8,7 +8,7 @@ weatherWrap.addEventListener('click', e => {
     && !e.target.closest('.search-city-window')
   ) searchCityWindow.classList.remove('open');
 
-  else if(!e.target.closest('.weather-map') && !e.target.closest('.open-map')) {
+  else if(!e.target.closest('.weather-map') && !e.target.closest('.toggle-map')) {
     weatherMapBlock.classList.remove('open');
     weatherMapBlock.firstElementChild.src = '';
   }
@@ -29,7 +29,7 @@ openWeatherWrapBtn.addEventListener('click', async () => {
     preloaderProgress.value = 0;
     loadingTextEl.textContent = 'Loading saved point weather...';
 
-    await renderInfo(savedCityInfo.city, savedCityInfo.coord);
+    await renderInfo(savedCityInfo.coord);
 
     preloaderProgress.value = 1;
     setTimeout(() => showPreloader(false), 500);
@@ -48,7 +48,7 @@ searchCityCont.addEventListener('click', async e => {
     searchCityWindow.classList.remove('open');
     const city = e.target.textContent;
     const coord = e.target.dataset.coordinates;
-    await renderInfo(city, coord);
+    await renderInfo(coord);
     localStorage.setItem('city-info', JSON.stringify({city, coord}))
   }
 })
@@ -108,7 +108,7 @@ function renderFoundCities(txt) {
 }
 
 // render info
-async function renderInfo(city, coordinates) {
+async function renderInfo(coordinates) {
   const data = await fetch(WORKER_WEATHER_API, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', },
@@ -428,11 +428,13 @@ async function renderInfo(city, coordinates) {
 
 // Weather map
 const weatherMapBlock = weatherWrap.querySelector('.weather-map');
-// Open weather map
-weatherWrap.querySelector('.open-map')
-.addEventListener('click', () => {
-  const coord = weatherInfoBlock.dataset.coord.split(',');
-  weatherMapBlock.firstElementChild.src = `https://embed.windy.com/embed2.html?lat=${coord[0]}&lon=${coord[1]}&detailLat=${coord[0]}&detailLon=${coord[1]}&zoom=7&level=surface&overlay=wind`;
+// Toggle weather map
+weatherWrap.querySelector('.toggle-map')
+  .addEventListener('click', () => {
+    weatherMapBlock.classList.toggle('open');
 
-  weatherMapBlock.classList.add('open');
-});
+    if(weatherMapBlock.classList.contains('open')) {
+      const coord = weatherInfoBlock.dataset.coord.split(',');
+      weatherMapBlock.firstElementChild.src = `https://embed.windy.com/embed2.html?lat=${coord[0]}&lon=${coord[1]}&detailLat=${coord[0]}&detailLon=${coord[1]}&zoom=7&level=surface&overlay=wind`;
+    } else weatherMapBlock.firstElementChild.src = '';
+  });
