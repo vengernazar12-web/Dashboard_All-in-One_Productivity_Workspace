@@ -45,7 +45,7 @@ html .commands-runner-wrap .CodeMirror {
 }
 
 .commands-runner-wrap .cm-keyword { color: #c678dd; }
-.commands-runner-wrap .cm-property { color: red; }
+.commands-runner-wrap .cm-property { color: #FF0000; }
 .commands-runner-wrap .cm-string { color: #98c379; }
 .commands-runner-wrap .cm-number { color: #d19a66; }
 

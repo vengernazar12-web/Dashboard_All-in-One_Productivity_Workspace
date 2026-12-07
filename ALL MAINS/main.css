@@ -33,7 +33,7 @@ textarea { resize: none; padding: 5px; overflow: auto; }
 input:not([type="checkbox"]):focus, textarea:focus, div[contenteditable]:focus { outline: 1px solid #16A36A; }
 input::placeholder, textarea::placeholder { color: var(--text-color); opacity: 0.75 }
 
-input[type="checkbox"] { accent-color: blue; }
+input[type="checkbox"] { accent-color: #0000FF; }
 
 button {
   cursor: pointer;
@@ -104,7 +104,7 @@ html .unsaved:after {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background-color: red;
+  background-color: #FF0000;
   position: absolute;
   top: -5px;
   right: -5px;
@@ -410,8 +410,8 @@ header > img {
 .dashboard-sidebar > section[data-group='tools'] { border-left: 3px dashed red; }
 .dashboard-sidebar > section[data-group='tools'] > h4.group-title { border-bottom: 2px solid red; }
 
-.dashboard-sidebar > section[data-group='ai'] { border-left: 3px dashed blue; }
-.dashboard-sidebar > section[data-group='ai'] > h4.group-title { border-bottom: 2px solid blue; }
+.dashboard-sidebar > section[data-group='ai'] { border-left: 3px dashed #0000FF; }
+.dashboard-sidebar > section[data-group='ai'] > h4.group-title { border-bottom: 2px solid #0000FF; }
 
 .dashboard-sidebar > section[data-group='search'] { border-left: 3px dashed green; }
 .dashboard-sidebar > section[data-group='search'] > h4.group-title { border-bottom: 2px solid green; }

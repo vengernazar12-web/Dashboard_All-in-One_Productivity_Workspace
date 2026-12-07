@@ -42,7 +42,7 @@
 }
 
 .qr-code-generation-wrap div.buttons a {
-  background-color: blue;
+  background-color: #0000FF;
   border: none;
   cursor: pointer;
 }

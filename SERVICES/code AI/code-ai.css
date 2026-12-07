@@ -58,8 +58,8 @@
 }
 
 .code-ai-wrap > .chat code.proposed-code > button.ok { background-color: green; }
-.code-ai-wrap > .chat code.proposed-code > button.no { background-color: red; }
-.code-ai-wrap > .chat code.proposed-code > button.download { background-color: blue; }
+.code-ai-wrap > .chat code.proposed-code > button.no { background-color: #FF0000; }
+.code-ai-wrap > .chat code.proposed-code > button.download { background-color: #0000FF; }
 
 /* User area */
 .code-ai-wrap > .user-area {

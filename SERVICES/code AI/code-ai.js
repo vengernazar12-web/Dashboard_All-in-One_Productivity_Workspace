@@ -81,7 +81,7 @@ codeAiChatContainer.addEventListener('click', async e => {
         }]
       });
 
-      proposeCodeContainer.style.border = `2px dashed blue`;
+      proposeCodeContainer.style.border = `2px dashed #0000FF`;
 
       const identityEditedFileNameIdx = codeAiEditedFilesList.findIndex(({ name: fn }) => fn === name);
       if(identityEditedFileNameIdx !== -1) codeAiEditedFilesList.splice(identityEditedFileNameIdx, 1);

@@ -120,7 +120,7 @@
 }
 
 .ip-search-wrap .ip-search-danger {
-  color: red;
+  color: #FF0000;
   background: rgba(220, 60, 60, 0.12);
 }
 

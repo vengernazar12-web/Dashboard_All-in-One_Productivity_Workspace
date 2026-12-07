@@ -61,7 +61,7 @@
   height: 30px;
   font-size: 14px;
   border-radius: 7px;
-  background-color: blue;
+  background-color: #0000FF;
   color: white;
 }
 
@@ -72,7 +72,7 @@
   height: 25px;
   font-size: 14px;
   padding: 3px;
-  background-color: red;
+  background-color: #FF0000;
   color: white;
   border-radius: 3px;
 }

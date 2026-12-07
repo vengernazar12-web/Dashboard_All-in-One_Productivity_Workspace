@@ -147,13 +147,13 @@
 
 /* Text tags */
 .text-red, .text-blue, .text-yellow, .text-green, .text-mark { font-weight: 700 }
-.text-red { color: red; }
-.text-blue { color: blue; }
+.text-red { color: #FF0000; }
+.text-blue { color: #0000FF; }
 .text-yellow { color: yellow; }
 .text-green { color: greenyellow; }
 .text-mark {
   background-color: orange;
-  color: blue;
+  color: #0000FF;
   border-radius: 5px;
   border: 1px solid var(--border-color);
   margin: 2px;

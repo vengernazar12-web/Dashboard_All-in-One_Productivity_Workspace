@@ -79,7 +79,7 @@ presentationGeneratorSendBtn.addEventListener('click', async () => {
 
     if(!Array.isArray(slidesData) && slidesData.error) {
       showResponseFn(`Error: ${slidesData.error}`);
-      return presentationGeneratorStylesSelectCont.innerHTML = `<h3 style="color: red; user-select: all;">Error: ${slidesData.error}</h3>`;
+      return presentationGeneratorStylesSelectCont.innerHTML = `<h3 style="color: #FF0000; user-select: all;">Error: ${slidesData.error}</h3>`;
     }
 
     presentationGeneratorTopicInput.value = '';

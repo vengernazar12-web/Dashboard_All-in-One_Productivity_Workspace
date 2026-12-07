@@ -118,7 +118,7 @@
 }
 .github-wrap > .show-user-infos > button.close {
   right: 5px;
-  background-color: red;
+  background-color: #FF0000;
   color: white;
 }
 

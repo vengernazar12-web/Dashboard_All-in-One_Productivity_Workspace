@@ -81,7 +81,7 @@ html .fetch-service-wrap {
   margin: 10px 0;
 }
 
-.fetch-service-wrap > .fetch_abort-buttons > button.abort { background-color: red; }
+.fetch-service-wrap > .fetch_abort-buttons > button.abort { background-color: #FF0000; }
 
 /* Abort fetch button */
 .fetch-service-wrap > .fetch_abort-buttons {
@@ -112,7 +112,7 @@ html .fetch-service-wrap {
   border-radius: 10px;
 }
 .fetch-service-wrap > .result a[download]:hover {
-  background-color: red;
+  background-color: #FF0000;
   border-style: solid;
 }
 

@@ -17,7 +17,7 @@
   width: calc(100% - 20px);
   height: 30px;
   font-size: 16px;
-  background-color: blue;
+  background-color: #0000FF;
   color: white;
   border: 1px solid var(--border-color);
   border-radius: 8px;

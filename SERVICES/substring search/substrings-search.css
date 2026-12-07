@@ -18,14 +18,14 @@
   top: calc(50% + 20px);
   left: 10px;
   width: calc(100% - 20px);
-  background-color: blue;
+  background-color: #0000FF;
 }
 
 .substrings-search-wrap > button.stop {
   top: calc(50% + 60px);
   left: 10px;
   width: calc(50% - 15px);
-  background-color: red;
+  background-color: #FF0000;
 }
 
 .substrings-search-wrap > progress {

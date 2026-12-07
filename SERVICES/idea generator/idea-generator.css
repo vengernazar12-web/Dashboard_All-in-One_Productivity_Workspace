@@ -18,7 +18,7 @@
 .idea-generator-wrap > button.send {
   left: 10px;
   width: calc(100% - 75px);
-  background-color: blue;
+  background-color: #0000FF;
 }
 
 .idea-generator-wrap > button.copy {
