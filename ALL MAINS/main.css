@@ -474,12 +474,6 @@ header > img {
 }
 
 .dashboard-sidebar > h3 {
-  letter-spacing: 4px;
-  opacity: 0.75;
-  margin-top: 10px;
-  font-size: 20px;
-}
-.dashboard-sidebar > h4 {
   text-align: center;
   border-bottom: 3px solid var(--border-color);
   padding: 5px;
