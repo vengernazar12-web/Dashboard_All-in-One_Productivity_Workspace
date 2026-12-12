@@ -258,28 +258,49 @@ header > img {
 
 .is-ai-text ul,
 .is-ai-text ol {
-  padding-left: 10px;
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+.is-ai-text ul {
   list-style: none;
+}
+
+.is-ai-text ol {
+  list-style-type: decimal;
+  list-style-position: outside;
 }
 
 .is-ai-text ul li,
 .is-ai-text ol li {
   position: relative;
-  margin: 2px 0;
+  margin: 4px 0;
   color: var(--text-color);
-  padding-left: 10px;
   height: max-content;
-  white-space: nowrap;
-  text-wrap: wrap;
+  white-space: normal;
 }
 
-.is-ai-text ul li::before,
-.is-ai-text ol li::before {
+/* UL */
+.is-ai-text ul li {
+  padding-left: 4px;
+}
+
+.is-ai-text ul li::before {
   content: "•";
   position: absolute;
-  left: 0;
+  left: -16px;
   top: 0;
   color: var(--text-color);
+}
+
+/* OL */
+.is-ai-text ol li {
+  padding-left: 4px;
+}
+
+.is-ai-text ol li::marker {
+  color: var(--text-color);
+  font-weight: 600;
 }
 
 .is-ai-text a {
