@@ -23,6 +23,7 @@ const dashboardWindowsBtnsFromNames = {
   randomGenerators: openRandomGeneratorsBtn,
   asciiWorker: openAsciiWorkerBtn,
   aiTokenCounter: openTokenCounterBtn,
+  htmlToJsx: openHtmlToJSXBtn,
 
   // AI
   reasoningAi: openReasoningAiBtn,

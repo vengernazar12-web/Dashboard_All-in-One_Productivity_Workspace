@@ -83,6 +83,7 @@ toggleDashboardSidebarBtn.addEventListener('click', () => {
     else if(flightTrackerWrap.classList.contains('show')) openFlightTrackerBtn.classList.add('active-btn');
     else if(domainCheckerWrap.classList.contains('show')) openDomainCheckerBtn.classList.add('active-btn');
     else if(randomGeneratorsWrap.classList.contains('show')) openRandomGeneratorsBtn.classList.add('active-btn');
+    else if(htmlToJSXWrap.classList.contains('show')) openHtmlToJSXBtn.classList.add('active-btn');
 
     else if(settingsWrap.classList.contains('show')) openSettingsWrapBtn.classList.add('active-btn');
     else if(commandRunnerWrap.classList.contains('show')) openCommandRunnerWrapBtn.classList.add('active-btn');
