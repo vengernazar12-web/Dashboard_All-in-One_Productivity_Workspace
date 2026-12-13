@@ -81,8 +81,8 @@ function createTodoElement(name, searchVal, isFavorite) {
     div.style.backgroundColor = savedTodoBg;
     div.style.color = isWhiteColor(savedTodoBg) ? 'black' : 'white';
   } else {
-    div.style.background = 'linear-gradient(90deg, rgb(40, 0, 0), rgba(200, 60, 60, 0.6), rgba(40, 0, 0, 0.9))';
-    div.style.color = '#ffeaea';
+    div.style.background = 'rgb(100, 0, 0)';
+    div.style.color = 'white';
   }
 
   // Set class
@@ -114,7 +114,7 @@ function createTodoElement(name, searchVal, isFavorite) {
 
   favBtn.innerHTML = '<svg><use href="#favorite-icon"></use></svg>';
   favBtn.classList.add('fav-todo-btn');
-  favBtn.style.color = isFavorite ? 'yellow' : 'var(--text-color)';
+  favBtn.style.color = isFavorite ? 'yellow' : 'white';
 
   // Append
   div.append(h2, p, btnDelTodo, btnEditTodo, favBtn, inputCompletedTodo);

@@ -66,8 +66,8 @@
   contain: content;
 }
 .text-block {
-  background: linear-gradient(90deg, rgba(0, 40, 20, 0.9), rgba(80, 150, 110, 0.6), rgba(0, 40, 20, 0.9));
-  color: var(--text-color);
+  background-color: rgb(0, 70, 0);
+  color: white;
   box-shadow: 2px 2px 5px rgba(80, 200, 120, 0.5);
   border-radius: 10px;
   padding: 5px;
@@ -91,7 +91,7 @@
   box-shadow: 2px 2px black;
   margin: 7px 0;
 }
-.text-block svg { color: var(--text-color); }
+.text-block svg { color: white; }
 .text-block > pre {
   max-height: 40dvh;
   overflow-y: auto;
@@ -101,7 +101,7 @@
   text-wrap: wrap;
   padding-top: 5px;
   font-size: 14px;
-  color: #eafff1;
+  color: white;
 }
 
 .text-block button { background-color: transparent; }

@@ -66,8 +66,8 @@
 /* User code blocks */
 .user-code-block {
   width: 99%;
-  background: linear-gradient(90deg, rgba(0, 20, 30, 0.9), rgba(0, 180, 200, 0.6), rgba(0, 20, 30, 0.9));
-  color: #e6fcff;
+  background-color: rgb(0, 75, 75);
+  color: white;
   box-shadow: 2px 2px 5px rgba(0, 180, 200, 0.5);
   margin: 15px auto;
   overflow: hidden;

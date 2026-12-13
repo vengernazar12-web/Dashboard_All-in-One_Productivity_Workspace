@@ -58,7 +58,7 @@ function createTextSnippetBlock(name, searchVal = null) {
   editBtn.innerHTML = '<svg><use href="#edit"></use></svg>';
   favBtn.classList.add('favorite');
   favBtn.innerHTML = '<svg><use href="#favorite-icon"></use></svg>';
-  favBtn.firstElementChild.style.color = allTextsSnippetsObj[name].isFav ? 'gold' : 'var(--text-color)';
+  favBtn.firstElementChild.style.color = allTextsSnippetsObj[name].isFav ? 'gold' : 'white';
   copyBtn.classList.add('copy');
   copyBtn.innerHTML = '<svg><use href="#copy-code"></use></svg>';
 

@@ -220,6 +220,7 @@ function renderShowFieldsBlock(orgValuesArr, val, input, isName = false) {
 document.addEventListener('keydown', e => {
   if(e.ctrlKey && e.code === 'KeyH') {
     e.preventDefault();
+
     if(notesWrap.classList.contains('show')) openAddNoteForm.click();
     else if(userCodeWrap.classList.contains('show')) toggleAddCodeBlockForm.click();
     else if(urlsWrap.classList.contains('show')) toggleUrlFormBtn.click();
