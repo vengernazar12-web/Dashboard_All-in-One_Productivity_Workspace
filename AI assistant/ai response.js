@@ -12,8 +12,8 @@ async function getAiResponse() {
     assistantLoader.style.display = 'block';
     sendPromptBtn.disabled = true;
 
-    let openedWindow = location.hash?.slice(1) || 'No windows are open.';
-    if(openedWindow && !dashboardWindowsBtnsFromNames[openedWindow]) openedWindow = 'No windows are open.';
+    let openedWindow = location.hash?.slice(1) || 'Null';
+    if(openedWindow && !dashboardWindowsBtnsFromNames[openedWindow]) openedWindow = 'Null';
 
     const resp = await fetch('https://throbbing-night-c338.dark-backend.workers.dev', {
       method: 'POST',

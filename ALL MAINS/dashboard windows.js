@@ -31,7 +31,7 @@ const dashboardWindowsBtnsFromNames = {
   codeAi: openCodeAiBtn,
   ideaGenerator: openIdeaGeneratorBtn,
   presentationGenerator: openPresentationGeneratorBtn,
-  translatorAi: openTranslatorAiBtn,
+  translator: openTranslatorAiBtn,
   weather: openWeatherWrapBtn,
   githubSearch: openGithubWrapBtn,
   wikipediaSearch: openWikipediaBtn,

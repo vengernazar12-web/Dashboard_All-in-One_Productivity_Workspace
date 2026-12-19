@@ -209,6 +209,12 @@ details[open] > summary::before {
   --is-comp-anim-transition: box-shadow 1s;
 
   --accent-color: #003f64;
+
+  --open-window-assistant-btn-bg: #f3e8ff;
+  --open-window-assistant-btn-color: #6b21a8;
+  --open-window-assistant-btn-border: #d8b4fe;
+  --open-window-assistant-btn-hover-bg: #e9d5ff;
+  --open-window-assistant-btn-hover-border: #a855f7;
 }
 
 html.dark-theme {
@@ -218,6 +224,12 @@ html.dark-theme {
 
   --border-color: #1B5660;
   --accent-color: #168BCE;
+
+  --open-window-assistant-btn-bg: #3b2160;
+  --open-window-assistant-btn-color: #e9d5ff;
+  --open-window-assistant-btn-border: #7042a0;
+  --open-window-assistant-btn-hover-bg: #4c287a;
+  --open-window-assistant-btn-hover-border: #a855f7;
 }
 /* Theme styles */
 

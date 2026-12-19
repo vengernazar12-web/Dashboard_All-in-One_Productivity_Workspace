@@ -5,8 +5,8 @@ openTranslatorAiBtn.addEventListener('click', () => {
   closeAllWraps();
   translatorAiWrap.classList.add('show');
 
-  history.pushState(null, null, '#translatorAi');
-  document.title = 'Dashboard ∙ Translator AI';
+  history.pushState(null, null, '#translator');
+  document.title = 'Dashboard ∙ Translator';
 })
 
 const translatorAiLoader = translatorAiWrap.querySelector('span.loader');

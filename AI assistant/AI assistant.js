@@ -53,7 +53,12 @@ async function renderHistoryChat() {
 function renderAssistantOpenWindowBtns(parsedAns) {
   return parsedAns
     .replace(/\[\[open=(.+?)\]\]/gi, (_, window_name) => {
-      const correctWindowName = window_name.split(' ').map((word, i) => i !== 0 ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word.toLowerCase()).join('').trim();
+      const correctWindowName = window_name
+        .replace(/[^a-z]+/ig, ' ')
+        .split(/ +/)
+        .map((word, i) => i !== 0 ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word.toLowerCase())
+        .join('').trim();
+
       if (!dashboardWindowsBtnsFromNames[correctWindowName]) return '[Window not a found]';
 
       return `<button class="open-window" data-open-window-name="${correctWindowName}">Open ${window_name}</button>`;

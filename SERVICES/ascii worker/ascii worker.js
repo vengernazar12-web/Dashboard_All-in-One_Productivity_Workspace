@@ -56,7 +56,7 @@ asciiWorkerTextToAsciiSendBtn.addEventListener('click', async () => {
 
   if(!text) return;
   if(text.length > 1500) return showResponseFn('Your text is too long (> 1500)');
-  if(!/^[\x00-\x7F—]*$/.test(text)) return showResponseFn('Unsupported characters');
+  if(!/^[\x00-\x7F—]*$/.test(text)) return showResponseFn('Some characters are not supported by the selected font');
 
   asciiWorkerTextToAsciiResultCont.textContent = 'Loading...';
   asciiWorkerTextToAsciiSendBtn.disabled = true;
