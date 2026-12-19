@@ -59,9 +59,9 @@ function renderAssistantOpenWindowBtns(parsedAns) {
         .map((word, i) => i !== 0 ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word.toLowerCase())
         .join('').trim();
 
-      if (!dashboardWindowsBtnsFromNames[correctWindowName]) return '[Window not a found]';
+      if (!dashboardWindowsBtnsFromNames[correctWindowName]) return `[[${window_name}]]`;
 
-      return `<button class="open-window" data-open-window-name="${correctWindowName}">Open ${window_name}</button>`;
+      return `<button class="open-window" data-open-window-name="${correctWindowName}">Open ${window_name} ↗</button>`;
     });
 }
 
