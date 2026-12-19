@@ -16,8 +16,8 @@ const allUrlsContainer = urlsWrap.querySelector('.all-urls-container');
 const openUrlWrapBtn = dashboardSidebar.querySelector('.open-save-urls-wrap');
 openUrlWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
-  history.pushState({}, null, '#url');
-  document.title = 'Dashboard ∙ URL';
+  history.pushState({}, null, '#urls');
+  document.title = 'Dashboard ∙ URLs';
 
   if(!imgCompressLoaded || !allUrlsObj) {
     preloaderProgress.max = 1;

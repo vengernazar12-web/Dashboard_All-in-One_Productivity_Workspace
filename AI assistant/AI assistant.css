@@ -222,4 +222,14 @@
   opacity: 0.75;
 }
 
+/* Open window buttons */
+.assistant-answer-container button.open-window {
+  background-color: blueviolet;
+  color: white;
+  border-radius: 7px;
+  padding: 5px;
+  width: 100%;
+  border: none;
+}
+
 .assistant-loader { display: none; }

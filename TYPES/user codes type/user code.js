@@ -6,8 +6,8 @@ userCodeWrap.addEventListener('click', e => {
 const openCodeWrapBtn = dashboardSidebar.querySelector('.open-user-code-wrap');
 openCodeWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
-  history.pushState({}, null, '#code');
-  document.title = 'Dashboard ∙ Code';
+  history.pushState({}, null, '#codes');
+  document.title = 'Dashboard ∙ Codes';
 
   if(!codeMirrorLoaded || !allUserCodesObj) {
     preloaderProgress.max = 1;

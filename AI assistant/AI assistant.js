@@ -34,7 +34,7 @@ async function renderHistoryChat() {
         div.classList.add('user-text');
         pre.textContent = content;
       } else if (role === 'assistant') {
-        if (content) pre.innerHTML = renderMarkdownToHTML(content);
+        if (content) pre.innerHTML = renderAssistantOpenWindowBtns(renderMarkdownToHTML(content));
         if (tool_calls) pre.innerHTML += tool_calls.map(tool => `<div class="runner-command-block"><div class="command">${escapeHtmlSymbols(JSON.stringify(JSON.parse(tool.function.arguments).command))}</div></div>`)
       } else continue;
 
@@ -42,13 +42,22 @@ async function renderHistoryChat() {
     }
 
     assistantResponseContainer.appendChild(frag);
-
     assistantResponseContainer.scrollTop = assistantResponseContainer.scrollHeight;
   } catch (e) { showResponseFn(`Error: ${e.message}`); console.error(e); }
   finally {
     assistantLoader.style.display = 'none';
     sendPromptBtn.disabled = false;
   }
+}
+
+function renderAssistantOpenWindowBtns(parsedAns) {
+  return parsedAns
+    .replace(/\[\[open=(.+?)\]\]/gi, (_, window_name) => {
+      const correctWindowName = window_name.split(' ').map((word, i) => i !== 0 ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word.toLowerCase()).join('').trim();
+      if (!dashboardWindowsBtnsFromNames[correctWindowName]) return '[Window not a found]';
+
+      return `<button class="open-window" data-open-window-name="${correctWindowName}">Open ${window_name}</button>`;
+    });
 }
 
 // Assistant wrap
@@ -142,6 +151,10 @@ assistantResponseContainer.addEventListener('click', async e => {
       const aiResp = await getAiResponse();
       createAssistantResponse(aiResp);
     }
+  }
+  else if(target.classList.contains('open-window')) { // Open window
+    const windowName = target.dataset.openWindowName;
+    dashboardWindowsBtnsFromNames[windowName]?.click();
   }
 })
 

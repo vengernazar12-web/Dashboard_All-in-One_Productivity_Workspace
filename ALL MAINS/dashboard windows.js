@@ -1,13 +1,13 @@
 const dashboardWindowsBtnsFromNames = {
   // TYPES
-  todo: openTodoWrapBtn,
-  note: openNoteWrapBtn,
-  url: openUrlWrapBtn,
-  code: openCodeWrapBtn,
-  text: openTextsSnippetsWrap,
+  todos: openTodoWrapBtn,
+  notes: openNoteWrapBtn,
+  urls: openUrlWrapBtn,
+  codes: openCodeWrapBtn,
+  texts: openTextsSnippetsWrap,
   music: openMusicWrapBtn,
 
-  // TOOLS
+  // SERVICES
   timezones: openTimezoneWrapBtn,
   exchangeRates: openExchangeRateWrapBtn,
   qrCodeGenerator: openQrCodeGenerationBtn,
@@ -24,8 +24,6 @@ const dashboardWindowsBtnsFromNames = {
   asciiWorker: openAsciiWorkerBtn,
   aiTokenCounter: openTokenCounterBtn,
   htmlToJsx: openHtmlToJSXBtn,
-
-  // AI
   reasoningAi: openReasoningAiBtn,
   templateAi: openTempAiBtn,
   textToSpeech: openTextToSpeechBtn,
@@ -34,8 +32,6 @@ const dashboardWindowsBtnsFromNames = {
   ideaGenerator: openIdeaGeneratorBtn,
   presentationGenerator: openPresentationGeneratorBtn,
   translatorAi: openTranslatorAiBtn,
-
-  // SEARCH
   weather: openWeatherWrapBtn,
   githubSearch: openGithubWrapBtn,
   wikipediaSearch: openWikipediaBtn,
@@ -44,15 +40,11 @@ const dashboardWindowsBtnsFromNames = {
   browserSupport: openMiniCaniuseBtn,
   distanceBetweenPlaces: openDistanceServiceBtn,
   flightTracker: openFlightTrackerBtn,
-
-  // VIEW
   browserWorker: openBrowserWorkerBtn,
   jsonWorker: openJsonWorkerBtn,
   csvRender: openCsvRenderBtn,
   markdownRender: openMarkdownRenderBtn,
   domainChecker: openDomainCheckerBtn,
-
-  // GAMES
   languageLearning: openLanguageLearnBtn,
   mathGame: openMathGameBtn,
   guessing: openGuessingBtn,

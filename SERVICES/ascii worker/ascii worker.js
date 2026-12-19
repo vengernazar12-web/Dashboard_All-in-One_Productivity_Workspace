@@ -1,7 +1,9 @@
 const asciiWorkerWrap = document.querySelector('.ascii-worker-wrap');
 
 // Open
-let asciiWorkerTextToAsciiStyles = null;
+let asciiWorkerTextToAsciiStyles = null,
+  asciiWorkerFigletLib = null;
+
 const openAsciiWorkerBtn = dashboardSidebar.querySelector('button.open-ascii-worker-wrap');
 openAsciiWorkerBtn.addEventListener('click', async () => {
   closeAllWraps();
@@ -10,11 +12,21 @@ openAsciiWorkerBtn.addEventListener('click', async () => {
   history.pushState({}, null, '#asciiWorker');
   document.title = 'Dashboard ∙ ASCII Worker';
 
-  if(!asciiWorkerTextToAsciiStyles) {
-    asciiWorkerTextToAsciiStyles = await fetch('https://ascii-worker.dark-backend.workers.dev/fonts').then(r => r.json());
-    asciiWorkerTextToAsciiSelectStyle.innerHTML = `<option value='' selected>Default</option>${asciiWorkerTextToAsciiStyles.fonts.map(style => `<option value='${style}'>${style}</option>`)}`;
+  if(!asciiWorkerTextToAsciiStyles || !asciiWorkerFigletLib) {
+    const figletModule = await import("https://cdn.jsdelivr.net/npm/figlet@1.13.0/+esm");
+    asciiWorkerFigletLib = figletModule.default;
+
+    asciiWorkerFigletLib.defaults({
+      fontPath: "https://cdn.jsdelivr.net/npm/figlet@1.13.0/fonts",
+      fetchFontIfMissing: true
+    });
+
+    asciiWorkerTextToAsciiStyles = await asciiWorkerFigletLib.fonts();
+    asciiWorkerTextToAsciiSelectStyle.innerHTML =
+      "<option value='Standard' selected>Standard</option>" +
+      asciiWorkerTextToAsciiStyles.map(font => `<option value="${font}">${font}</option>`).join('');
   }
-})
+});
 
 function asciiWorkerCloseAllWindows() { for(const window of asciiWorkerWrap.querySelectorAll('div.window')) window.classList.remove('open'); }
 
@@ -40,6 +52,7 @@ let lastAsciiTextArt = null;
 const asciiWorkerTextToAsciiSendBtn = asciiWorkerTextToAsciiWindow.querySelector('button.send');
 asciiWorkerTextToAsciiSendBtn.addEventListener('click', async () => {
   const text = asciiWorkerTextToAsciiTextarea.value.trim();
+  const fontStyle = asciiWorkerTextToAsciiSelectStyle.value || 'Standard';
 
   if(!text) return;
   if(text.length > 1500) return showResponseFn('Your text is too long (> 1500)');
@@ -51,10 +64,9 @@ asciiWorkerTextToAsciiSendBtn.addEventListener('click', async () => {
   const replaceSpaceSymbol = asciiWorkerTextToAsciiReplaceSpacesInput.value;
 
   try {
-    lastAsciiTextArt = await fetch(`https://ascii-worker.dark-backend.workers.dev?text=${encodeURIComponent(text)}&font=${asciiWorkerTextToAsciiSelectStyle.value || ''}`)
-      .then(r => r.text());
+    lastAsciiTextArt = await asciiWorkerFigletLib.text(text, { font: fontStyle });
     asciiWorkerTextToAsciiResultCont.textContent = replaceSpaceSymbol ? lastAsciiTextArt.replaceAll(' ', replaceSpaceSymbol) : lastAsciiTextArt;
-  } catch(e) {
+  } catch (e) {
     showResponseFn(e.message);
   } finally { asciiWorkerTextToAsciiSendBtn.disabled = false; }
 })

@@ -6,8 +6,8 @@ todoWrap.addEventListener('click', e => {
 const openTodoWrapBtn = dashboardSidebar.querySelector('.open-todo-wrap');
 openTodoWrapBtn.addEventListener('click', async () => {
   closeAllWraps();
-  history.pushState({}, null, '#todo');
-  document.title = 'Dashboard ∙ Todo';
+  history.pushState({}, null, '#todos');
+  document.title = 'Dashboard ∙ Todos';
 
   if(!allTodosObj) {
     showPreloader();

@@ -7,8 +7,8 @@ textsSnippetsWrap.addEventListener('click', e => {
 const openTextsSnippetsWrap = dashboardSidebar.querySelector('.open-texts-snippets-wrap');
 openTextsSnippetsWrap.addEventListener('click', async () => {
   closeAllWraps();
-  history.pushState({}, null, '#text');
-  document.title = 'Dashboard ∙ Text';
+  history.pushState({}, null, '#texts');
+  document.title = 'Dashboard ∙ Texts';
 
   if(!allTextsSnippetsObj) {
     showPreloader();

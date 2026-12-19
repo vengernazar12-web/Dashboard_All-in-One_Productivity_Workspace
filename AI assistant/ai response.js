@@ -112,7 +112,7 @@ async function getAiResponse() {
     assistantLoader.style.display = 'none';
     sendPromptBtn.disabled = false;
 
-    return renderMarkdownToHTML(textAnswer);
+    return renderAssistantOpenWindowBtns(renderMarkdownToHTML(textAnswer));
   } catch (e) {
     clearTimeout(isSlowAnswerTimer);
     console.error(e);
