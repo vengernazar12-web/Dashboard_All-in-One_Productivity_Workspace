@@ -224,15 +224,14 @@
 
 /* Open window buttons */
 .assistant-answer-container button.open-window {
-  display: inline-block;
+  display: inline;
   background: var(--open-window-assistant-btn-bg);
   color: var(--open-window-assistant-btn-color);
   border: 1px solid var(--open-window-assistant-btn-border);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 7px 12px;
   margin-block: 5px;
   font-size: 12px;
-  cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
