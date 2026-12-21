@@ -74,7 +74,7 @@ todoSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => todoSaveBtn.disabled = false, 15000);
   showResponseFn('Your todos have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Save notes content
@@ -118,7 +118,7 @@ noteSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => noteSaveBtn.disabled = false, 150000);
   showResponseFn('Your notes have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Save urls content
@@ -186,7 +186,7 @@ urlSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => urlSaveBtn.disabled = false, 150000);
   showResponseFn('Your urls have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Save codes content
@@ -241,7 +241,7 @@ codeSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => codeSaveBtn.disabled = false, 150000);
   showResponseFn('Your codes have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Save texts content
@@ -286,7 +286,7 @@ textSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => textSaveBtn.disabled = false, 150000);
   showResponseFn('Your texts have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Save music content
@@ -331,7 +331,7 @@ musicSaveBtn.addEventListener('click', async () => {
 
   setTimeout(() => musicSaveBtn.disabled = false, 150000);
   showResponseFn('Your music have been saved');
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 })
 
 // Reload confirm

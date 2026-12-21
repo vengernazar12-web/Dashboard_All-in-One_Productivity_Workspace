@@ -16,7 +16,7 @@ openImageCompressBtn.addEventListener('click', async () => {
     imgCompressLoaded = true;
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   imageCompressWrap.classList.add('show');

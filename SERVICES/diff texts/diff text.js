@@ -16,7 +16,7 @@ openDiffTextBtn.addEventListener('click', async () => {
     await loadScript('https://cdn.jsdelivr.net/npm/diff@5/dist/diff.min.js');
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   diffTextWrap.classList.add('show');

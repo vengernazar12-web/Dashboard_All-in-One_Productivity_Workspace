@@ -16,7 +16,7 @@ openHtmlToJSXBtn.addEventListener('click', async () => {
     HTMLtoJSXFn = new lib({ createClass: false });
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   htmlToJSXWrap.classList.add('show');

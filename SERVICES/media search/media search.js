@@ -35,7 +35,7 @@ async function setSavedMedia() {
       allCountriesForShowMedia = await mediaSearchLoadCountries();
 
       preloaderProgress.value = 1;
-      setTimeout(() => showPreloader(false), 500);
+      setTimeout(() => showPreloader(false), 400);
     }
   };
 };
@@ -96,7 +96,7 @@ mediaSearchSelectMedia.addEventListener('change', async () => {
     allCountriesForShowMedia = await mediaSearchLoadCountries();
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 });
 

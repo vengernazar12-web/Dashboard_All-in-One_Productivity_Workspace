@@ -37,7 +37,7 @@ openUrlWrapBtn.addEventListener('click', async () => {
   if(preloaderWrap.classList.contains('show')) {
     preloaderProgress.value = 1;
     loadingTextEl.textContent = 'Loaded';
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   renderAllUrls();

@@ -18,7 +18,7 @@ openJsonWorkerBtn.addEventListener('click', async () => {
     isJson5Loaded = true;
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   jsonWorkerWrap.classList.add('show');

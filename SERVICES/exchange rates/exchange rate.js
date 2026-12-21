@@ -50,7 +50,7 @@ openExchangeRateWrapBtn.addEventListener('click', async () => {
   exchangeRateWrap.classList.add('show');
 
   preloaderProgress.value = 1;
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
 });
 
 const exchangeRateLoader = exchangeRateWrap.querySelector('.loader');

@@ -46,7 +46,7 @@ openTimezoneWrapBtn.addEventListener('click', async () => {
 
   preloaderProgress.value = 1;
 
-  setTimeout(() => showPreloader(false), 500);
+  setTimeout(() => showPreloader(false), 400);
   timezoneWrap.classList.add('show');
 })
 

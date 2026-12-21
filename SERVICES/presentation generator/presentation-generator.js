@@ -19,7 +19,7 @@ openPresentationGeneratorBtn.addEventListener('click', async () => {
     presentationGenerationLib = true;
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   history.pushState(null, null, '#presentationGenerator');

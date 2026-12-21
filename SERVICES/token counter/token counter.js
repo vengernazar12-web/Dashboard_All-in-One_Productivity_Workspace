@@ -71,7 +71,7 @@ openTokenCounterBtn.addEventListener('click', async () => {
 
       preloaderProgress.value = 1;
       isTokenCounterLoaded = true;
-      setTimeout(() => showPreloader(false), 500);
+      setTimeout(() => showPreloader(false), 400);
     } catch (e) { showPreloader(false); showResponseFn(`Error: ${e.message}`); }
   }
 

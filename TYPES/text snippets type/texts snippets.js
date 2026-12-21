@@ -21,7 +21,7 @@ openTextsSnippetsWrap.addEventListener('click', async () => {
 
     preloaderProgress.value = 1;
     loadingTextEl.textContent = 'Content taken';
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   textsSnippetsWrap.classList.add('show');

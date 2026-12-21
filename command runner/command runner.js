@@ -45,7 +45,7 @@ openCommandRunnerWrapBtn.addEventListener('click', async () => {
 
     preloaderProgress.value = 2;
     loadingTextEl.textContent = 'Loaded';
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   if(!isJson5Loaded) {

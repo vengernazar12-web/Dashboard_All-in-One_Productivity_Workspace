@@ -32,7 +32,7 @@ openWeatherWrapBtn.addEventListener('click', async () => {
     await renderInfo(savedCityInfo.coord);
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   weatherWrap.classList.add('show');

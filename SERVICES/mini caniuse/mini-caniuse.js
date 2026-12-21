@@ -17,7 +17,7 @@ openMiniCaniuseBtn.addEventListener('click', async () => {
       .then(r => r.json());
 
     preloaderProgress.value = 1;
-    setTimeout(() => showPreloader(false), 500);
+    setTimeout(() => showPreloader(false), 400);
   }
 
   history.pushState({}, null, '#browserSupport');
