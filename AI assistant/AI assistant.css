@@ -224,20 +224,21 @@
 
 /* Open window buttons */
 .assistant-answer-container button.open-window {
+  user-select: none;
   display: inline;
-  background: var(--open-window-assistant-btn-bg);
+  background-color: var(--open-window-assistant-btn-bg);
   color: var(--open-window-assistant-btn-color);
   border: 1px solid var(--open-window-assistant-btn-border);
-  border-radius: 12px;
-  padding: 7px 12px;
-  margin-block: 5px;
+  border-radius: 10px;
+  padding: 5px 10px;
+  margin-block: 3px;
   font-size: 12px;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .assistant-answer-container button.open-window:hover {
   filter: none;
-  background: var(--open-window-assistant-btn-hover-bg);
+  background-color: var(--open-window-assistant-btn-hover-bg);
   border-color: var(--open-window-assistant-btn-hover-border);
 }
 

@@ -123,7 +123,7 @@ html .unsaved:after {
 progress { border: 1px solid var(--border-color); }
 
 :focus-visible {
-  box-shadow: 0 0 2px 2px var(--border-color) !important;
+  box-shadow: 0 0 0 1px var(--border-color) !important;
   border-radius: 5px;
 }
 
