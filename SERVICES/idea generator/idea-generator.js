@@ -25,7 +25,7 @@ ideaGeneratorSendBtn.addEventListener('click', async () => {
   ideaGeneratorLoader.style.display = 'block';
 
   try {
-    const aiAnswer = await fetch('https://gemma-4-31b-1.dark-backend.workers.dev', {
+    const aiAnswer = await fetch('https://idea-generator.dark-backend.workers.dev', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ req: value })
