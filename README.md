@@ -51,6 +51,7 @@ Manage and store various data structures:
 - **Browser support**
 - **Distance between places**
 - **Flight tracker**
+- **Sound library**
 
 ### 👁 View
 - **Browser Worker**: Iframe-based viewer with auto-embed for video/audio.

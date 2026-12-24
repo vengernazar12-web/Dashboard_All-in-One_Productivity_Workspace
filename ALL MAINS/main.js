@@ -84,9 +84,13 @@ toggleDashboardSidebarBtn.addEventListener('click', () => {
     else if(domainCheckerWrap.classList.contains('show')) openDomainCheckerBtn.classList.add('active-btn');
     else if(randomGeneratorsWrap.classList.contains('show')) openRandomGeneratorsBtn.classList.add('active-btn');
     else if(htmlToJSXWrap.classList.contains('show')) openHtmlToJSXBtn.classList.add('active-btn');
+    else if(soundLibraryWrap.classList.contains('show')) openSoundLibraryBtn.classList.add('active-btn');
 
     else if(settingsWrap.classList.contains('show')) openSettingsWrapBtn.classList.add('active-btn');
     else if(commandRunnerWrap.classList.contains('show')) openCommandRunnerWrapBtn.classList.add('active-btn');
+
+    // Scroll to active btn
+    dashboardSidebar.querySelector('button.active-btn')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 })
 
@@ -303,6 +307,7 @@ document.addEventListener('keydown', e => {
     else if(guessingWrap.classList.contains('show')) guessingSendBtn.click();
     else if(flightTrackerWrap.classList.contains('show')) flightTrackerSearchBtn.click();
     else if(domainCheckerWrap.classList.contains('show')) domainCheckerCheckBtn.click();
+    else if(soundLibraryWrap.classList.contains('show')) soundLibrarySearchBtn.click();
   }
 })
 

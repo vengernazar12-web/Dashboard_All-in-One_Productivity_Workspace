@@ -9,9 +9,7 @@
   <meta charset="UTF-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@600&family=Roboto:wght@500&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@600&family=Roboto:wght@500&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -75,6 +73,7 @@
   <link rel="stylesheet" href="SERVICES/domain checker/domain-checker.css">
   <link rel="stylesheet" href="SERVICES/random generators/random-generators.css">
   <link rel="stylesheet" href="SERVICES/html to JSX/html-to-jsx.css">
+  <link rel="stylesheet" href="SERVICES/sound library/sound-library.css">
 
   <link rel="stylesheet" href="ALL MAINS/sign.css">
 
@@ -130,6 +129,7 @@
   <script src="SERVICES/domain checker/domain-checker.js" defer></script>
   <script src="SERVICES/random generators/random-generators.js" defer></script>
   <script src="SERVICES/html to JSX/html-to-jsx.js" defer></script>
+  <script src="SERVICES/sound library/sound-library.js" defer></script>
 
   <!-- Assistant -->
   <script src="AI assistant/AI assistant.js" defer></script><!--3-->
@@ -149,7 +149,7 @@
   <p>AI tools, search services and utilities in one place</p>
   <small>Open the sidebar to get started</small>
   <br><br>
-  <small>40 services • AI assistant • todos, notes, urls and more</small>
+  <small>41 services • AI assistant • todos, notes, urls and more</small>
 </header>
 
 <!-- Settings -->
@@ -1361,6 +1361,17 @@
   <div class="result">Result...</div>
 </div>
 
+<!-- Sound library wrap -->
+<div class="sound-library-wrap is-wrap">
+  <input type="text" placeholder="Search sound...">
+  <button class="search">SEARCH</button>
+  <div class="result"></div>
+
+  <span class="loader"></span>
+
+  <audio src="" hidden></audio>
+</div>
+
 <!-- Assistant wrap -->
 <div class="assistant-wrap">
   <!-- assistant answer container -->
@@ -1442,6 +1453,7 @@
     <button class="open-mini-caniuse-wrap --opened-btn">Browser support<svg><use href="#browser-support-icon"></use></svg></button>
     <button class="open-distance-service-wrap --opened-btn">Distance between places<svg><use href="#distance-between-places-icon"></use></svg></button>
     <button class="open-flight-tracker-wrap --opened-btn">Flight tracker<svg><use href="#flight-tracker-icon"></use></svg></button>
+    <button class="open-sound-library-wrap --opened-btn">Sound library<svg><use href="#sound-library-icon"></use></svg></button>
   </section>
 
   <section data-group="view">
@@ -1704,6 +1716,7 @@
   <symbol id="domain-checker-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="54" height="46" rx="6" stroke="var(--accent-color)"/><path d="M5 21h54" stroke="var(--accent-color)"/><circle cx="13" cy="15" r="1.5" fill="#168BCE" stroke="#168BCE"/><circle cx="19" cy="15" r="1.5" fill="#16A36A" stroke="#16A36A"/><circle cx="25" cy="15" r="1.5" fill="var(--accent-color)" stroke="var(--accent-color)"/><rect x="11" y="28" width="42" height="15" rx="4" stroke="var(--accent-color)"/><path d="M17 35h15" stroke="#168BCE"/><circle cx="35" cy="35.5" r="1.5" fill="#16A36A" stroke="#16A36A"/><circle cx="43" cy="43" r="10" fill="none" stroke="#168BCE"/><path d="M50 50l7 7" stroke="#16A36A"/><path d="M43 35c-3 3-3 13 0 16 M43 35c3 3 3 13 0 16 M34 43h18" stroke="var(--accent-color)" stroke-width="1.5"/></symbol>
   <symbol id="random-generators-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="7" stroke="var(--accent-color)"/><circle cx="21" cy="21" r="2.5" fill="#22c55e" stroke="none"/><circle cx="43" cy="21" r="2.5" fill="#38bdf8" stroke="none"/><circle cx="32" cy="32" r="2.5" fill="#22c55e" stroke="none"/><circle cx="21" cy="43" r="2.5" fill="#38bdf8" stroke="none"/><circle cx="43" cy="43" r="2.5" fill="#22c55e" stroke="none"/></symbol>
   <symbol id="html-to-jsx-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 14H12a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h13M39 14h13a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H39" stroke="var(--accent-color)"/><path d="m25 26-8 9 8 9m14-18 8 9-8 9M36 22l-8 26" stroke="currentColor"/><path d="M28 8h8m-4-4v8" stroke="var(--accent-color)"/></symbol>
+  <symbol id="sound-library-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="54" height="44" rx="7" stroke="var(--accent-color)"/><path d="M12 32v-5m7 12V25m7 18V21m7 25V18m7 25V21m7 18V25m7 7v-5" stroke="#168BCE"/><circle cx="32" cy="32" r="13" fill="var(--accent-color)" stroke="var(--accent-color)"/><path d="m29 25 11 7-11 7z" fill="#fff" stroke="none"/><path d="M12 48h40" stroke="#16A36A" stroke-width="2"/></symbol>
 
   <symbol id="assistant-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 9C35.5 22 42 28.5 55 32C42 35.5 35.5 42 32 55C28.5 42 22 35.5 9 32C22 28.5 28.5 22 32 9Z" fill="#16A36A" fill-opacity=".12" stroke="#16A36A"/><circle cx="32" cy="32" r="4" fill="#168BCE" stroke="#168BCE"/><path d="M49 8v9M44.5 12.5h9" stroke="#168BCE" stroke-width="2.5"/><path d="M11 45v7M7.5 48.5h7" stroke="#16A36A" stroke-width="2.5"/></symbol>
   <symbol id="settings-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 7h12l2 7a19 19 0 0 1 5 3l7-2 6 10-5 5a19 19 0 0 1 0 6l5 5-6 10-7-2a19 19 0 0 1-5 3l-2 7H26l-2-7a19 19 0 0 1-5-3l-7 2-6-10 5-5a19 19 0 0 1 0-6l-5-5 6-10 7 2a19 19 0 0 1 5-3z" stroke="var(--accent-color)"/><circle cx="32" cy="33" r="9" stroke="var(--accent-color)"/><path d="M32 28v10m-5-5h10" stroke="currentColor"/></symbol>

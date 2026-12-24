@@ -48,6 +48,7 @@ const dashboardWindowsBtnsFromNames = {
   languageLearning: openLanguageLearnBtn,
   mathGame: openMathGameBtn,
   guessing: openGuessingBtn,
+  soundLibrary: openSoundLibraryBtn,
 
   // OTHER
   runner: openCommandRunnerWrapBtn,

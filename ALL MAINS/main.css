@@ -508,6 +508,7 @@ header > img {
   justify-content: space-between;
   align-items: center;
   border-left-width: 0;
+  scroll-margin-top: 100px;
 }
 
 .--opened-btn > p { font-size: 9px; }
